@@ -395,18 +395,24 @@ def sha256(path: Path) -> str:
 
 
 def stored_aggregate(items: list[dict[str, Any]]) -> dict[str, Any]:
-    """The arm's existing evaluator values (repo port), per stratum, for the side-by-side."""
+    """The arm's existing evaluator values (repo port), per stratum, for the side-by-side.
+
+    Older per-item files (exp-010's pool_sweep evaluations) have no under/over-decomposition
+    columns; for those the two values are None instead of a crash (exp-042). No re-scored
+    number depends on these columns.
+    """
     rows = [
         {"gold_hop_count": int(it["gold_hop_count"]), "break_exact_match": it["break_exact_match"],
-         "sari": it["sari"], "ged": it["ged"], "under_decomposition": it["under_decomposition"],
-         "over_decomposition": it["over_decomposition"]}
+         "sari": it["sari"], "ged": it["ged"],
+         "under_decomposition": it.get("under_decomposition"),
+         "over_decomposition": it.get("over_decomposition")}
         for it in items
     ]
     out = aggregate(rows)
     for stratum in STRATA:
         sub = stratum_rows(rows, stratum)
-        out[stratum]["under_decomposition"] = _mean([r["under_decomposition"] for r in sub])
-        out[stratum]["over_decomposition"] = _mean([r["over_decomposition"] for r in sub])
+        for key in ("under_decomposition", "over_decomposition"):
+            out[stratum][key] = _mean([r[key] for r in sub if r[key] is not None])
     return out
 
 

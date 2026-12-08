@@ -132,6 +132,23 @@ class TestAggregationAndFamily(unittest.TestCase):
         self.assertEqual(agg["2"]["n"], 2)
         self.assertEqual(agg["4"]["n"], 0)
 
+    def test_stored_aggregate_tolerates_missing_decomposition_columns(self):
+        # exp-010's pool_sweep per-item files carry no under/over-decomposition columns (exp-042)
+        items = self.rows([1, 0], [0.2, 0.4], [2, 3])
+        agg = hg.stored_aggregate(items)
+        self.assertIsNone(agg["overall"]["under_decomposition"])
+        self.assertIsNone(agg["overall"]["over_decomposition"])
+        self.assertTrue(math.isclose(agg["overall"]["ged"], 0.3))
+        for it, (u, o) in zip(items, [(1.0, 0.0), (0.0, 0.0)]):
+            it["under_decomposition"], it["over_decomposition"] = u, o
+        agg = hg.stored_aggregate(items)
+        self.assertEqual(agg["overall"]["under_decomposition"], 0.5)
+        self.assertEqual(agg["2"]["under_decomposition"], 1.0)
+
+    def test_family_with_no_pairs_is_empty(self):
+        # exp-042 is descriptive only: paired_family.pairs = []
+        self.assertEqual(hg.family({"a": self.rows([1], [0.1], [2])}, [], 0.05, 30), [])
+
     def test_holm(self):
         # m=3, sorted p 0.01, 0.02, 0.04 -> 0.03, 0.04, max(0.04, 0.04) = 0.04
         self.assertEqual([round(x, 10) for x in hg.holm([0.04, 0.01, 0.02])], [0.04, 0.03, 0.04])
