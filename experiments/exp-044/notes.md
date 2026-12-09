@@ -307,3 +307,7 @@ item 4). Every number below is read from `compare_metrics.json` or `metaqa_metri
 - **What this does not show.** n = 1 training seed per model (exp-041 measured seed spread only on Mistral-7B). No
   Qwen2.5-7B fine-tune exists, so there is no fine-tuned size contrast within a family. Nothing here licenses "the
   gain holds across sizes" beyond reading the two per-model verdicts side by side (ADR 0050, Consequences).
+
+## Break re-score (contabo, descriptive)
+
+Launched 2026-12-09 14:44 CET on contabo (`~/thesis/Thesis---QAv2/.worktrees/exp-044-rescore`, detached at 01b03a3, clean tree) with `PY=~/thesis/.venv/bin/python bash experiments/exp-044/run.sh break_rescore` in tmux session `exp044rescore`. Inputs: the six `eval_per_item.json` from Drive; their sha256 equal the `compare_metrics.json` inputs. **Not finished when this PR was opened** (still running after ~1.6 h, as exp-042's slowest arms took ~6,900 s). Output will be at `runs/exp-044/break_rescore{,_fp16}/` there; the numbers land in a follow-up commit.
