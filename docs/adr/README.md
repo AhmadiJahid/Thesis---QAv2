@@ -77,7 +77,7 @@ When **not** to write one:
 | [0047](./0047-exp-041-training-seed-variance.md) | exp-041: Training-Seed Variance of the Pool-Only Fine-Tune (Seeds, Comparators, Families) | Accepted (lead, 2026-11-27, under Jahid's grant of technical authority; his to reverse). 0045 = exp-039, 0046 = exp-040 (their branches); the lead reserves 0047 on main (ADR 0040 item 2) |
 | 0048 | Break re-score of every stored MuSiQue decomposition evaluation (exp-042) | Reserved (lead session, 2026-12-09) — exp-042 inventory, canonical-file and alias rules |
 | 0049 | Post-hoc mechanical compile repair of exp-039's stored MetaQA decompositions (exp-043) | Reserved (lead session, 2026-12-09) — repair classes, dev/held-out split, frozen evaluation |
-| 0050 | Two small decomposers of different families on the same tasks (exp-044) | Reserved (lead session, 2026-12-09) — model choice, one-factor transfer of exp-026/exp-020/exp-039, families |
+| [0050](./0050-exp-044-two-small-decomposers.md) | exp-044: Two Small Decomposers of Different Families on the Same Tasks (Qwen2.5-1.5B, SmolLM2-1.7B) | Accepted (lead, 2026-12-09, under Jahid's free hand on technical work; his to reverse). Reserved on main 2026-12-09 (ADR 0040 item 2) |
 
 ---
 

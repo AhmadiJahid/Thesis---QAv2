@@ -264,8 +264,10 @@ def check_prompt_invariant(cfg: dict) -> None:
         == [
             "mistral_7b_instruct",
             "qwen2_5_14b_instruct",
+            "qwen2_5_1_5b_instruct",
             "qwen2_5_7b_instruct",
             "qwen3_5_9b",
+            "smollm2_1_7b_instruct",
         ],
         str(folders),
     )
@@ -518,13 +520,15 @@ def check_prompt_selection(cfg: dict) -> None:
         if d.is_dir() and load_config(d / "config.json").get("unguided_prompt_file")
     )
     check(
-        "the four expected folders ship an unguided prompt",
+        "the six expected folders ship an unguided prompt (exp-044 added two small ones, ADR 0050)",
         models_with_unguided
         == [
             "mistral_7b_instruct",
             "qwen2_5_14b_instruct",
+            "qwen2_5_1_5b_instruct",
             "qwen2_5_7b_instruct",
             "qwen3_5_9b",
+            "smollm2_1_7b_instruct",
         ],
         str(models_with_unguided),
     )

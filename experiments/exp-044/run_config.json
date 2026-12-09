@@ -1,0 +1,471 @@
+{
+ "_note": "exp-044 run plan, committed BEFORE any run (Jahid, 2026-12-09: 'train/fine-tune really small models, maybe two, as a check: two other small fine-tuned models on the same tasks'). Two small instruct decomposers of different families - Qwen2.5-1.5B-Instruct and SmolLM2-1.7B-Instruct - each run through the existing fine-tune, prompting and MetaQA protocols with ONE factor changed: the base model (the --model flag). Every hyperparameter comes from the UNEDITED shared configs (configs/finetune_decomposer.json, configs/decomposer_musique.json, configs/decomposer_metaqa_eval250.json, configs/musique_eval.json, the exp-039 compile-execute configs). experiments/exp-044/run.sh, gates.py, compare.py and notebooks/exp-044_small_models_colab.ipynb read this file. Nothing here is a measured exp-044 result: numbers marked 'estimate' are estimates; every other number is a setting, a hash already recorded by exp-014/exp-026/exp-039, or a hub fact read on 2026-12-09. Decisions: ADR 0050.",
+ "exp_id": "exp-044",
+ "seed": 42,
+ "decode_seed": 42,
+ "model_order": [
+  "qwen2_5_1_5b_instruct",
+  "smollm2_1_7b_instruct"
+ ],
+ "models": {
+  "qwen2_5_1_5b_instruct": {
+   "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+   "hf_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+   "family": "Qwen2.5 (Qwen2ForCausalLM)",
+   "parameters_safetensors": 1543714304,
+   "license": "apache-2.0",
+   "gated": false,
+   "lora_trainable_parameters_expected": 18464768,
+   "lora_trainable_note": "derived from the HF config, NOT measured: r=16 on q/k/v/o/gate/up/down_proj, 28 layers, hidden 1536, KV dim 256 (2 KV heads x 128), intermediate 8960; the run records the measured count.",
+   "why": "extends the Qwen2.5 size line downwards (7B exp-021, 14B exp-022, both on this pool, 4-bit) with family, prompt file and chat template held"
+  },
+  "smollm2_1_7b_instruct": {
+   "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+   "hf_revision": "31b70e2e869a7173562077fd711b654946d38674",
+   "family": "SmolLM2 (LlamaForCausalLM)",
+   "parameters_safetensors": 1711376384,
+   "license": "apache-2.0",
+   "gated": false,
+   "lora_trainable_parameters_expected": 18087936,
+   "lora_trainable_note": "derived from the HF config, NOT measured: r=16 on the same 7 modules, 24 layers, hidden 2048, 32 KV heads (KV dim 2048), intermediate 8192.",
+   "why": "a second family at a similar size; ungated (Llama-3.2 and Gemma-2 are gated and the Colab token's licence acceptances cannot be checked from the laptop); Llama architecture, so exp-026's LoRA target_modules apply byte-for-byte (Phi-3.5-mini's fused qkv_proj/gate_up_proj would not)"
+  }
+ },
+ "hf_revision_note": "The pipeline loads by model_id without a revision. The notebook asks the hub for each model's current main sha before its first GPU step and REFUSES if it is not hf_revision (exp-036's convention).",
+ "one_change": {
+  "factor": "base model (--model)",
+  "carried_by_the_model_folder": [
+   "Both folders are byte-copies of components/decomposer/models/qwen2_5_7b_instruct (prompt.md, prompt_unguided.md, every config field) except model_name, model_id and notes - so prompt text, chat-template split, generation block, few-shot k and post-processing equal the Qwen2.5-7B arm's (exp-021).",
+   "Chat template: both ChatML; for Qwen2.5 the same template as the 7B/14B. SmolLM2's template differs only in its default system line, which never fires because the prompt always supplies a system message (checked on CPU with both real tokenizers at the pinned revisions, transformers 5.5.4: the rendered string starts '<|im_start|>system\\nYou decompose questions...' for both; no BOS is prepended).",
+   "Stop token: eos <|im_end|> for both (Qwen 151645, SmolLM2 2); trl appends tokenizer.eos_token to each completion and run_decomposer.generate stops on tokenizer.eos_token_id, so training and inference agree.",
+   "Qwen2.5's hub generation_config carries repetition_penalty 1.1, which run_decomposer.generate does not override - exactly as in exp-021/exp-022 (same family). SmolLM2's generation_config has none. This is a property of the model, carried with it.",
+   "LoRA coverage: configs/finetune_decomposer.json lora.target_modules is kept byte-identical and every name exists in both architectures (Qwen2 and Llama), so the full attention and MLP of every layer is adapted, as for Mistral in exp-026. Trainable counts differ by architecture (expected 18,464,768 / 18,087,936 vs exp-026's 41,943,040).",
+   "Prompt length: the longest of exp-021's 120 logged few-shot prompts is 649 tokens with the Qwen tokenizer and 708 with SmolLM2's (CPU check); + max_new_tokens 1024 stays far below SmolLM2's 8,192 context."
+  ],
+  "no_hyperparameter_changed": "No training or decoding hyperparameter needed a change to transfer to these models (target module names exist in both; max_length 1024 fits; bf16 QLoRA works on any Ampere+ GPU). ADR 0050 item 3."
+ },
+ "inputs": {
+  "pool": {
+   "path_under_runs": "pool_sweep/pools/size2000_imbalanced_trial0_poolseed42/pool.jsonl",
+   "sha256": "cc3646625d759a1b58179b18c25f83d255db24f05acc08b666985af2e58d6646",
+   "rows": 2000,
+   "hop_counts": {
+    "2": 1461,
+    "3": 413,
+    "4": 126
+   }
+  },
+  "retrieval": {
+   "path_under_runs": "exp-014/retrieval/s2_pinned600_imbalanced_rerank_top5.jsonl",
+   "sha256": "3f95c7dc18c14fc6bea3473f1be5c0d7fb21b7b2f2b2a1175dbfaebb5092fdb0",
+   "rows": 600
+  },
+  "metaqa_kb_sha256": "9b4d3b3066266075ad1577b4beed68e6e112e76e1a29ed2cb00a2896d2b792af",
+  "metaqa_eval_set_manifest": "experiments/exp-039/eval_set_manifest.json",
+  "metaqa_mirror": "https://huggingface.co/datasets/camazlucas/MetaQA/resolve/f83854092893610686ab19f2038c039afa9bc643"
+ },
+ "train": {
+  "argv_template": [
+   "components/decomposer/train_lora.py",
+   "--arm",
+   "pool_2000_imbalanced",
+   "--model",
+   "{model}",
+   "--quantization",
+   "4bit",
+   "--seed",
+   "42",
+   "--output-root",
+   "runs/exp-044/{model}/train"
+  ],
+  "exp026_argv": [
+   "components/decomposer/train_lora.py",
+   "--arm",
+   "pool_2000_imbalanced",
+   "--quantization",
+   "4bit",
+   "--seed",
+   "42",
+   "--output-root",
+   "runs/exp-026"
+  ],
+  "exp036_note": "exp-036 added the same --model flag to exp-026's command for Qwen3.5-9B; exp-044 does the same for each small model.",
+  "gate": {
+   "training_source_sha256": "cc3646625d759a1b58179b18c25f83d255db24f05acc08b666985af2e58d6646",
+   "num_examples": 2000,
+   "hop_counts": {
+    "2": 1461,
+    "3": 413,
+    "4": 126
+   },
+   "eval_overlap_count": 0,
+   "quantization": "4bit",
+   "global_step": 250,
+   "seed": 42,
+   "model_id": "the model's model_id (models.<folder>.model_id)",
+   "same_commit_as_launch": true,
+   "clean_tree": true
+  },
+  "interrupted": "restarts from step 0 (ADR 0044 item 5); the incomplete directory is moved to runs/exp-044/{model}/train_incomplete/ and kept"
+ },
+ "musique": {
+  "prompted": {
+   "argv_template": [
+    "components/decomposer/run_decomposer.py",
+    "--model",
+    "{model}",
+    "--config",
+    "decomposer_musique.json",
+    "--condition",
+    "unguided",
+    "--seed",
+    "42",
+    "--quantization",
+    "4bit",
+    "--retrieval-input",
+    "runs/exp-014/retrieval/s2_pinned600_imbalanced_rerank_top5.jsonl"
+   ],
+   "exp021_argv": [
+    "components/decomposer/run_decomposer.py",
+    "--model",
+    "qwen2_5_7b_instruct",
+    "--config",
+    "decomposer_musique.json",
+    "--condition",
+    "unguided",
+    "--seed",
+    "42",
+    "--quantization",
+    "4bit",
+    "--retrieval-input",
+    "runs/exp-014/retrieval/s2_pinned600_imbalanced_rerank_top5.jsonl",
+    "--output-root",
+    "runs/exp-021/decomposer"
+   ],
+   "dir": "runs/exp-044/{model}/prompted",
+   "role": "exp-020/021/022/027's prompting command (unguided, 4-bit, few-shot from the size2000_imbalanced pool via exp-014's artifact) with the small model; the comparator of the primary pair"
+  },
+  "ft_4bit": {
+   "argv_template": [
+    "components/decomposer/run_decomposer.py",
+    "--model",
+    "{model}",
+    "--config",
+    "decomposer_musique.json",
+    "--condition",
+    "unguided",
+    "--seed",
+    "42",
+    "--quantization",
+    "4bit",
+    "--adapter",
+    "{adapter}",
+    "--no-few-shot",
+    "--retrieval-input",
+    "runs/exp-014/retrieval/s2_pinned600_imbalanced_rerank_top5.jsonl"
+   ],
+   "dir": "runs/exp-044/{model}/ft_4bit",
+   "role": "PRIMARY fine-tune evaluation: exp-026's protocol (--no-few-shot, exp-014 artifact as the query source) at the prompting arm's precision (4-bit), exp-036's precision-matched choice (ADR 0044)"
+  },
+  "ft_fp16": {
+   "argv_template": [
+    "components/decomposer/run_decomposer.py",
+    "--model",
+    "{model}",
+    "--config",
+    "decomposer_musique.json",
+    "--condition",
+    "unguided",
+    "--seed",
+    "42",
+    "--quantization",
+    "none",
+    "--adapter",
+    "{adapter}",
+    "--no-few-shot",
+    "--retrieval-input",
+    "runs/exp-014/retrieval/s2_pinned600_imbalanced_rerank_top5.jsonl"
+   ],
+   "dir": "runs/exp-044/{model}/ft_fp16",
+   "role": "SECONDARY: exp-026's evaluation exactly (quantization none = the folder's float16); runs after the primary and the MetaQA arms, and its failure (memory or the output-health gate) costs nothing else"
+  },
+  "evaluator_argv": [
+   "scripts/musique_decompositions_evaluator.py",
+   "--predictions",
+   "{results}",
+   "--run-dir",
+   "{run_dir}",
+   "--out-prefix",
+   "eval",
+   "--seed",
+   "42"
+  ]
+ },
+ "metaqa": {
+  "_note": "exp-039's pipeline (ADR 0045) with the small models: 250/hop eval set drawn by exp-039's step and checked against experiments/exp-039/eval_set_manifest.json; decode 4-bit greedy; compile-execute STRICT (primary) and LENIENT (secondary) on kb.txt; NOT GRAG.",
+  "prompted_argv_template": [
+   "components/decomposer/run_decomposer.py",
+   "--model",
+   "{model}",
+   "--config",
+   "decomposer_metaqa_eval250.json",
+   "--seed",
+   "42",
+   "--quantization",
+   "4bit"
+  ],
+  "ft_argv_template": [
+   "components/decomposer/run_decomposer.py",
+   "--model",
+   "{model}",
+   "--config",
+   "decomposer_metaqa_eval250.json",
+   "--seed",
+   "42",
+   "--quantization",
+   "4bit",
+   "--adapter",
+   "{adapter}",
+   "--no-few-shot"
+  ],
+  "adapter": "the exp-044 MuSiQue pool adapter of the same model (as exp-039's ft arms used exp-026's / exp-036's)",
+  "compile_execute_strict_config": "metaqa_compile_execute_eval250.json",
+  "compile_execute_lenient_config": "metaqa_compile_execute_eval250_lenient.json",
+  "report_config": "metaqa_arm_report_exp044.json",
+  "arms": [
+   "qwen2_5_1_5b_instruct_prompted",
+   "qwen2_5_1_5b_instruct_ft",
+   "smollm2_1_7b_instruct_prompted",
+   "smollm2_1_7b_instruct_ft"
+  ]
+ },
+ "canary": {
+  "rows": 20,
+  "_note": "20-row decodes (--sample-size 20 --allow-unpinned-eval-set, own dirs under runs/exp-044/{model}/canary_*) before each model's first decode and before each full adapter evaluation (4-bit and fp16). Never compared."
+ },
+ "eval_gate": {
+  "rows": 600,
+  "rows_per_hop": {
+   "2": 200,
+   "3": 200,
+   "4": 200
+  },
+  "retrieval_input_sha256": "3f95c7dc18c14fc6bea3473f1be5c0d7fb21b7b2f2b2a1175dbfaebb5092fdb0",
+  "adapter_prompt_parity_mismatches": 0,
+  "anchor_prompts_expected": 45,
+  "same_commit_as_launch": true
+ },
+ "metaqa_gate": {
+  "rows": 750,
+  "rows_per_hop": {
+   "1": 250,
+   "2": 250,
+   "3": 250
+  },
+  "same_commit_as_launch": true
+ },
+ "output_health": {
+  "_note": "Pre-declared and ARBITRARY beyond what is stated. Small models are expected to fail in ways a 7B does not (empty rows, runaway generations to max_new_tokens); those failures are part of what exp-044 measures, so on FULL runs only a numerically broken run blocks evaluation: more than max_empty_fraction_full empty rows, or more than max_degenerate_fraction rows containing degenerate_marker (a run of 8 '!' = token id 0 of the Qwen tokenizers, what greedy argmax returns over all-NaN logits; SmolLM2's id 0 is a special token, so its NaN failure shows up as empty rows instead). Rows at max_new_tokens are counted and reported, never blocking. CANARIES (n=20) block on the same two checks plus not-all-empty.",
+  "max_empty_fraction_full": 0.25,
+  "max_empty_fraction_canary": 0.25,
+  "degenerate_marker": "!!!!!!!!",
+  "max_degenerate_fraction": 0.01,
+  "at_max_new_tokens": "reported only"
+ },
+ "compare": {
+  "_note": "experiments/exp-044/compare.py (CPU): exp-029's run_pair + Holm (ADR 0009, 0036), exp-036/exp-041's family helpers. Fixed here before any exp-044 number exists (ADR 0036 item 5). Comparator per-item files for the descriptive table are exp-032's re-parsed re-evaluations (ADR 0039).",
+  "report_card_metrics": [
+   "break_exact_match",
+   "sari",
+   "ged",
+   "chain_validity",
+   "hop_count_exact_match",
+   "under_decomposition",
+   "over_decomposition"
+  ],
+  "strata": [
+   "overall",
+   "2",
+   "3",
+   "4"
+  ],
+  "systems": {
+   "qwen2_5_1_5b_instruct_prompted": "runs/exp-044/qwen2_5_1_5b_instruct/prompted/eval/eval_per_item.json",
+   "qwen2_5_1_5b_instruct_ft_4bit": "runs/exp-044/qwen2_5_1_5b_instruct/ft_4bit/eval/eval_per_item.json",
+   "qwen2_5_1_5b_instruct_ft_fp16": "runs/exp-044/qwen2_5_1_5b_instruct/ft_fp16/eval/eval_per_item.json",
+   "smollm2_1_7b_instruct_prompted": "runs/exp-044/smollm2_1_7b_instruct/prompted/eval/eval_per_item.json",
+   "smollm2_1_7b_instruct_ft_4bit": "runs/exp-044/smollm2_1_7b_instruct/ft_4bit/eval/eval_per_item.json",
+   "smollm2_1_7b_instruct_ft_fp16": "runs/exp-044/smollm2_1_7b_instruct/ft_fp16/eval/eval_per_item.json"
+  },
+  "required_systems": [
+   "qwen2_5_1_5b_instruct_prompted",
+   "qwen2_5_1_5b_instruct_ft_4bit",
+   "smollm2_1_7b_instruct_prompted",
+   "smollm2_1_7b_instruct_ft_4bit"
+  ],
+  "primary_pairs": {
+   "qwen2_5_1_5b_instruct_ft_vs_prompted": {
+    "system_a": "qwen2_5_1_5b_instruct_ft_4bit",
+    "system_b": "qwen2_5_1_5b_instruct_prompted",
+    "families": {
+     "F1_qwen2_5_1_5b_overall": [
+      "overall"
+     ],
+     "F2_qwen2_5_1_5b_per_hop": [
+      "2",
+      "3",
+      "4"
+     ]
+    }
+   },
+   "smollm2_1_7b_instruct_ft_vs_prompted": {
+    "system_a": "smollm2_1_7b_instruct_ft_4bit",
+    "system_b": "smollm2_1_7b_instruct_prompted",
+    "families": {
+     "F1_smollm2_1_7b_overall": [
+      "overall"
+     ],
+     "F2_smollm2_1_7b_per_hop": [
+      "2",
+      "3",
+      "4"
+     ]
+    }
+   }
+  },
+  "family_sizes": {
+   "overall": 7,
+   "per_hop": 21
+  },
+  "family_note": "exp-036's F1/F2 shape per model: the fine-tuning gain on that model, same base, same precision (4-bit), same 600; what moves is adapter + zero-shot prompt vs no adapter + retrieved exemplars. Each model is its own question, so its families are its own (no pooled Holm across models).",
+  "context_pairs": {
+   "_note": "uncorrected, in no family; reported with the confound named. A pair whose file is missing (e.g. a failed fp16 gate, or a comparator not restored) is skipped and recorded.",
+   "qwen2_5_1_5b_instruct_ft_fp16_vs_prompted": {
+    "system_a": "qwen2_5_1_5b_instruct_ft_fp16",
+    "system_b": "qwen2_5_1_5b_instruct_prompted",
+    "confound": "precision differs (fp16 vs 4-bit) - the shape of exp-026 vs exp-020"
+   },
+   "smollm2_1_7b_instruct_ft_fp16_vs_prompted": {
+    "system_a": "smollm2_1_7b_instruct_ft_fp16",
+    "system_b": "smollm2_1_7b_instruct_prompted",
+    "confound": "precision differs (fp16 vs 4-bit)"
+   },
+   "qwen2_5_1_5b_instruct_ft_fp16_vs_ft_4bit": {
+    "system_a": "qwen2_5_1_5b_instruct_ft_fp16",
+    "system_b": "qwen2_5_1_5b_instruct_ft_4bit",
+    "confound": "none: the same adapter at two precisions"
+   },
+   "smollm2_1_7b_instruct_ft_fp16_vs_ft_4bit": {
+    "system_a": "smollm2_1_7b_instruct_ft_fp16",
+    "system_b": "smollm2_1_7b_instruct_ft_4bit",
+    "confound": "none: the same adapter at two precisions"
+   },
+   "qwen2_5_1_5b_prompted_vs_exp021_qwen2_5_7b": {
+    "system_a": "qwen2_5_1_5b_instruct_prompted",
+    "system_b": "exp021_qwen2_5_7b_prompted_4bit",
+    "confound": "size only (family, prompt, precision, pool held): the Qwen2.5 size line"
+   },
+   "smollm2_prompted_vs_qwen2_5_1_5b_prompted": {
+    "system_a": "smollm2_1_7b_instruct_prompted",
+    "system_b": "qwen2_5_1_5b_instruct_prompted",
+    "confound": "family AND size (1.71B vs 1.54B) AND training data move together"
+   },
+   "smollm2_ft_vs_qwen2_5_1_5b_ft": {
+    "system_a": "smollm2_1_7b_instruct_ft_4bit",
+    "system_b": "qwen2_5_1_5b_instruct_ft_4bit",
+    "confound": "family AND size move together"
+   }
+  },
+  "descriptive": {
+   "_note": "Where the small models sit beside the 7-14B arms: report-card means overall and per hop for every system present; no test. Missing files are listed, never fatal.",
+   "systems": {
+    "exp015_mistral7b_prompted_fp16": "runs/exp-032/exp-015/eval/eval_per_item.json",
+    "exp020_mistral7b_prompted_4bit": "runs/exp-032/exp-020/eval/eval_per_item.json",
+    "exp021_qwen2_5_7b_prompted_4bit": "runs/exp-032/exp-021/eval/eval_per_item.json",
+    "exp022_qwen2_5_14b_prompted_4bit": "runs/exp-032/exp-022/eval/eval_per_item.json",
+    "exp027_qwen3_5_9b_prompted_4bit": "runs/exp-032/exp-027/eval/eval_per_item.json",
+    "exp026_mistral7b_ft_fp16": "runs/exp-032/exp-026/eval/eval_per_item.json",
+    "exp036_qwen3_5_9b_ft_4bit": "runs/exp-036/eval_4bit/eval_per_item.json",
+    "exp036_qwen3_5_9b_ft_fp16": "runs/exp-036/eval_fp16/eval_per_item.json"
+   }
+  },
+  "holm_p_basis": "ADR 0036 item 3: exact McNemar p (binary terms), paired-t p (sari, ged, chain_validity)."
+ },
+ "metaqa_compare": {
+  "_note": "scripts/metaqa_arm_report.py with configs/metaqa_arm_report_exp044.json: per hop exact McNemar on STRICT answer EM, ft vs prompted for each model, one Holm family of 2 comparisons x 3 hops = 6 (exp-039's shape, ADR 0045); the script's secondary families (Jaccard paired t, EM over both-compiled items, lenient EM) come with it."
+ },
+ "break_rescore": {
+  "_note": "NOT run in the notebook: the Colab venv has no spaCy and break_hg_rescore.py's GED is CPU-heavy (exp-035/exp-042 ran it on contabo, 6 workers). After the per-item files are copied back, the lead runs `bash experiments/exp-044/run.sh break_rescore` on contabo in exp-035's venv (PY=<that venv>/bin/python). Descriptive only: configs/break_hg_rescore_exp044.json has no paired family, exactly as exp-042.",
+  "config": "break_hg_rescore_exp044.json",
+  "run_dir": "runs/exp-044/break_rescore"
+ },
+ "gpu": {
+  "min_total_vram_gib": 16,
+  "min_compute_capability": [
+   8,
+   0
+  ],
+  "requirement_text": ">= 16 GiB total and bf16 (training is bf16 QLoRA): L4, A100, H100 or G4. The runtime may be shared with exp-041 on one L4, hence the free-VRAM gate per step.",
+  "free_vram_gate_gib": {
+   "_note": "run.sh refuses a step (exit 4, nothing started) when nvidia-smi total - used is below this. ESTIMATES (unmeasured for these models) + margin, scaled from measured references: exp-026 Mistral-7B 4-bit QLoRA training peak 5.035 GiB allocated (32k vocab); exp-020 Mistral-7B 4-bit decode ~4.8 GiB; exp-026 fp16 7.25B + adapter 14,438 MiB. Set low on purpose so this notebook can share an L4 with exp-041 (whose fp16 eval needs 15.5 GiB free): with exp-041's eval resident (~14.1 GiB) an L4 has ~8 GiB left, enough for any step here.",
+   "train": 7,
+   "train_basis": "estimate 3.5-5 GiB: 4-bit linears ~1.0-1.2 GB + the tied embedding upcast to fp32 by prepare_model_for_kbit_training (Qwen 151,936 x 1536 = 0.93 GB; SmolLM2 49,152 x 2048 = 0.40 GB) + fp32 logits and their gradient at 1024 tokens (Qwen ~1.2 GB, SmolLM2 ~0.4 GB) + LoRA/optimizer/activations ~0.5 GB",
+   "decode_fp16": 6,
+   "decode_fp16_basis": "estimate 3.5-4.5 GiB: 1.54-1.71B params x 2 bytes = 2.9-3.2 GiB + adapter + KV cache (SmolLM2 has no GQA: 24 x 2 x 2048 x 2 bytes = 0.19 MiB/token, ~0.33 GiB at 1,730 tokens) + CUDA context",
+   "decode_4bit": 4,
+   "decode_4bit_basis": "estimate 1.5-2.5 GiB: ~1.0-1.2 GB of 4-bit weights (embeddings stay 16-bit) + KV cache + CUDA context; also covers the e5-small retriever the MetaQA path loads"
+  }
+ },
+ "wall_clock_estimate": {
+  "_note": "ESTIMATES, not measurements, for an L4 used by this notebook ALONE; sharing the GPU with exp-041 can stretch every step by up to ~2x (compute contention). Bases: exp-026 (3090) 6.3 s/step training a 7.25B 4-bit QLoRA; exp-021 Qwen2.5-7B 4-bit few-shot decode on the 3090. Small models are overhead-bound rather than bandwidth-bound in decoding, so time does not fall with parameter count: assumed 25-45 tok/s for 4-bit (bitsandbytes) and 35-60 tok/s for fp16 on an L4, 40-120 generated tokens per row, plus any runaway rows (a row that reaches max_new_tokens 1024 costs ~25-40 s; 5% runaway rows add ~13-20 min per 600). Training: 250 steps at ~2-5 s/step.",
+  "L4": {
+   "setup_min": [
+    15,
+    30
+   ],
+   "per_model": {
+    "canary_prompted_min": [
+     2,
+     5
+    ],
+    "musique_prompted_600_min": [
+     12,
+     40
+    ],
+    "train_250_steps_min": [
+     8,
+     25
+    ],
+    "canary_plus_ft_4bit_600_min": [
+     10,
+     35
+    ],
+    "metaqa_prompted_750_plus_ce_min": [
+     12,
+     40
+    ],
+    "metaqa_ft_750_plus_ce_min": [
+     10,
+     35
+    ],
+    "canary_plus_ft_fp16_600_min": [
+     6,
+     25
+    ]
+   },
+   "per_model_total_h": [
+    1.0,
+    3.4
+   ],
+   "report_and_compare_cpu_min": [
+    5,
+    15
+   ],
+   "total_h_alone": [
+    2.3,
+    7.5
+   ],
+   "total_h_sharing_with_exp041": "up to ~2x the per-step times while both run"
+  }
+ }
+}

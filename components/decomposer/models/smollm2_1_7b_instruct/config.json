@@ -1,0 +1,39 @@
+{
+  "component": "decomposer",
+  "model_name": "smollm2_1_7b_instruct",
+  "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "prompt_file": "prompt.md",
+  "unguided_prompt_file": "prompt_unguided.md",
+  "prompt_style": "chat_template",
+  "chat_template": {
+    "split_marker": "<<<USER>>>",
+    "enable_thinking": false
+  },
+  "generation": {
+    "max_new_tokens": 256,
+    "do_sample": false,
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "loader": {
+    "trust_remote_code": false,
+    "quantization": "none",
+    "cuda_dtype": "float16",
+    "cpu_dtype": "float32",
+    "device_map_cuda": "auto"
+  },
+  "few_shot": {
+    "enabled": true,
+    "k": 3
+  },
+  "post_process": {
+    "strip_think": false,
+    "truncate_at": [
+      "Question:"
+    ]
+  },
+  "logging": {
+    "prompt_log_every": 5
+  },
+  "notes": "Registered for exp-044 (ADR 0050): the second small decomposer, a different family from Qwen2.5 at a similar size. Chosen over Llama-3.2-1B/3B-Instruct and gemma-2-2b-it because those hub repos are gated (the Colab HF token's licence acceptances cannot be checked from the laptop), and over Phi-3.5-mini-instruct (3.8B) because its fused qkv_proj / gate_up_proj modules would force a change to configs/finetune_decomposer.json lora.target_modules - SmolLM2 is LlamaForCausalLM, so exp-026's target_modules list applies unchanged. Every field, prompt.md and prompt_unguided.md are byte-copies of qwen2_5_7b_instruct's: the prompt is written for a system/user chat template split on <<<USER>>>, and SmolLM2's chat template is ChatML with the same <|im_start|>role ... <|im_end|> shape, so nothing is re-authored; the parity guard holds by construction. Hub facts read 2026-12-09 at revision 31b70e2e869a7173562077fd711b654946d38674 (HF API: not gated, licence apache-2.0): LlamaForCausalLM, 24 layers, hidden 2048, 32 query / 32 KV heads, intermediate 8192, vocab 49,152, tie_word_embeddings true, max_position_embeddings 8192, bf16 weights; safetensors total 1,711,376,384 parameters - under decomposer_max_params and the standing 8e9. trust_remote_code=false: model_type llama is native. Chat template: the default 'You are a helpful AI assistant named SmolLM...' system line is emitted only when the first message is not a system message; ours always is. enable_thinking is not referenced by the template (jinja ignores the extra kwarg). Tokenizer: eos = pad = <|im_end|> (id 2), bos <|im_start|> but tokenizer.json has no post_processor, so no BOS is prepended to the rendered chat string; train_lora.py and trl then behave as for Mistral, whose pad is also set to eos (trl pads labels with -100, so the appended eos stays in the loss). generation_config has no repetition penalty or sampling defaults. Token id 0 is <|endoftext|> (special), so an all-NaN-logits fp16 failure decodes to an EMPTY row rather than a run of '!' - exp-044's empty-row gate covers it. strip_think=false: not a reasoning model. quantization none is the folder default; exp-044 passes --quantization explicitly on every run."
+}
