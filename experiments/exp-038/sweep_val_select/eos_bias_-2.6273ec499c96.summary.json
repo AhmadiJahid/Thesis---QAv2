@@ -1,0 +1,107 @@
+{
+ "candidate": {
+  "name": "eos_bias_-2",
+  "kind": "token_logit_bias",
+  "token_ids": "eos",
+  "bias": -2.0,
+  "role": "control"
+ },
+ "candidate_sha256": "6273ec499c964fde083c1ce03b380539fdef5de0ee430ba718baff4ae827a926",
+ "split": "val_select",
+ "seconds": 81.1,
+ "summary": {
+  "overall": {
+   "n": 300,
+   "hop_count_exact_match_rate": 0.82,
+   "under_decomposition_rate": 0.15,
+   "over_decomposition_rate": 0.03,
+   "mean_pred_steps": 2.87,
+   "mean_signed_error": -0.13,
+   "counts": {
+    "exact": 246,
+    "under": 45,
+    "over": 9
+   },
+   "pred_step_hist": {
+    "2": 115,
+    "3": 111,
+    "4": 72,
+    "5": 2
+   }
+  },
+  "hop2": {
+   "n": 100,
+   "hop_count_exact_match_rate": 0.97,
+   "under_decomposition_rate": 0.0,
+   "over_decomposition_rate": 0.03,
+   "mean_pred_steps": 2.03,
+   "mean_signed_error": 0.03,
+   "counts": {
+    "exact": 97,
+    "under": 0,
+    "over": 3
+   },
+   "pred_step_hist": {
+    "2": 97,
+    "3": 3
+   }
+  },
+  "hop3": {
+   "n": 100,
+   "hop_count_exact_match_rate": 0.81,
+   "under_decomposition_rate": 0.15,
+   "over_decomposition_rate": 0.04,
+   "mean_pred_steps": 2.89,
+   "mean_signed_error": -0.11,
+   "counts": {
+    "exact": 81,
+    "under": 15,
+    "over": 4
+   },
+   "pred_step_hist": {
+    "2": 15,
+    "3": 81,
+    "4": 4
+   }
+  },
+  "hop4": {
+   "n": 100,
+   "hop_count_exact_match_rate": 0.68,
+   "under_decomposition_rate": 0.3,
+   "over_decomposition_rate": 0.02,
+   "mean_pred_steps": 3.69,
+   "mean_signed_error": -0.31,
+   "counts": {
+    "exact": 68,
+    "under": 30,
+    "over": 2
+   },
+   "pred_step_hist": {
+    "2": 3,
+    "3": 27,
+    "4": 68,
+    "5": 2
+   }
+  }
+ },
+ "hit_max_new_tokens": 0,
+ "edit": {
+  "kind": "token_logit_bias",
+  "label": "eos_bias_-2",
+  "tensors": [
+   {
+    "name": "lm_head.bias",
+    "rows": [
+     2
+    ],
+    "numel": 1
+   }
+  ],
+  "lm_head_embed_untied": true,
+  "lm_head_bias_created": true,
+  "token_ids_resolved": [
+   2
+  ],
+  "parameters_changed": 1
+ }
+}

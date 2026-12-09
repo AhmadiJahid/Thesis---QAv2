@@ -1,0 +1,220 @@
+{
+ "chosen": "orth_stop_vs_continue_L27_a0.5",
+ "admissible": [
+  "orth_stop_vs_continue_L28_a0.5",
+  "orth_stop_vs_continue_L27_a0.5",
+  "orth_stop_vs_continue_L16_a0.5",
+  "orth_premature_vs_correct_stop_L17_a0.5",
+  "orth_premature_vs_correct_stop_L17_a1.0",
+  "orth_premature_vs_correct_stop_L18_a0.5",
+  "orth_premature_vs_correct_stop_L18_a1.0",
+  "orth_premature_vs_correct_stop_L20_a0.5",
+  "orth_premature_vs_correct_stop_L20_a1.0"
+ ],
+ "rejected": {
+  "orth_stop_vs_continue_L28_a1.0": [
+   "over_decomposition rise above limit",
+   "2-hop hop-count EM drop above limit"
+  ],
+  "orth_stop_vs_continue_L26_a0.5": [
+   "over_decomposition rise above limit",
+   "2-hop hop-count EM drop above limit"
+  ],
+  "orth_stop_vs_continue_L26_a1.0": [
+   "over_decomposition rise above limit",
+   "2-hop hop-count EM drop above limit"
+  ],
+  "orth_stop_vs_continue_L27_a1.0": [
+   "over_decomposition rise above limit",
+   "2-hop hop-count EM drop above limit"
+  ],
+  "orth_stop_vs_continue_L16_a1.0": [
+   "over_decomposition rise above limit",
+   "2-hop hop-count EM drop above limit"
+  ]
+ },
+ "beats_controls_on_val_hop_em": {
+  "eos_bias_-0.5": true,
+  "eos_bias_-1": true,
+  "eos_bias_-2": true,
+  "eos_bias_-3": true,
+  "eos_bias_-4": true,
+  "eos_bias_-6": true,
+  "final_norm_x0.6": true
+ },
+ "beats_all_controls": true,
+ "length_match": {
+  "tolerance_mean_steps": 0.05,
+  "edit_mean_steps_val_select": 2.9033333333333333,
+  "control_mean_steps_val_select": 2.8933333333333335,
+  "gap_val_select": -0.009999999999999787,
+  "within_tolerance": true,
+  "refined_candidates_swept": 0
+ },
+ "length_matched_eos_control": "eos_bias_-4",
+ "chosen_candidate": {
+  "name": "orth_stop_vs_continue_L27_a0.5",
+  "kind": "orthogonalize",
+  "direction": "stop_vs_continue",
+  "direction_layer": 27,
+  "alpha": 0.5,
+  "layers": "all",
+  "matrices": [
+   "o_proj",
+   "down_proj",
+   "embed_tokens"
+  ],
+  "role": "edit"
+ },
+ "rule": {
+  "max_over_increase": 0.05,
+  "max_hop2_em_drop": 0.05,
+  "_note": "Pre-registered default rule (src/weight_space.py select_candidate); controls compared against are the EOS-bias candidates and the norm-only sanity check. Claude, inspecting the saved statistics, may choose differently only with a written reason in experiments/exp-038/choices.md BEFORE any pinned-600 generation."
+ },
+ "table": {
+  "baseline": {
+   "hop_count_exact_match_rate": 0.81,
+   "under_decomposition_rate": 0.16,
+   "over_decomposition_rate": 0.03,
+   "mean_pred_steps": 2.86
+  },
+  "orth_stop_vs_continue_L28_a0.5": {
+   "hop_count_exact_match_rate": 0.8266666666666667,
+   "under_decomposition_rate": 0.14,
+   "over_decomposition_rate": 0.03333333333333333,
+   "mean_pred_steps": 3.0766666666666667
+  },
+  "orth_stop_vs_continue_L28_a1.0": {
+   "hop_count_exact_match_rate": 0.31666666666666665,
+   "under_decomposition_rate": 0.04,
+   "over_decomposition_rate": 0.6433333333333333,
+   "mean_pred_steps": 50.8
+  },
+  "orth_stop_vs_continue_L26_a0.5": {
+   "hop_count_exact_match_rate": 0.79,
+   "under_decomposition_rate": 0.11,
+   "over_decomposition_rate": 0.1,
+   "mean_pred_steps": 6.623333333333333
+  },
+  "orth_stop_vs_continue_L26_a1.0": {
+   "hop_count_exact_match_rate": 0.31,
+   "under_decomposition_rate": 0.04,
+   "over_decomposition_rate": 0.65,
+   "mean_pred_steps": 46.04333333333334
+  },
+  "orth_stop_vs_continue_L27_a0.5": {
+   "hop_count_exact_match_rate": 0.8433333333333334,
+   "under_decomposition_rate": 0.12333333333333334,
+   "over_decomposition_rate": 0.03333333333333333,
+   "mean_pred_steps": 2.9033333333333333
+  },
+  "orth_stop_vs_continue_L27_a1.0": {
+   "hop_count_exact_match_rate": 0.36666666666666664,
+   "under_decomposition_rate": 0.03666666666666667,
+   "over_decomposition_rate": 0.5966666666666667,
+   "mean_pred_steps": 47.18
+  },
+  "orth_stop_vs_continue_L16_a0.5": {
+   "hop_count_exact_match_rate": 0.7933333333333333,
+   "under_decomposition_rate": 0.17,
+   "over_decomposition_rate": 0.03666666666666667,
+   "mean_pred_steps": 2.8633333333333333
+  },
+  "orth_stop_vs_continue_L16_a1.0": {
+   "hop_count_exact_match_rate": 0.4766666666666667,
+   "under_decomposition_rate": 0.09333333333333334,
+   "over_decomposition_rate": 0.43,
+   "mean_pred_steps": 35.54666666666667
+  },
+  "actadd_stop_vs_continue_L28": {
+   "hop_count_exact_match_rate": 0.016666666666666666,
+   "under_decomposition_rate": 0.0,
+   "over_decomposition_rate": 0.9833333333333333,
+   "mean_pred_steps": 84.70666666666666
+  },
+  "orth_premature_vs_correct_stop_L17_a0.5": {
+   "hop_count_exact_match_rate": 0.8,
+   "under_decomposition_rate": 0.16666666666666666,
+   "over_decomposition_rate": 0.03333333333333333,
+   "mean_pred_steps": 2.8666666666666667
+  },
+  "orth_premature_vs_correct_stop_L17_a1.0": {
+   "hop_count_exact_match_rate": 0.7733333333333333,
+   "under_decomposition_rate": 0.19333333333333333,
+   "over_decomposition_rate": 0.03333333333333333,
+   "mean_pred_steps": 2.8366666666666664
+  },
+  "orth_premature_vs_correct_stop_L18_a0.5": {
+   "hop_count_exact_match_rate": 0.8033333333333333,
+   "under_decomposition_rate": 0.16333333333333333,
+   "over_decomposition_rate": 0.03333333333333333,
+   "mean_pred_steps": 2.8566666666666665
+  },
+  "orth_premature_vs_correct_stop_L18_a1.0": {
+   "hop_count_exact_match_rate": 0.7933333333333333,
+   "under_decomposition_rate": 0.17666666666666667,
+   "over_decomposition_rate": 0.03,
+   "mean_pred_steps": 2.8433333333333333
+  },
+  "orth_premature_vs_correct_stop_L20_a0.5": {
+   "hop_count_exact_match_rate": 0.8166666666666667,
+   "under_decomposition_rate": 0.16333333333333333,
+   "over_decomposition_rate": 0.02,
+   "mean_pred_steps": 2.8466666666666667
+  },
+  "orth_premature_vs_correct_stop_L20_a1.0": {
+   "hop_count_exact_match_rate": 0.8066666666666666,
+   "under_decomposition_rate": 0.17,
+   "over_decomposition_rate": 0.023333333333333334,
+   "mean_pred_steps": 2.84
+  },
+  "actadd_premature_vs_correct_stop_L17": {
+   "hop_count_exact_match_rate": 0.81,
+   "under_decomposition_rate": 0.16,
+   "over_decomposition_rate": 0.03,
+   "mean_pred_steps": 2.8633333333333333
+  },
+  "eos_bias_-0.5": {
+   "hop_count_exact_match_rate": 0.8133333333333334,
+   "under_decomposition_rate": 0.15666666666666668,
+   "over_decomposition_rate": 0.03,
+   "mean_pred_steps": 2.8633333333333333
+  },
+  "eos_bias_-1": {
+   "hop_count_exact_match_rate": 0.8133333333333334,
+   "under_decomposition_rate": 0.15666666666666668,
+   "over_decomposition_rate": 0.03,
+   "mean_pred_steps": 2.8633333333333333
+  },
+  "eos_bias_-2": {
+   "hop_count_exact_match_rate": 0.82,
+   "under_decomposition_rate": 0.15,
+   "over_decomposition_rate": 0.03,
+   "mean_pred_steps": 2.87
+  },
+  "eos_bias_-3": {
+   "hop_count_exact_match_rate": 0.82,
+   "under_decomposition_rate": 0.14333333333333334,
+   "over_decomposition_rate": 0.03666666666666667,
+   "mean_pred_steps": 2.8833333333333333
+  },
+  "eos_bias_-4": {
+   "hop_count_exact_match_rate": 0.8233333333333334,
+   "under_decomposition_rate": 0.13666666666666666,
+   "over_decomposition_rate": 0.04,
+   "mean_pred_steps": 2.8933333333333335
+  },
+  "eos_bias_-6": {
+   "hop_count_exact_match_rate": 0.7866666666666666,
+   "under_decomposition_rate": 0.13666666666666666,
+   "over_decomposition_rate": 0.07666666666666666,
+   "mean_pred_steps": 5.653333333333333
+  },
+  "final_norm_x0.6": {
+   "hop_count_exact_match_rate": 0.81,
+   "under_decomposition_rate": 0.16,
+   "over_decomposition_rate": 0.03,
+   "mean_pred_steps": 2.86
+  }
+ }
+}

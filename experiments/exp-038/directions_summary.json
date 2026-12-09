@@ -1,0 +1,2743 @@
+{
+ "layers": 32,
+ "directions": {
+  "stop_vs_continue": [
+   {
+    "layer": 0,
+    "diff_norm": 0.048316619309467033,
+    "mean_resid_norm": 0.2726864400115183,
+    "relative_norm": 0.17718746596796722,
+    "val_auroc": 0.7596007893139041,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": false
+   },
+   {
+    "layer": 1,
+    "diff_norm": 0.07841158229618352,
+    "mean_resid_norm": 0.431533683224084,
+    "relative_norm": 0.18170443083458324,
+    "val_auroc": 0.7648755312689739,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": false
+   },
+   {
+    "layer": 2,
+    "diff_norm": 0.1135415664110168,
+    "mean_resid_norm": 0.6383070022510043,
+    "relative_norm": 0.17787924307677944,
+    "val_auroc": 0.7629022465088039,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 3,
+    "diff_norm": 0.15709554099072284,
+    "mean_resid_norm": 0.8344832306632494,
+    "relative_norm": 0.18825488064734736,
+    "val_auroc": 0.7787264723740134,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 4,
+    "diff_norm": 0.20412605582186344,
+    "mean_resid_norm": 1.1107556478108662,
+    "relative_norm": 0.1837722420985799,
+    "val_auroc": 0.7934122647237402,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 5,
+    "diff_norm": 0.26784110956043616,
+    "mean_resid_norm": 1.365093871641467,
+    "relative_norm": 0.19620709983729448,
+    "val_auroc": 0.8109820886460231,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 6,
+    "diff_norm": 0.32815796183675616,
+    "mean_resid_norm": 1.6820835237540683,
+    "relative_norm": 0.19509017073324297,
+    "val_auroc": 0.8232392228293868,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 7,
+    "diff_norm": 0.43228142138455605,
+    "mean_resid_norm": 2.06751119888817,
+    "relative_norm": 0.2090829890628988,
+    "val_auroc": 0.8624013357619915,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 8,
+    "diff_norm": 0.5520326229040077,
+    "mean_resid_norm": 2.3236760471277034,
+    "relative_norm": 0.2375686677953131,
+    "val_auroc": 0.8977307225258045,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 9,
+    "diff_norm": 0.6942368746606404,
+    "mean_resid_norm": 2.7107024288678025,
+    "relative_norm": 0.2561095852009868,
+    "val_auroc": 0.9094186399514268,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 10,
+    "diff_norm": 0.9018984317114656,
+    "mean_resid_norm": 3.1885046602149743,
+    "relative_norm": 0.28285937385164683,
+    "val_auroc": 0.9442547055251973,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 11,
+    "diff_norm": 1.1756550338769642,
+    "mean_resid_norm": 3.605804944873035,
+    "relative_norm": 0.3260451000125745,
+    "val_auroc": 0.973095021250759,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 12,
+    "diff_norm": 1.5640222842052616,
+    "mean_resid_norm": 3.9365487958024454,
+    "relative_norm": 0.39730798863029043,
+    "val_auroc": 0.9852762598664238,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 13,
+    "diff_norm": 1.9371214560504768,
+    "mean_resid_norm": 4.430320852643879,
+    "relative_norm": 0.43724179816332315,
+    "val_auroc": 0.9924863387978142,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 14,
+    "diff_norm": 2.1761376738337264,
+    "mean_resid_norm": 4.76047763563039,
+    "relative_norm": 0.457125910548587,
+    "val_auroc": 0.9942319368548876,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 15,
+    "diff_norm": 2.6679860161117457,
+    "mean_resid_norm": 5.393255541391786,
+    "relative_norm": 0.4946893384961403,
+    "val_auroc": 0.9963949605343048,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 16,
+    "diff_norm": 2.96466027843164,
+    "mean_resid_norm": 6.00560837260711,
+    "relative_norm": 0.49364861884003325,
+    "val_auroc": 0.997761080752884,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 17,
+    "diff_norm": 3.452305750514146,
+    "mean_resid_norm": 6.890704288349127,
+    "relative_norm": 0.5010091285373165,
+    "val_auroc": 0.9976851851851852,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 18,
+    "diff_norm": 3.8859684223377147,
+    "mean_resid_norm": 7.638119762186029,
+    "relative_norm": 0.5087598182966369,
+    "val_auroc": 0.9972677595628415,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 19,
+    "diff_norm": 4.572410679453131,
+    "mean_resid_norm": 8.884881384704528,
+    "relative_norm": 0.5146282185966615,
+    "val_auroc": 0.9976851851851852,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 20,
+    "diff_norm": 4.8245488378916335,
+    "mean_resid_norm": 9.827478424204568,
+    "relative_norm": 0.49092438870270333,
+    "val_auroc": 0.9963949605343048,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 21,
+    "diff_norm": 5.29966385991768,
+    "mean_resid_norm": 11.102349432717576,
+    "relative_norm": 0.47734615921023626,
+    "val_auroc": 0.9927519732847602,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 22,
+    "diff_norm": 5.619427945323205,
+    "mean_resid_norm": 12.050317067771052,
+    "relative_norm": 0.46633029767760553,
+    "val_auroc": 0.9906268973891925,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 23,
+    "diff_norm": 7.293266294350171,
+    "mean_resid_norm": 13.52521951146848,
+    "relative_norm": 0.5392345971291608,
+    "val_auroc": 0.9983302975106254,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 24,
+    "diff_norm": 7.606556711458341,
+    "mean_resid_norm": 14.494360099786576,
+    "relative_norm": 0.5247942412835697,
+    "val_auroc": 0.9990133576199149,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 25,
+    "diff_norm": 8.458562837537562,
+    "mean_resid_norm": 15.67626050175022,
+    "relative_norm": 0.5395778436185837,
+    "val_auroc": 0.9989754098360656,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 26,
+    "diff_norm": 10.146705184705937,
+    "mean_resid_norm": 17.279406269442617,
+    "relative_norm": 0.5872137633947326,
+    "val_auroc": 0.9995446265938069,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 27,
+    "diff_norm": 10.125428474915052,
+    "mean_resid_norm": 18.531148728822867,
+    "relative_norm": 0.5464004753880273,
+    "val_auroc": 0.9995446265938069,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 28,
+    "diff_norm": 11.902845811132538,
+    "mean_resid_norm": 20.6690277966703,
+    "relative_norm": 0.5758783590706691,
+    "val_auroc": 0.9998861566484517,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 29,
+    "diff_norm": 14.062680761376527,
+    "mean_resid_norm": 23.951022555131864,
+    "relative_norm": 0.5871432306911417,
+    "val_auroc": 0.9999620522161505,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": false
+   },
+   {
+    "layer": 30,
+    "diff_norm": 15.106415705832973,
+    "mean_resid_norm": 27.21470213328442,
+    "relative_norm": 0.5550828971726044,
+    "val_auroc": 0.9999620522161505,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": false
+   },
+   {
+    "layer": 31,
+    "diff_norm": 15.914952459687571,
+    "mean_resid_norm": 27.535804111785875,
+    "relative_norm": 0.5779730417560478,
+    "val_auroc": 0.9999241044323012,
+    "val_n_pos": 48,
+    "val_n_neg": 549,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 1197,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 750,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 261,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": false
+   }
+  ],
+  "premature_vs_correct_stop": [
+   {
+    "layer": 0,
+    "diff_norm": 0.0320346974718921,
+    "mean_resid_norm": 0.2726864400115183,
+    "relative_norm": 0.11747814622002822,
+    "val_auroc": 0.4904835390946502,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": false
+   },
+   {
+    "layer": 1,
+    "diff_norm": 0.05060684458243253,
+    "mean_resid_norm": 0.431533683224084,
+    "relative_norm": 0.11727206137036061,
+    "val_auroc": 0.49819958847736623,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": false
+   },
+   {
+    "layer": 2,
+    "diff_norm": 0.07792143856979396,
+    "mean_resid_norm": 0.6383070022510043,
+    "relative_norm": 0.12207517432051068,
+    "val_auroc": 0.50480109739369,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 3,
+    "diff_norm": 0.10117613645894444,
+    "mean_resid_norm": 0.8344832306632494,
+    "relative_norm": 0.12124406188310026,
+    "val_auroc": 0.5169753086419753,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 4,
+    "diff_norm": 0.13134215526725787,
+    "mean_resid_norm": 1.1107556478108662,
+    "relative_norm": 0.11824576856855391,
+    "val_auroc": 0.5219478737997256,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 5,
+    "diff_norm": 0.15857367601483785,
+    "mean_resid_norm": 1.365093871641467,
+    "relative_norm": 0.11616320262588227,
+    "val_auroc": 0.5020576131687243,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 6,
+    "diff_norm": 0.1931178449722839,
+    "mean_resid_norm": 1.6820835237540683,
+    "relative_norm": 0.11480871326846133,
+    "val_auroc": 0.5114026063100137,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 7,
+    "diff_norm": 0.23931972592554607,
+    "mean_resid_norm": 2.06751119888817,
+    "relative_norm": 0.11575256571971326,
+    "val_auroc": 0.5273491083676269,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 8,
+    "diff_norm": 0.2716381282626759,
+    "mean_resid_norm": 2.3236760471277034,
+    "relative_norm": 0.11690017143243693,
+    "val_auroc": 0.5346364883401921,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 9,
+    "diff_norm": 0.3179463252596746,
+    "mean_resid_norm": 2.7107024288678025,
+    "relative_norm": 0.11729296505351691,
+    "val_auroc": 0.53849451303155,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 10,
+    "diff_norm": 0.36555504436539044,
+    "mean_resid_norm": 3.1885046602149743,
+    "relative_norm": 0.11464779993162817,
+    "val_auroc": 0.5385802469135802,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 11,
+    "diff_norm": 0.408229896254726,
+    "mean_resid_norm": 3.605804944873035,
+    "relative_norm": 0.11321463653633664,
+    "val_auroc": 0.5282921810699589,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 12,
+    "diff_norm": 0.4405712690464225,
+    "mean_resid_norm": 3.9365487958024454,
+    "relative_norm": 0.11191815265092232,
+    "val_auroc": 0.5280349794238683,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 13,
+    "diff_norm": 0.49983389337338485,
+    "mean_resid_norm": 4.430320852643879,
+    "relative_norm": 0.11282114997948724,
+    "val_auroc": 0.5404663923182441,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 14,
+    "diff_norm": 0.5406593198240841,
+    "mean_resid_norm": 4.76047763563039,
+    "relative_norm": 0.11357249444413978,
+    "val_auroc": 0.5706447187928669,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 15,
+    "diff_norm": 0.6172320664897942,
+    "mean_resid_norm": 5.393255541391786,
+    "relative_norm": 0.11444517356032995,
+    "val_auroc": 0.5858196159122085,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 16,
+    "diff_norm": 0.7030233501683524,
+    "mean_resid_norm": 6.00560837260711,
+    "relative_norm": 0.11706113794815447,
+    "val_auroc": 0.5919067215363512,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 17,
+    "diff_norm": 0.8093673784222046,
+    "mean_resid_norm": 6.890704288349127,
+    "relative_norm": 0.11745785982873931,
+    "val_auroc": 0.6111968449931413,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 18,
+    "diff_norm": 0.8934109703376789,
+    "mean_resid_norm": 7.638119762186029,
+    "relative_norm": 0.11696739487650883,
+    "val_auroc": 0.6087105624142661,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 19,
+    "diff_norm": 1.0139863975579197,
+    "mean_resid_norm": 8.884881384704528,
+    "relative_norm": 0.1141249222869215,
+    "val_auroc": 0.5992798353909465,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 20,
+    "diff_norm": 1.108150329086645,
+    "mean_resid_norm": 9.827478424204568,
+    "relative_norm": 0.11276039297703554,
+    "val_auroc": 0.601423182441701,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 21,
+    "diff_norm": 1.2696428320360302,
+    "mean_resid_norm": 11.102349432717576,
+    "relative_norm": 0.1143580320300956,
+    "val_auroc": 0.5952503429355281,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 22,
+    "diff_norm": 1.3686069989818472,
+    "mean_resid_norm": 12.050317067771052,
+    "relative_norm": 0.11357435586838036,
+    "val_auroc": 0.5987654320987654,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 23,
+    "diff_norm": 1.5980538041158345,
+    "mean_resid_norm": 13.52521951146848,
+    "relative_norm": 0.11815363164795899,
+    "val_auroc": 0.5946502057613169,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 24,
+    "diff_norm": 1.6670364129996345,
+    "mean_resid_norm": 14.494360099786576,
+    "relative_norm": 0.11501276369035297,
+    "val_auroc": 0.5931927297668038,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 25,
+    "diff_norm": 1.7602762753060546,
+    "mean_resid_norm": 15.67626050175022,
+    "relative_norm": 0.11228929725360992,
+    "val_auroc": 0.5919067215363512,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 26,
+    "diff_norm": 1.9564032146500137,
+    "mean_resid_norm": 17.279406269442617,
+    "relative_norm": 0.11322166885500988,
+    "val_auroc": 0.5828189300411523,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 27,
+    "diff_norm": 2.0778393790201,
+    "mean_resid_norm": 18.531148728822867,
+    "relative_norm": 0.11212685243782447,
+    "val_auroc": 0.5733024691358025,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 28,
+    "diff_norm": 2.451549343217772,
+    "mean_resid_norm": 20.6690277966703,
+    "relative_norm": 0.11860980435725706,
+    "val_auroc": 0.5955932784636488,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": true
+   },
+   {
+    "layer": 29,
+    "diff_norm": 2.7894903429723312,
+    "mean_resid_norm": 23.951022555131864,
+    "relative_norm": 0.11646644048500723,
+    "val_auroc": 0.5976508916323731,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": false
+   },
+   {
+    "layer": 30,
+    "diff_norm": 3.0624028105673085,
+    "mean_resid_norm": 27.21470213328442,
+    "relative_norm": 0.11252751529556135,
+    "val_auroc": 0.5954218106995884,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": false
+   },
+   {
+    "layer": 31,
+    "diff_norm": 3.5493937726770013,
+    "mean_resid_norm": 27.535804111785875,
+    "relative_norm": 0.12890103947092613,
+    "val_auroc": 0.5828189300411523,
+    "val_n_pos": 48,
+    "val_n_neg": 243,
+    "cells": [
+     {
+      "stratum": 1,
+      "n_pos": 3,
+      "n_neg": 0,
+      "used": false
+     },
+     {
+      "stratum": 2,
+      "n_pos": 50,
+      "n_neg": 387,
+      "used": true
+     },
+     {
+      "stratum": 3,
+      "n_pos": 129,
+      "n_neg": 358,
+      "used": true
+     },
+     {
+      "stratum": 4,
+      "n_pos": 0,
+      "n_neg": 259,
+      "used": false
+     },
+     {
+      "stratum": 5,
+      "n_pos": 0,
+      "n_neg": 0,
+      "used": false
+     }
+    ],
+    "in_candidate_range": false
+   }
+  ]
+ },
+ "cosine_between_kinds": [
+  0.3535527349297024,
+  0.29519770720226923,
+  0.20406967693783817,
+  0.22843048277144976,
+  0.2406369215729047,
+  0.2765501200383633,
+  0.22232344499556234,
+  0.14191380521403466,
+  0.12424948904519018,
+  0.13442619384368765,
+  0.09268403381261517,
+  0.1187355843250947,
+  0.15107572892901028,
+  0.10689981292360093,
+  0.0466154177186704,
+  0.02266186831603261,
+  0.0017374645885538083,
+  -0.08663725850345332,
+  -0.12482125375332834,
+  -0.14659473533887318,
+  -0.1072925989993323,
+  -0.08713798646366902,
+  -0.056688448328949176,
+  -0.18628347472217432,
+  -0.1738195921706415,
+  -0.14889914985875563,
+  -0.2346813584135241,
+  -0.20508710434592073,
+  -0.3105255739174698,
+  -0.2749607683317231,
+  -0.2245685630958652,
+  -0.2182785350766801
+ ],
+ "top_layers": {
+  "stop_vs_continue": [
+   28,
+   26,
+   27
+  ],
+  "premature_vs_correct_stop": [
+   17,
+   18,
+   20
+  ]
+ }
+}
