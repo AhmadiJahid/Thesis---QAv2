@@ -76,7 +76,7 @@ When **not** to write one:
 | [0046](./0046-exp-040-masking-on-the-v2-pipeline.md) | exp-040: Query Masking Re-Run on the v2 Pipeline, the Rebuilt Artifact, and the Typed Comparator | Accepted (lead, 2026-11-27, under Jahid's grant of technical authority; his to reverse). 0045 is exp-039's (its branch); the lead reserves 0046 on main (ADR 0040 item 2) |
 | [0047](./0047-exp-041-training-seed-variance.md) | exp-041: Training-Seed Variance of the Pool-Only Fine-Tune (Seeds, Comparators, Families) | Accepted (lead, 2026-11-27, under Jahid's grant of technical authority; his to reverse). 0045 = exp-039, 0046 = exp-040 (their branches); the lead reserves 0047 on main (ADR 0040 item 2) |
 | 0048 | Break re-score of every stored MuSiQue decomposition evaluation (exp-042) | Reserved (lead session, 2026-12-09) — exp-042 inventory, canonical-file and alias rules |
-| 0049 | Post-hoc mechanical compile repair of exp-039's stored MetaQA decompositions (exp-043) | Reserved (lead session, 2026-12-09) — repair classes, dev/held-out split, frozen evaluation |
+| [0049](./0049-exp-043-post-hoc-mechanical-compile-repair-of-exp-039.md) | exp-043: Post-Hoc Mechanical Compile Repair of exp-039's Stored MetaQA Decompositions | Accepted (repair asked by Jahid 2026-12-09; rules the lead's, his to reverse) — exp-043 |
 
 ---
 
