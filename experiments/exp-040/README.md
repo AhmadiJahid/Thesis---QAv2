@@ -1,7 +1,9 @@
 # exp-040 — query masking (raw / uniform / typed) on the v2 pipeline
 
-**Status: PENDING, not run.** Nothing here is a result yet. Decisions: ADR 0046. Plan, commands,
-thresholds and Holm families: `config.json` (committed before any run).
+**Status: COMPLETE — run on Colab (L4) on 2026-12-09 at commit 2baa34c; retrieval, four canaries, four
+arms (typed_rerun, raw, uniform, typed_rebuilt) and compare all rc=0. Results: `compare_metrics.json`, run
+note `notes.md`.** Decisions: ADR 0046. Plan, commands, thresholds and Holm families: `config.json`
+(committed before any run).
 
 **Scope (Jahid's decision, 2026-12-09; ADR 0046 amendment):** exp-040 does not decode the full
 pinned 600. Every arm decodes the same **fixed 150 questions, 50 per hop**, drawn once from the
