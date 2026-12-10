@@ -1,0 +1,22 @@
+{
+ "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+ "adapter": "/content/work038/Thesis---QAv2/runs/exp-026/20260920_024535/adapter",
+ "adapter_base_model": {
+  "adapter_config_path": "/content/work038/Thesis---QAv2/runs/exp-026/20260920_024535/adapter/adapter_config.json",
+  "adapter_base_model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "run_model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+  "base_model_asserted": true
+ },
+ "prompt_sha256": "e9fef279e7c21a313663e14e1884cda5aed9dc11d7f0134e828c1948be514ddf",
+ "merged": true,
+ "lm_head_embed_untied": true,
+ "model_size": {
+  "component": "decomposer",
+  "model_id": "mistralai/Mistral-7B-Instruct-v0.3+adapter(merged)",
+  "parameter_count": 7248023552,
+  "parameter_ceiling": 15000000000,
+  "ceiling_asserted": true
+ },
+ "torch": "2.10.0+cu128",
+ "device": "NVIDIA L4"
+}

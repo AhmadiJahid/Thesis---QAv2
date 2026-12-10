@@ -1,0 +1,15 @@
+{
+ "kind": "orthogonalize",
+ "label": "random_orth_to_orth_stop_vs_continue_L27_a0.5",
+ "direction_file": "direction_random.npy",
+ "direction_sha256": "9d84dd06f4d39b49dcad9ac42182ca39f75d0557c29ddbab11bd00ddc8492aad",
+ "alpha": 0.5,
+ "layers": "all",
+ "matrices": [
+  "o_proj",
+  "down_proj",
+  "embed_tokens"
+ ],
+ "chosen_by": "claude-opus-5-5 in Jahid's terminal",
+ "choice_note": "Follows the pre-registered default rule (select_candidate) without departure: orth_stop_vs_continue_L27_a0.5 has the highest val_select hop-count EM (0.843 vs baseline 0.810) among the 9 admissible orthogonalisation edits, with over-decomposition +0.003 and 2-hop hop-count EM unchanged (0.97). eos_bias_-4 is the length-matched control (mean steps 2.893 vs 2.903, gap -0.010, within the 0.05 tolerance, no refinement needed). The edit's val_select margin over that control is small (0.843 vs 0.823, 6 of 300 items), which is what the pinned-600 test is for. Full reasoning in choices.md, Pause 2."
+}

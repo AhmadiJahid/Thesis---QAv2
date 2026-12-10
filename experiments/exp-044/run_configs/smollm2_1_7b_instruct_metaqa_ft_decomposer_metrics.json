@@ -1,0 +1,165 @@
+{
+  "dry_run": false,
+  "total_rows": 750,
+  "rows_loaded_total": 750,
+  "rows_loaded_per_hop": {
+    "1": 250,
+    "2": 250,
+    "3": 250
+  },
+  "distinct_query_ids": 0,
+  "evaluation_set": {
+    "expected_rows_per_hop": null,
+    "expected_hops": [
+      1,
+      2,
+      3
+    ],
+    "rows_source": "questions_template_key",
+    "pinned": null,
+    "allow_unpinned_flag": false,
+    "id_identity_checked": false,
+    "pinned_id_files": [],
+    "pinned_id_count": 0,
+    "note": "this config declares no 'eval_rows_per_hop', so no pinned-set assertion applies",
+    "rows_loaded_total": 750,
+    "rows_loaded_per_hop": {
+      "1": 250,
+      "2": 250,
+      "3": 250
+    },
+    "distinct_query_ids": 0
+  },
+  "rows_with_empty_decomposition": 0,
+  "anchor_prompts_logged": 0,
+  "anchor_prompts_expected": 0,
+  "anchor_ids_total": 0,
+  "few_shot_enabled": false,
+  "few_shot_source_mode": "disabled_by_no_few_shot",
+  "few_shot_source_counts": {
+    "none": 750
+  },
+  "few_shot_self_exclusion": {
+    "enabled": false,
+    "rows_with_a_self_example_dropped": 0,
+    "self_examples_dropped": 0,
+    "note": "counted on the reranked retrieval path only (the bi-encoder and random paths exclude by filtering, without a counter)"
+  },
+  "condition": null,
+  "guided": false,
+  "hop_source": {
+    "source": "gold",
+    "condition": null,
+    "predictions_file": null,
+    "predictions_file_sha256": null,
+    "id_field": "query_id",
+    "hop_field": "predicted_hop",
+    "note": "the query's gold hop depth (from its id on the retrieval path, or from the per-hop file it was read from) - never a prediction"
+  },
+  "stop_after_step_lines": null,
+  "rows_at_step_line_cap": null,
+  "rows_stopped_at_step_line_cap": null,
+  "max_new_tokens": 256,
+  "rows_at_max_new_tokens": 0,
+  "step_lines_per_row_total": 1633,
+  "truncation_definitions": {
+    "rows_at_step_line_cap": "rows whose recorded decomposition has at least stop_after_step_lines steps under src/step_lines.py::split_step_lines - a property of the output, not evidence that the cap intervened",
+    "rows_stopped_at_step_line_cap": "rows where the step-line StoppingCriteria fired during decoding (read from the criterion's state): the generation was cut off by the cap",
+    "rows_at_max_new_tokens": "rows whose completion reached generation.max_new_tokens, i.e. the token budget ended the generation"
+  },
+  "seed": 42,
+  "few_shot_exemplar_hop_count": "query",
+  "few_shot_ordering": "as_is",
+  "few_shot_ordering_source": "config",
+  "few_shot_ordering_seed": null,
+  "few_shot_shuffle_coincidences": null,
+  "adapter": "runs/exp-044/smollm2_1_7b_instruct/train/20261209_060811/adapter",
+  "no_few_shot": true,
+  "adapter_few_shot_override": false,
+  "adapter_prompt_parity": {
+    "checked": true,
+    "override": false,
+    "run": {
+      "guided": false,
+      "prompt_file": "prompt_unguided.md",
+      "prompt_style": "chat_template",
+      "few_shot_examples_in_prompt": false,
+      "prompt_sha256": "473221aaa3f24d2a63882a32445e6c3ebfcbd98eb40d7a6649490103172ff1fe"
+    },
+    "mismatches": [],
+    "training_record": {
+      "found": true,
+      "source": "adapter_provenance",
+      "path": "runs/exp-044/smollm2_1_7b_instruct/train/20261209_060811/adapter/training_provenance.json",
+      "training_run_id": "20261209_060811",
+      "training_arm": "pool_2000_imbalanced",
+      "model_id_cross_check": {
+        "checked": true,
+        "record_model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "adapter_base_model": "HuggingFaceTB/SmolLM2-1.7B-Instruct"
+      },
+      "looked_at": [
+        "runs/exp-044/smollm2_1_7b_instruct/train/20261209_060811/adapter/training_provenance.json",
+        "runs/exp-044/smollm2_1_7b_instruct/train/20261209_060811/config.json"
+      ],
+      "problems": []
+    },
+    "trained_on": {
+      "guided": false,
+      "prompt_file": "prompt_unguided.md",
+      "prompt_style": "chat_template",
+      "few_shot_examples_in_prompt": false,
+      "prompt_sha256": "473221aaa3f24d2a63882a32445e6c3ebfcbd98eb40d7a6649490103172ff1fe"
+    },
+    "fields_compared": [
+      "guided",
+      "prompt_file",
+      "prompt_style",
+      "few_shot_examples_in_prompt",
+      "prompt_sha256"
+    ],
+    "fields_not_in_training_record": []
+  },
+  "adapter_base_model": {
+    "adapter_config_path": "runs/exp-044/smollm2_1_7b_instruct/train/20261209_060811/adapter/adapter_config.json",
+    "adapter_base_model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "run_model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "base_model_asserted": true
+  },
+  "no_few_shot_ineffective": false,
+  "model_size": {
+    "component": "decomposer",
+    "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct+adapter",
+    "parameter_count": 1729464320,
+    "parameter_ceiling": 15000000000,
+    "ceiling_asserted": true
+  },
+  "embedding_model_size": null,
+  "cost": {
+    "rows_measured": 750,
+    "rows_total": 750,
+    "mean_prompt_tokens_per_query": 110.03466666666667,
+    "median_prompt_tokens_per_query": 110.0,
+    "mean_completion_tokens_per_query": 16.942666666666668,
+    "median_completion_tokens_per_query": 16.0,
+    "mean_total_tokens_per_query": 126.97733333333333,
+    "mean_latency_seconds_per_query": 1.8335018796973308,
+    "median_latency_seconds_per_query": 1.7238517314981436,
+    "total_generation_seconds": 1375.1264097729982,
+    "definitions": {
+      "prompt_tokens": "tokenizer token count of the rendered prompt for that row",
+      "completion_tokens": "number of newly generated tokens for that row",
+      "latency_seconds": "wall clock around model.generate for that row (CUDA synchronized), excluding tokenization and decoding",
+      "excluded_rows": "rows without a measurement (e.g. a --dry-run) are excluded"
+    }
+  },
+  "results_path": "runs/exp-044/smollm2_1_7b_instruct/metaqa_ft/decomposer/20261209_083407/results.json",
+  "embedding_model_size_note": "no bi-encoder was loaded in this run (retrieval input supplied, few-shot disabled, or --dry-run), so its parameter count is unmeasured",
+  "git": {
+    "commit": "01b03a348827a2ee195753bd16c5810f9dc79bbd",
+    "branch": "HEAD",
+    "dirty": false,
+    "dirty_file_count": 0,
+    "dirty_files": []
+  }
+}

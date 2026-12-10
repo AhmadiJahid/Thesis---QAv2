@@ -1,8 +1,14 @@
-# exp-038 — weight-space repair of under-decomposition at depth (PENDING)
+# exp-038 — weight-space repair of under-decomposition at depth
+
+**Status: COMPLETE, null result** (Colab L4, 2026-12-09, branch `exp-038-run`, every pinned-600 arm at
+commit 8cc115c). `analysis/analysis_metrics.json` `claim_supported: false`: on the pinned 600 the edit's hop-4
+under-decomposition (0.435) is not Holm-significant against the baseline (0.465) or the length-matched EOS
+control (0.445); 0/28 Holm-significant cells in every family. Run note: `notes.md`; log row in
+`experiments/log.md`; choices: `choices.md`, `choice.json`.
 
 Method, leakage guard and controls: [ADR 0042](../../docs/adr/0042-weight-space-repair-track-exp-038.md).
-**A separate track outside the few-shot pool study.** Nothing here has been run on a GPU yet.
-No number below is a result of this experiment.
+**A separate track outside the few-shot pool study.** The rest of this README is the pre-run design; its
+estimates are not measurements, and the run's numbers are in `notes.md`.
 
 ## Target and the defect (numbers cited from committed files)
 
