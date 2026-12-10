@@ -1,0 +1,694 @@
+{
+  "exp-027": {
+    "per_item": "exp-032/exp-027/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.055,
+      "sari_macro": 0.5983793813751834,
+      "ged_macro": 0.4838362288602287
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-027/metrics.json/eval/decomposition_report_card_seven_terms",
+      "origin/main:experiments/exp-032/metrics.json/per_arm/exp-027/report_card",
+      "origin/exp-036-037-results:experiments/exp-027/metrics.json/eval/decomposition_report_card_seven_terms",
+      "origin/exp-036-037-results:experiments/exp-032/metrics.json/per_arm/exp-027/report_card"
+    ]
+  },
+  "exp-037__qwen_unguided_rerun": {
+    "per_item": "exp-037/qwen_unguided_rerun/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.056666666666666664,
+      "sari_macro": 0.6005957797587039,
+      "ged_macro": 0.48011146276700933
+    },
+    "beside_eval_metrics_equal": null,
+    "committed_matches": [
+      "origin/exp-036-037-results:experiments/exp-037/metrics.json/arms/qwen_unguided_rerun/report_card"
+    ]
+  },
+  "exp-020": {
+    "per_item": "exp-032/exp-020/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.04,
+      "sari_macro": 0.5767753062626553,
+      "ged_macro": 0.48159594560245644
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-032/metrics.json/per_arm/exp-020/report_card",
+      "origin/exp-036-037-results:experiments/exp-032/metrics.json/per_arm/exp-020/report_card"
+    ]
+  },
+  "exp-037__mistral_unguided_rerun": {
+    "per_item": "exp-037/mistral_unguided_rerun/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.04,
+      "sari_macro": 0.5775662444416773,
+      "ged_macro": 0.48244690457060074
+    },
+    "beside_eval_metrics_equal": null,
+    "committed_matches": [
+      "origin/exp-036-037-results:experiments/exp-037/metrics.json/arms/mistral_unguided_rerun/report_card"
+    ]
+  },
+  "exp-034__size10000": {
+    "per_item": "exp-034/size10000/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.04833333333333333,
+      "sari_macro": 0.5887287460379977,
+      "ged_macro": 0.47134125442094726
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-034/metrics.json/per_size/size10000/reparsed",
+      "origin/exp-036-037-results:experiments/exp-034/metrics.json/per_size/size10000/reparsed"
+    ]
+  },
+  "exp-036__eval_fp16": {
+    "per_item": "exp-036/eval_fp16/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.09833333333333333,
+      "sari_macro": 0.6982184000558443,
+      "ged_macro": 0.2934889532726545
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/exp-036-037-results:experiments/exp-036/metrics.json/eval_metrics_fp16",
+      "origin/exp-036-037-results:experiments/exp-036/metrics.json/eval_metrics_fp16/decomposition_report_card/terms"
+    ]
+  },
+  "exp-036__eval_4bit": {
+    "per_item": "exp-036/eval_4bit/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.085,
+      "sari_macro": 0.6865516529317887,
+      "ged_macro": 0.306009797319754
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/exp-036-037-results:experiments/exp-036/metrics.json/eval_metrics_4bit",
+      "origin/exp-036-037-results:experiments/exp-036/metrics.json/eval_metrics_4bit/decomposition_report_card/terms"
+    ]
+  },
+  "exp-034__size5000": {
+    "per_item": "exp-034/size5000/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.05,
+      "sari_macro": 0.5879231168331093,
+      "ged_macro": 0.47394487019150516
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-034/metrics.json/per_size/size5000/reparsed",
+      "origin/exp-036-037-results:experiments/exp-034/metrics.json/per_size/size5000/reparsed"
+    ]
+  },
+  "exp-023": {
+    "per_item": "exp-032/exp-023/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.04833333333333333,
+      "sari_macro": 0.5834169638761725,
+      "ged_macro": 0.47441297328606813
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-032/metrics.json/per_arm/exp-023/report_card",
+      "origin/exp-036-037-results:experiments/exp-032/metrics.json/per_arm/exp-023/report_card"
+    ]
+  },
+  "exp-034__size8000": {
+    "per_item": "exp-034/size8000/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.05,
+      "sari_macro": 0.587304631606992,
+      "ged_macro": 0.4784104063538544
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-034/metrics.json/per_size/size8000/reparsed",
+      "origin/exp-036-037-results:experiments/exp-034/metrics.json/per_size/size8000/reparsed"
+    ]
+  },
+  "exp-034__size9000": {
+    "per_item": "exp-034/size9000/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.04833333333333333,
+      "sari_macro": 0.5861439143027375,
+      "ged_macro": 0.47635289586151514
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-034/metrics.json/per_size/size9000/reparsed",
+      "origin/exp-036-037-results:experiments/exp-034/metrics.json/per_size/size9000/reparsed"
+    ]
+  },
+  "exp-005__oracle_guided": {
+    "per_item": "exp-016/exp005_oracle_guided/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.06,
+      "sari_macro": 0.6033040021246149,
+      "ged_macro": 0.424063207363603
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-016/metrics.json/arms/exp005_oracle_guided/decomposition_report_card/terms",
+      "origin/exp-036-037-results:experiments/exp-016/metrics.json/arms/exp005_oracle_guided/decomposition_report_card/terms"
+    ]
+  },
+  "exp-009__oracle_hop_matched": {
+    "per_item": "exp-016/exp009_oracle_hop_matched/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.04833333333333333,
+      "sari_macro": 0.5879490119685962,
+      "ged_macro": 0.45400674999225743
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-016/metrics.json/arms/exp009_oracle_hop_matched/decomposition_report_card/terms",
+      "origin/exp-036-037-results:experiments/exp-016/metrics.json/arms/exp009_oracle_hop_matched/decomposition_report_card/terms"
+    ]
+  },
+  "exp-004__unguided": {
+    "per_item": "exp-016/exp004_unguided/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.05333333333333334,
+      "sari_macro": 0.5850214958002862,
+      "ged_macro": 0.47146829197361756
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-016/metrics.json/arms/exp004_unguided/decomposition_report_card/terms",
+      "origin/main:experiments/exp-016/metrics.json/arms/exp012_unguided_rescored/decomposition_report_card/terms",
+      "origin/exp-036-037-results:experiments/exp-016/metrics.json/arms/exp004_unguided/decomposition_report_card/terms",
+      "origin/exp-036-037-results:experiments/exp-016/metrics.json/arms/exp012_unguided_rescored/decomposition_report_card/terms"
+    ]
+  },
+  "exp-009__mixed": {
+    "per_item": "exp-016/exp009_mixed/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.05333333333333334,
+      "sari_macro": 0.5851267341525592,
+      "ged_macro": 0.4713093891249925
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-016/metrics.json/arms/exp009_mixed/decomposition_report_card/terms",
+      "origin/exp-036-037-results:experiments/exp-016/metrics.json/arms/exp009_mixed/decomposition_report_card/terms"
+    ]
+  },
+  "exp-034__size4000": {
+    "per_item": "exp-034/size4000/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.051666666666666666,
+      "sari_macro": 0.5909047075476208,
+      "ged_macro": 0.47032459996182674
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-034/metrics.json/per_size/size4000/reparsed",
+      "origin/exp-036-037-results:experiments/exp-034/metrics.json/per_size/size4000/reparsed"
+    ]
+  },
+  "exp-010__clustered__biencoder_only__typed": {
+    "per_item": "pool_sweep/eval/size2000_clustered_trial0__biencoder_only__typed/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.04666666666666667,
+      "sari_macro": 0.5775906466904902,
+      "ged_macro": 0.49358862445552026
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": []
+  },
+  "exp-010__balanced__biencoder_plus_ce__uniform": {
+    "per_item": "pool_sweep/eval/size2000_balanced_trial0__biencoder_plus_ce__uniform/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.028,
+      "sari_macro": 0.5725171613231799,
+      "ged_macro": 0.5126686262687498
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": []
+  },
+  "exp-010__imbalanced__biencoder_only__raw": {
+    "per_item": "pool_sweep/eval/size2000_imbalanced_trial0__biencoder_only__raw/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.03333333333333333,
+      "sari_macro": 0.5687621616019961,
+      "ged_macro": 0.501328402603031
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": []
+  },
+  "exp-010__balanced__biencoder_only__uniform": {
+    "per_item": "pool_sweep/eval/size2000_balanced_trial0__biencoder_only__uniform/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.021333333333333333,
+      "sari_macro": 0.5708646896897599,
+      "ged_macro": 0.5195451070292164
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": []
+  },
+  "exp-010__clustered__biencoder_only__raw": {
+    "per_item": "pool_sweep/eval/size2000_clustered_trial0__biencoder_only__raw/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.036,
+      "sari_macro": 0.5740983947168734,
+      "ged_macro": 0.4954428207005291
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": []
+  },
+  "exp-010__clustered__biencoder_only__uniform": {
+    "per_item": "pool_sweep/eval/size2000_clustered_trial0__biencoder_only__uniform/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.030666666666666665,
+      "sari_macro": 0.5649492714474412,
+      "ged_macro": 0.510309033084525
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": []
+  },
+  "exp-010__imbalanced__biencoder_only__typed": {
+    "per_item": "pool_sweep/eval/size2000_imbalanced_trial0__biencoder_only__typed/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.03866666666666667,
+      "sari_macro": 0.5749403671809629,
+      "ged_macro": 0.49567265104993924
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": []
+  },
+  "exp-010__balanced__biencoder_only__typed": {
+    "per_item": "pool_sweep/eval/size2000_balanced_trial0__biencoder_only__typed/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.024,
+      "sari_macro": 0.5675563236694849,
+      "ged_macro": 0.517978308640568
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": []
+  },
+  "exp-010__balanced__biencoder_plus_ce__typed": {
+    "per_item": "pool_sweep/eval/size2000_balanced_trial0__biencoder_plus_ce__typed/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.032,
+      "sari_macro": 0.581575464530964,
+      "ged_macro": 0.49312782352006795
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": []
+  },
+  "exp-010__imbalanced__biencoder_plus_ce__uniform": {
+    "per_item": "pool_sweep/eval/size2000_imbalanced_trial0__biencoder_plus_ce__uniform/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.04133333333333333,
+      "sari_macro": 0.5781406767792368,
+      "ged_macro": 0.4868988474977122
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": []
+  },
+  "exp-010__balanced__biencoder_only__raw": {
+    "per_item": "pool_sweep/eval/size2000_balanced_trial0__biencoder_only__raw/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.034666666666666665,
+      "sari_macro": 0.5704641056241184,
+      "ged_macro": 0.5014694009547888
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": []
+  },
+  "exp-010__imbalanced__biencoder_only__uniform": {
+    "per_item": "pool_sweep/eval/size2000_imbalanced_trial0__biencoder_only__uniform/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.029333333333333333,
+      "sari_macro": 0.5759288580344868,
+      "ged_macro": 0.5100716186354917
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": []
+  },
+  "exp-010__imbalanced__biencoder_plus_ce__typed": {
+    "per_item": "pool_sweep/eval/size2000_imbalanced_trial0__biencoder_plus_ce__typed/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.036,
+      "sari_macro": 0.5812630232845045,
+      "ged_macro": 0.4735612704993229
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": []
+  },
+  "exp-010__balanced__biencoder_plus_ce__raw": {
+    "per_item": "pool_sweep/eval/size2000_balanced_trial0__biencoder_plus_ce__raw/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.029333333333333333,
+      "sari_macro": 0.5728329765517162,
+      "ged_macro": 0.5011150082310815
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": []
+  },
+  "exp-010__clustered__biencoder_plus_ce__typed": {
+    "per_item": "pool_sweep/eval/size2000_clustered_trial0__biencoder_plus_ce__typed/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.048,
+      "sari_macro": 0.5894548763845063,
+      "ged_macro": 0.46704709999228755
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": []
+  },
+  "exp-010__clustered__biencoder_plus_ce__raw": {
+    "per_item": "pool_sweep/eval/size2000_clustered_trial0__biencoder_plus_ce__raw/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.04666666666666667,
+      "sari_macro": 0.5852908586833461,
+      "ged_macro": 0.4809976212239417
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": []
+  },
+  "exp-010__clustered__biencoder_plus_ce__uniform": {
+    "per_item": "pool_sweep/eval/size2000_clustered_trial0__biencoder_plus_ce__uniform/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.030666666666666665,
+      "sari_macro": 0.5727946210772592,
+      "ged_macro": 0.5012553480754087
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": []
+  },
+  "exp-034__size6000": {
+    "per_item": "exp-034/size6000/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.045,
+      "sari_macro": 0.5838293913492346,
+      "ged_macro": 0.47933753025166176
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-034/metrics.json/per_size/size6000/reparsed",
+      "origin/exp-036-037-results:experiments/exp-034/metrics.json/per_size/size6000/reparsed"
+    ]
+  },
+  "exp-015": {
+    "per_item": "exp-032/exp-015/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.035,
+      "sari_macro": 0.5785496254277738,
+      "ged_macro": 0.46992636600762855
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-032/metrics.json/per_arm/exp-015/report_card",
+      "origin/exp-036-037-results:experiments/exp-032/metrics.json/per_arm/exp-015/report_card"
+    ]
+  },
+  "exp-010__imbalanced__biencoder_plus_ce__raw": {
+    "per_item": "pool_sweep/eval/size2000_imbalanced_trial0__biencoder_plus_ce__raw/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.029333333333333333,
+      "sari_macro": 0.5826375715953068,
+      "ged_macro": 0.48145870941128305
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": []
+  },
+  "exp-005__unguided": {
+    "per_item": "exp-016/exp005_unguided/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.051666666666666666,
+      "sari_macro": 0.5978849941440952,
+      "ged_macro": 0.4910246714300584
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-016/metrics.json/arms/exp005_unguided/decomposition_report_card/terms",
+      "origin/exp-036-037-results:experiments/exp-016/metrics.json/arms/exp005_unguided/decomposition_report_card/terms"
+    ]
+  },
+  "exp-034__size3000": {
+    "per_item": "exp-034/size3000/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.03833333333333333,
+      "sari_macro": 0.5875267113292653,
+      "ged_macro": 0.47417659953891983
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-034/metrics.json/per_size/size3000/reparsed",
+      "origin/exp-036-037-results:experiments/exp-034/metrics.json/per_size/size3000/reparsed"
+    ]
+  },
+  "exp-004__oracle_guided": {
+    "per_item": "exp-016/exp004_oracle_guided/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.05,
+      "sari_macro": 0.5890158290869147,
+      "ged_macro": 0.4414326364080897
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-016/metrics.json/arms/exp004_oracle_guided/decomposition_report_card/terms",
+      "origin/main:experiments/exp-016/metrics.json/arms/exp012_oracle_guided_rescored/decomposition_report_card/terms",
+      "origin/exp-036-037-results:experiments/exp-016/metrics.json/arms/exp004_oracle_guided/decomposition_report_card/terms",
+      "origin/exp-036-037-results:experiments/exp-016/metrics.json/arms/exp012_oracle_guided_rescored/decomposition_report_card/terms"
+    ]
+  },
+  "exp-025": {
+    "per_item": "exp-032/exp-025/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.03333333333333333,
+      "sari_macro": 0.5832477280821083,
+      "ged_macro": 0.4670400172019836
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-025/metrics.json/eval/decomposition_report_card_seven_terms",
+      "origin/main:experiments/exp-032/metrics.json/per_arm/exp-025/report_card",
+      "origin/exp-036-037-results:experiments/exp-025/metrics.json/eval/decomposition_report_card_seven_terms",
+      "origin/exp-036-037-results:experiments/exp-032/metrics.json/per_arm/exp-025/report_card"
+    ]
+  },
+  "exp-028": {
+    "per_item": "exp-032/exp-028/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.051666666666666666,
+      "sari_macro": 0.6023261666471424,
+      "ged_macro": 0.464463055309874
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-028/metrics.json/eval/decomposition_report_card_seven_terms",
+      "origin/main:experiments/exp-032/metrics.json/per_arm/exp-028/report_card",
+      "origin/exp-036-037-results:experiments/exp-028/metrics.json/eval/decomposition_report_card_seven_terms",
+      "origin/exp-036-037-results:experiments/exp-032/metrics.json/per_arm/exp-028/report_card"
+    ]
+  },
+  "exp-034__size7000": {
+    "per_item": "exp-034/size7000/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.05,
+      "sari_macro": 0.5861386610145285,
+      "ged_macro": 0.48233061460312643
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-034/metrics.json/per_size/size7000/reparsed",
+      "origin/exp-036-037-results:experiments/exp-034/metrics.json/per_size/size7000/reparsed"
+    ]
+  },
+  "exp-024": {
+    "per_item": "exp-032/exp-024/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.058333333333333334,
+      "sari_macro": 0.5771373593257034,
+      "ged_macro": 0.47282022034280413
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-024/metrics.json/eval/decomposition_report_card_seven_terms",
+      "origin/main:experiments/exp-032/metrics.json/per_arm/exp-024/report_card",
+      "origin/exp-036-037-results:experiments/exp-024/metrics.json/eval/decomposition_report_card_seven_terms",
+      "origin/exp-036-037-results:experiments/exp-032/metrics.json/per_arm/exp-024/report_card"
+    ]
+  },
+  "exp-033__seed3": {
+    "per_item": "exp-033/seed3/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.058333333333333334,
+      "sari_macro": 0.5723428909957178,
+      "ged_macro": 0.46762880569311166
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-033/metrics.json/per_ordering/shuffled seed 3 (exp-033)",
+      "origin/exp-036-037-results:experiments/exp-033/metrics.json/per_ordering/shuffled seed 3 (exp-033)"
+    ]
+  },
+  "exp-004__unguided_capped": {
+    "per_item": "exp-016/exp004_unguided_capped/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.05333333333333334,
+      "sari_macro": 0.5849054289130184,
+      "ged_macro": 0.47078973771048843
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-016/metrics.json/arms/exp004_unguided_capped/decomposition_report_card/terms",
+      "origin/exp-036-037-results:experiments/exp-016/metrics.json/arms/exp004_unguided_capped/decomposition_report_card/terms"
+    ]
+  },
+  "exp-005__unguided_capped": {
+    "per_item": "exp-016/exp005_unguided_capped/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.051666666666666666,
+      "sari_macro": 0.5978428116242105,
+      "ged_macro": 0.4909397845247381
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-016/metrics.json/arms/exp005_unguided_capped/decomposition_report_card/terms",
+      "origin/exp-036-037-results:experiments/exp-016/metrics.json/arms/exp005_unguided_capped/decomposition_report_card/terms"
+    ]
+  },
+  "exp-012__router_guided": {
+    "per_item": "exp-016/exp012_router_guided/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.05333333333333334,
+      "sari_macro": 0.5850805398593029,
+      "ged_macro": 0.47206782391747015
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-012/metrics.json/arms/router_guided",
+      "origin/main:experiments/exp-016/metrics.json/arms/exp012_router_guided/decomposition_report_card/terms",
+      "origin/exp-036-037-results:experiments/exp-012/metrics.json/arms/router_guided",
+      "origin/exp-036-037-results:experiments/exp-016/metrics.json/arms/exp012_router_guided/decomposition_report_card/terms"
+    ]
+  },
+  "exp-021": {
+    "per_item": "exp-032/exp-021/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.055,
+      "sari_macro": 0.572033130236507,
+      "ged_macro": 0.4694386092774358
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-021/metrics.json/eval/decomposition_report_card_six_terms",
+      "origin/main:experiments/exp-032/metrics.json/per_arm/exp-021/report_card",
+      "origin/exp-036-037-results:experiments/exp-021/metrics.json/eval/decomposition_report_card_six_terms",
+      "origin/exp-036-037-results:experiments/exp-032/metrics.json/per_arm/exp-021/report_card"
+    ]
+  },
+  "exp-022": {
+    "per_item": "exp-032/exp-022/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.03333333333333333,
+      "sari_macro": 0.5794855995759548,
+      "ged_macro": 0.4605197933256812
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-022/metrics.json/eval/decomposition_report_card_six_terms",
+      "origin/main:experiments/exp-032/metrics.json/per_arm/exp-022/report_card",
+      "origin/exp-036-037-results:experiments/exp-022/metrics.json/eval/decomposition_report_card_six_terms",
+      "origin/exp-036-037-results:experiments/exp-032/metrics.json/per_arm/exp-022/report_card"
+    ]
+  },
+  "exp-033__seed1": {
+    "per_item": "exp-033/seed1/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.056666666666666664,
+      "sari_macro": 0.572394916000785,
+      "ged_macro": 0.4727829684408785
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-033/metrics.json/per_ordering/shuffled seed 1 (exp-033)",
+      "origin/exp-036-037-results:experiments/exp-033/metrics.json/per_ordering/shuffled seed 1 (exp-033)"
+    ]
+  },
+  "exp-037__mistral_count_first": {
+    "per_item": "exp-037/mistral_count_first/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.03833333333333333,
+      "sari_macro": 0.5753502976143827,
+      "ged_macro": 0.4713511871740687
+    },
+    "beside_eval_metrics_equal": null,
+    "committed_matches": [
+      "origin/exp-036-037-results:experiments/exp-037/metrics.json/arms/mistral_count_first/report_card"
+    ]
+  },
+  "exp-033__seed2": {
+    "per_item": "exp-033/seed2/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.05,
+      "sari_macro": 0.5767713587914256,
+      "ged_macro": 0.47663919454524867
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-033/metrics.json/per_ordering/shuffled seed 2 (exp-033)",
+      "origin/exp-036-037-results:experiments/exp-033/metrics.json/per_ordering/shuffled seed 2 (exp-033)"
+    ]
+  },
+  "exp-037__qwen_count_first": {
+    "per_item": "exp-037/qwen_count_first/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.043333333333333335,
+      "sari_macro": 0.5901292569099515,
+      "ged_macro": 0.4429896235825214
+    },
+    "beside_eval_metrics_equal": null,
+    "committed_matches": [
+      "origin/exp-036-037-results:experiments/exp-037/metrics.json/arms/qwen_count_first/report_card"
+    ]
+  },
+  "exp-013": {
+    "per_item": "exp-013/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.085,
+      "sari_macro": 0.6639854707408496,
+      "ged_macro": 0.3450258761707364
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-013/metrics.json/full_600",
+      "origin/exp-036-037-results:experiments/exp-013/metrics.json/full_600"
+    ]
+  },
+  "exp-008": {
+    "per_item": "exp-032/exp-008/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.10166666666666667,
+      "sari_macro": 0.6822884470647773,
+      "ged_macro": 0.30939302184449674
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-032/metrics.json/per_arm/exp-008/report_card",
+      "origin/exp-036-037-results:experiments/exp-032/metrics.json/per_arm/exp-008/report_card"
+    ]
+  },
+  "exp-026": {
+    "per_item": "exp-032/exp-026/eval/eval_per_item.json",
+    "stored_overall": {
+      "break_exact_match_rate": 0.09666666666666666,
+      "sari_macro": 0.6803844747769351,
+      "ged_macro": 0.31911350294873786
+    },
+    "beside_eval_metrics_equal": true,
+    "committed_matches": [
+      "origin/main:experiments/exp-026/metrics.json/eval",
+      "origin/main:experiments/exp-026/metrics.json/eval/decomposition_report_card/terms",
+      "origin/main:experiments/exp-032/metrics.json/per_arm/exp-026/report_card",
+      "origin/exp-036-037-results:experiments/exp-026/metrics.json/eval",
+      "origin/exp-036-037-results:experiments/exp-026/metrics.json/eval/decomposition_report_card/terms",
+      "origin/exp-036-037-results:experiments/exp-032/metrics.json/per_arm/exp-026/report_card"
+    ]
+  }
+}
