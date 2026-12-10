@@ -1,7 +1,8 @@
 # exp-037 — count-first decomposition arm
 
-**Status: PENDING, not run.** No metrics exist yet; `metrics.json` is written by
-`build_metrics.py` after the runs. Approved by Jahid in session on 2026-11-27 (memo C1.3);
+**Status: COMPLETE — run on Colab (L4) on 2026-11-27 at commit 158f484; all four decodes,
+compare and metrics rc=0.** Results: `notes.md`, `metrics.json` (written by `build_metrics.py` on
+Colab), per-arm run snapshots in `run_configs/`. Approved by Jahid in session on 2026-11-27 (memo C1.3);
 see ADR 0043.
 
 ## What it tests

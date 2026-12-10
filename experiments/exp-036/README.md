@@ -1,6 +1,7 @@
 # exp-036 — Qwen3.5-9B pool-only fine-tune (exp-026 replicated, one change: the base model)
 
-**Status: PENDING — not run.** Nothing in this folder is a result yet. Refs #49 (every fine-tune
+**Status: COMPLETE — run on Colab (L4) on 2026-11-27 at commit 158f484; every step rc=0 and every
+gate passed.** Results: `notes.md`, `metrics.json`, `compare_metrics.json`. Refs #49 (every fine-tune
 claim so far is Mistral-only), #50.
 
 **Question:** does the fine-tuning gain exp-026 measured for Mistral-7B hold for a second model
