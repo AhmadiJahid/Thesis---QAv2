@@ -1,6 +1,8 @@
 # exp-044: two small decomposers of different families on the same tasks
 
-**Status: PENDING, not run.** Nothing in this folder is a result yet. Decisions: ADR 0050.
+**Status: COMPLETE** (Colab L4, 2026-12-09, commit 01b03a3, final rc 0 for every step over two launches;
+see `notes.md`). Results: `compare_metrics.json` (MuSiQue), `metaqa_metrics.json` (MetaQA), Break re-score in
+`notes.md`; run note: `notes.md`; log row in `experiments/log.md`. Decisions: ADR 0050.
 
 **Owner's ask (Jahid, 2026-12-09):** "Train/fine-tune really small models, maybe two, as a check:
 two other small fine-tuned models on the same tasks. Let's get more results to present."
