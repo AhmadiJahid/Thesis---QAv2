@@ -1,0 +1,301 @@
+{
+  "_note": "ESTIMATE for planning, not an exp-040 result. Analog: stored exp-020 (exp-032 re-parse) vs exp-034 size3000..size10000; assumes masking moves exemplars about as much as a pool-size change. MDD = smallest true difference (proportion points for binary terms; metric units for continuous) detectable with 80% power, two-sided. null = not reachable: even a difference as large as the discordance rate itself (every discordant pair favouring one arm) has < 80% power, because too few discordant pairs are expected at that n.",
+  "analog_pairs": [
+    "exp-032/exp-020 vs exp-034/size3000",
+    "exp-032/exp-020 vs exp-034/size4000",
+    "exp-032/exp-020 vs exp-034/size5000",
+    "exp-032/exp-020 vs exp-034/size6000",
+    "exp-032/exp-020 vs exp-034/size7000",
+    "exp-032/exp-020 vs exp-034/size8000",
+    "exp-032/exp-020 vs exp-034/size9000",
+    "exp-032/exp-020 vs exp-034/size10000"
+  ],
+  "discordance_rate_median": {
+    "overall": {
+      "break_exact_match": 0.0325,
+      "hop_count_exact_match": 0.3342,
+      "under_decomposition": 0.175,
+      "over_decomposition": 0.2683
+    },
+    "2": {
+      "break_exact_match": 0.0775,
+      "hop_count_exact_match": 0.275,
+      "under_decomposition": 0.0025,
+      "over_decomposition": 0.275
+    },
+    "3": {
+      "break_exact_match": 0.015,
+      "hop_count_exact_match": 0.3625,
+      "under_decomposition": 0.265,
+      "over_decomposition": 0.2525
+    },
+    "4": {
+      "break_exact_match": 0.005,
+      "hop_count_exact_match": 0.3325,
+      "under_decomposition": 0.245,
+      "over_decomposition": 0.2675
+    }
+  },
+  "discordance_rate_range": {
+    "overall": {
+      "break_exact_match": [
+        0.015,
+        0.0367
+      ],
+      "hop_count_exact_match": [
+        0.2867,
+        0.3483
+      ],
+      "under_decomposition": [
+        0.1333,
+        0.185
+      ],
+      "over_decomposition": [
+        0.2333,
+        0.2833
+      ]
+    },
+    "2": {
+      "break_exact_match": [
+        0.025,
+        0.085
+      ],
+      "hop_count_exact_match": [
+        0.23,
+        0.32
+      ],
+      "under_decomposition": [
+        0.0,
+        0.01
+      ],
+      "over_decomposition": [
+        0.23,
+        0.315
+      ]
+    },
+    "3": {
+      "break_exact_match": [
+        0.01,
+        0.02
+      ],
+      "hop_count_exact_match": [
+        0.335,
+        0.405
+      ],
+      "under_decomposition": [
+        0.17,
+        0.305
+      ],
+      "over_decomposition": [
+        0.235,
+        0.285
+      ]
+    },
+    "4": {
+      "break_exact_match": [
+        0.0,
+        0.01
+      ],
+      "hop_count_exact_match": [
+        0.295,
+        0.375
+      ],
+      "under_decomposition": [
+        0.22,
+        0.285
+      ],
+      "over_decomposition": [
+        0.225,
+        0.335
+      ]
+    }
+  },
+  "sd_paired_diff_median": {
+    "overall": {
+      "sari": 0.1303,
+      "ged": 0.2121,
+      "chain_validity": 0.2103
+    },
+    "2": {
+      "sari": 0.1555,
+      "ged": 0.221,
+      "chain_validity": 0.1426
+    },
+    "3": {
+      "sari": 0.1264,
+      "ged": 0.2185,
+      "chain_validity": 0.2334
+    },
+    "4": {
+      "sari": 0.1022,
+      "ged": 0.1939,
+      "chain_validity": 0.2418
+    }
+  },
+  "mdd": {
+    "exp040_150": {
+      "overall (n=150)": {
+        "uncorrected_0.05": {
+          "break_exact_match": null,
+          "hop_count_exact_match": 0.14,
+          "under_decomposition": 0.1,
+          "over_decomposition": 0.125,
+          "sari": 0.03,
+          "ged": 0.0488,
+          "chain_validity": 0.0484
+        },
+        "holm_first_step_F1_0.05/14": {
+          "break_exact_match": null,
+          "hop_count_exact_match": 0.18,
+          "under_decomposition": 0.13,
+          "over_decomposition": 0.16,
+          "sari": 0.0405,
+          "ged": 0.0659,
+          "chain_validity": 0.0653
+        }
+      },
+      "2 (n=50)": {
+        "uncorrected_0.05": {
+          "break_exact_match": null,
+          "hop_count_exact_match": 0.21,
+          "under_decomposition": null,
+          "over_decomposition": 0.21,
+          "sari": 0.0629,
+          "ged": 0.0893,
+          "chain_validity": 0.0576
+        },
+        "holm_first_step_F2_0.05/42": {
+          "break_exact_match": null,
+          "hop_count_exact_match": null,
+          "under_decomposition": null,
+          "over_decomposition": null,
+          "sari": 0.0944,
+          "ged": 0.1341,
+          "chain_validity": 0.0865
+        }
+      },
+      "3 (n=50)": {
+        "uncorrected_0.05": {
+          "break_exact_match": null,
+          "hop_count_exact_match": 0.245,
+          "under_decomposition": 0.205,
+          "over_decomposition": 0.2,
+          "sari": 0.0511,
+          "ged": 0.0883,
+          "chain_validity": 0.0944
+        },
+        "holm_first_step_F2_0.05/42": {
+          "break_exact_match": null,
+          "hop_count_exact_match": 0.325,
+          "under_decomposition": null,
+          "over_decomposition": null,
+          "sari": 0.0767,
+          "ged": 0.1326,
+          "chain_validity": 0.1417
+        }
+      },
+      "4 (n=50)": {
+        "uncorrected_0.05": {
+          "break_exact_match": null,
+          "hop_count_exact_match": 0.235,
+          "under_decomposition": 0.2,
+          "over_decomposition": 0.21,
+          "sari": 0.0413,
+          "ged": 0.0784,
+          "chain_validity": 0.0978
+        },
+        "holm_first_step_F2_0.05/42": {
+          "break_exact_match": null,
+          "hop_count_exact_match": 0.31,
+          "under_decomposition": null,
+          "over_decomposition": null,
+          "sari": 0.062,
+          "ged": 0.1177,
+          "chain_validity": 0.1468
+        }
+      }
+    },
+    "dropped_600": {
+      "overall (n=600)": {
+        "uncorrected_0.05": {
+          "break_exact_match": 0.025,
+          "hop_count_exact_match": 0.07,
+          "under_decomposition": 0.05,
+          "over_decomposition": 0.065,
+          "sari": 0.0149,
+          "ged": 0.0243,
+          "chain_validity": 0.0241
+        },
+        "holm_first_step_F1_0.05/14": {
+          "break_exact_match": 0.03,
+          "hop_count_exact_match": 0.09,
+          "under_decomposition": 0.065,
+          "over_decomposition": 0.085,
+          "sari": 0.02,
+          "ged": 0.0326,
+          "chain_validity": 0.0323
+        }
+      },
+      "2 (n=200)": {
+        "uncorrected_0.05": {
+          "break_exact_match": 0.06,
+          "hop_count_exact_match": 0.11,
+          "under_decomposition": null,
+          "over_decomposition": 0.11,
+          "sari": 0.031,
+          "ged": 0.044,
+          "chain_validity": 0.0284
+        },
+        "holm_first_step_F2_0.05/42": {
+          "break_exact_match": 0.075,
+          "hop_count_exact_match": 0.155,
+          "under_decomposition": null,
+          "over_decomposition": 0.155,
+          "sari": 0.0454,
+          "ged": 0.0646,
+          "chain_validity": 0.0417
+        }
+      },
+      "3 (n=200)": {
+        "uncorrected_0.05": {
+          "break_exact_match": null,
+          "hop_count_exact_match": 0.125,
+          "under_decomposition": 0.105,
+          "over_decomposition": 0.105,
+          "sari": 0.0252,
+          "ged": 0.0435,
+          "chain_validity": 0.0465
+        },
+        "holm_first_step_F2_0.05/42": {
+          "break_exact_match": null,
+          "hop_count_exact_match": 0.175,
+          "under_decomposition": 0.15,
+          "over_decomposition": 0.145,
+          "sari": 0.0369,
+          "ged": 0.0638,
+          "chain_validity": 0.0682
+        }
+      },
+      "4 (n=200)": {
+        "uncorrected_0.05": {
+          "break_exact_match": null,
+          "hop_count_exact_match": 0.12,
+          "under_decomposition": 0.105,
+          "over_decomposition": 0.11,
+          "sari": 0.0203,
+          "ged": 0.0386,
+          "chain_validity": 0.0481
+        },
+        "holm_first_step_F2_0.05/42": {
+          "break_exact_match": null,
+          "hop_count_exact_match": 0.17,
+          "under_decomposition": 0.145,
+          "over_decomposition": 0.15,
+          "sari": 0.0299,
+          "ged": 0.0567,
+          "chain_validity": 0.0707
+        }
+      }
+    }
+  }
+}
