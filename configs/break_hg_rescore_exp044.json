@@ -1,0 +1,25 @@
+{
+  "_note": "Config for scripts/break_hg_rescore.py, exp-044 / ADR 0050: exp-035's scorer and exp-042's settings (variants hg_fork primary + hg_paper_literal, spaCy en_core_web_sm, GED budget 180 s, workers 6) over exp-044's pinned-600 per-item files, so the small models sit on exp-042's unified hg_fork table. Paths resolve against the runs root. Descriptive only: paired_family.pairs is empty, so no test is computed (as exp-042). Run on contabo in exp-035's venv by `bash experiments/exp-044/run.sh break_rescore`, not in the Colab notebook (no spaCy there). This file: the four required arms (prompted and 4-bit fine-tune per model).",
+  "exp_id": "exp-044",
+  "seed": 42,
+  "spacy_model": "en_core_web_sm",
+  "ged_budget_seconds": 180.0,
+  "workers": 6,
+  "arms": {
+    "exp-044__qwen2_5_1_5b_instruct__prompted": "exp-044/qwen2_5_1_5b_instruct/prompted/eval/eval_per_item.json",
+    "exp-044__qwen2_5_1_5b_instruct__ft_4bit": "exp-044/qwen2_5_1_5b_instruct/ft_4bit/eval/eval_per_item.json",
+    "exp-044__smollm2_1_7b_instruct__prompted": "exp-044/smollm2_1_7b_instruct/prompted/eval/eval_per_item.json",
+    "exp-044__smollm2_1_7b_instruct__ft_4bit": "exp-044/smollm2_1_7b_instruct/ft_4bit/eval/eval_per_item.json"
+  },
+  "paired_family": {
+    "pairs": [],
+    "alpha": 0.05,
+    "min_items_for_significance_claim": 30
+  },
+  "deviations_from_han_gardent": [
+    "spaCy version: the fork pins spacy==2.1.9 (Python <= 3.8); this run uses the environment's spaCy 3.x and en_core_web_sm 3.x, recorded under environment. Lemmas differ between the two (e.g. -PRON-), so GED's node cost is the official algorithm over spaCy-3 lemmas.",
+    "GED budget: tested between the optimizer's approximations rather than by interrupting one (official @exit_after); an over-budget item is dropped from the GED mean as the official aggregator does, and every drop is counted.",
+    "Gold: MuSiQue's stored sub-questions, including the 'entity >> relation' (Zero-Shot RE) form. Han & Gardent rewrote those to natural language with their own templates, so absolute EM/SARI/GED are not on an identical gold; this is a property of the gold, not of the scorer.",
+    "Gold join: each per-item file's gold is used as its own evaluation stored it. The repo evaluator joins gold by question text (issue #57): on the pinned 600 one row (3hop2__127483_125104_10557) is scored against its twin's gold; carried unchanged (exp-042's wording)."
+  ]
+}
