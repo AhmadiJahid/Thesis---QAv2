@@ -1,0 +1,83 @@
+{
+  "artifact": "runs/exp-040/retrieval/pinned600_allmodes_rerank_top5.jsonl",
+  "artifact_sha256": "e822e773cbabdd0e30ce6d668c29f52d5432aeffdbd48244f484c6ee29cf8c17",
+  "exp014_artifact": "runs/exp-014/retrieval/s2_pinned600_imbalanced_rerank_top5.jsonl",
+  "exp014_sha256": "3f95c7dc18c14fc6bea3473f1be5c0d7fb21b7b2f2b2a1175dbfaebb5092fdb0",
+  "k": 5,
+  "rows": 600,
+  "distinct_ids": 600,
+  "per_hop": {
+    "2": 200,
+    "3": 200,
+    "4": 200
+  },
+  "typed_identity": {
+    "compared": 600,
+    "identical": 555,
+    "identical_as_set_any_order": 591,
+    "rule": "ordered top-k pool_id list equal to exp-014's for the same query id",
+    "differing_ids_first_20": [
+      "2hop__115515_779396",
+      "2hop__132954_533882",
+      "2hop__152027_141308",
+      "2hop__17827_54024",
+      "2hop__226204_69048",
+      "2hop__252311_366220",
+      "2hop__263638_69048",
+      "2hop__27650_27619",
+      "2hop__358582_189042",
+      "2hop__388467_110882",
+      "2hop__554167_451128",
+      "2hop__56851_343058",
+      "2hop__611538_152907",
+      "2hop__655505_110949",
+      "2hop__700093_455653",
+      "2hop__705035_152093",
+      "2hop__765180_123956",
+      "2hop__80834_148696",
+      "2hop__818692_113442",
+      "2hop__822965_165304"
+    ]
+  },
+  "typed_identity_subset": {
+    "compared": 150,
+    "identical": 136,
+    "rule": "as typed_identity, restricted to the exp-040 evaluation subset (the only ids any arm decodes)",
+    "differing_ids": [
+      "2hop__115515_779396",
+      "2hop__152027_141308",
+      "2hop__252311_366220",
+      "2hop__27650_27619",
+      "2hop__358582_189042",
+      "3hop1__140786_2053_5289",
+      "3hop1__208108_547811_41132",
+      "3hop1__208108_547811_80702",
+      "3hop1__351696_42197_18397",
+      "3hop2__326964_734214_7713",
+      "4hop1__129721_32392_823060_610794",
+      "4hop1__443274_17130_70784_79935",
+      "4hop1__483807_508773_85832_745702",
+      "4hop1__802394_153080_159767_81096"
+    ]
+  },
+  "mode_overlap_top_k": {
+    "typed_vs_uniform": {
+      "mean_shared_exemplars_of_k": 2.033333333333333,
+      "rows_identical_set": 9,
+      "rows_disjoint": 57
+    },
+    "typed_vs_raw": {
+      "mean_shared_exemplars_of_k": 1.32,
+      "rows_identical_set": 4,
+      "rows_disjoint": 164
+    },
+    "uniform_vs_raw": {
+      "mean_shared_exemplars_of_k": 1.41,
+      "rows_identical_set": 3,
+      "rows_disjoint": 169
+    }
+  },
+  "errors": [],
+  "ok": true,
+  "pin": "pinned"
+}

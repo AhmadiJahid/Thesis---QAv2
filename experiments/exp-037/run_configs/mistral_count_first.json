@@ -1,0 +1,193 @@
+{
+  "script": "run_decomposer.py",
+  "created_utc": "2026-11-27T12:26:59.330402+00:00",
+  "run_id": "20261127_122659",
+  "component": "decomposer",
+  "model": "mistral_7b_instruct",
+  "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+  "model_name": "mistral_7b_instruct",
+  "prompt_style": "plain",
+  "prompt_file": "prompt_unguided.md",
+  "prompt_path": "/content/work/Thesis---QAv2/components/decomposer/models/mistral_7b_instruct/prompt_unguided.md",
+  "prompt_sha256": "e9fef279e7c21a313663e14e1884cda5aed9dc11d7f0134e828c1948be514ddf",
+  "unguided_prompt_invariant": {
+    "checked": true,
+    "guided_prompt": "/content/work/Thesis---QAv2/components/decomposer/models/mistral_7b_instruct/prompt.md",
+    "unguided_prompt": "/content/work/Thesis---QAv2/components/decomposer/models/mistral_7b_instruct/prompt_unguided.md",
+    "hop_lines_removed": [
+      "- The number of steps MUST equal the hop count.",
+      "Hop count: {hop_count}"
+    ]
+  },
+  "condition": "count_first",
+  "condition_settings": {
+    "guided": false,
+    "count_first": {
+      "instruction": "- Before the steps, write the number of steps on its own line as [N hops].",
+      "insert_after": "- One step per line.",
+      "_note": "exp-037. The instruction line is inserted into the model folder's UNGUIDED prompt directly after the insert_after line (which must occur exactly once), and nothing else in the template changes."
+    },
+    "_note": "exp-037, the count-first arm (memo at the repo root, C1.3 'Hop-count-first structured output'). Identical to 'unguided' except: (1) each few-shot exemplar's decomposition starts with a line '[N hops]', N = that exemplar's OWN gold step count (exemplar_gold_hop_count, the evaluator's splitter) - never the query's; (2) the one instruction line above is added to the rules; (3) the first line the model writes is parsed as its self-predicted hop count and REMOVED before 'decomposition' is recorded, so the evaluator scores only the steps. Rows with a missing or malformed count line are kept and scored; their number is reported in metrics.json count_first.status_counts. The count is the model's own prediction, not the oracle (that is oracle_guided, exp-004/005). Refused with guided, with a step-line cap, with no few-shot block, and with --adapter (run_decomposer.py::resolve_count_first)."
+  },
+  "guided": false,
+  "hop_source": {
+    "source": "gold",
+    "condition": "count_first",
+    "predictions_file": null,
+    "predictions_file_sha256": null,
+    "id_field": "query_id",
+    "hop_field": "predicted_hop",
+    "note": "the query's gold hop depth (from its id on the retrieval path, or from the per-hop file it was read from) - never a prediction"
+  },
+  "stop_after_step_lines": null,
+  "count_first": {
+    "instruction": "- Before the steps, write the number of steps on its own line as [N hops].",
+    "insert_after": "- One step per line.",
+    "count_line_format": "[{n} hops]",
+    "exemplar_count": "each exemplar's own gold step count (exemplar_gold_hop_count)",
+    "effective_template_sha256": "d6b38ed68a0def16f92ea039a852f24fd6439a4464f4311693cc8c62ef16ed3d"
+  },
+  "seed": 42,
+  "seeded": {
+    "seed": 42,
+    "python_random": true,
+    "pythonhashseed_exported_for_subprocesses": "42",
+    "numpy": true,
+    "torch": true,
+    "torch_cuda": true
+  },
+  "sample_size": null,
+  "hops": [
+    2,
+    3,
+    4
+  ],
+  "few_shot_exemplar_hop_count": "exemplar_gold",
+  "few_shot_ordering": "as_is",
+  "few_shot_ordering_source": "config",
+  "few_shot_ordering_seed": null,
+  "questions_template_key": "musique_eval_questions_template",
+  "questions_format": "jsonl",
+  "device": "cuda",
+  "quantization": "4bit",
+  "adapter": null,
+  "no_few_shot": false,
+  "adapter_few_shot_override": false,
+  "adapter_prompt_parity": {
+    "checked": false,
+    "override": false,
+    "run": {
+      "guided": false,
+      "prompt_file": "prompt_unguided.md",
+      "prompt_style": "plain",
+      "few_shot_examples_in_prompt": true,
+      "prompt_sha256": "e9fef279e7c21a313663e14e1884cda5aed9dc11d7f0134e828c1948be514ddf"
+    },
+    "mismatches": [],
+    "note": "no --adapter in this run, so there is no training prompt to match"
+  },
+  "embed_model": "e5-small",
+  "embed_model_id": "intfloat/e5-small-v2",
+  "retrieval": {
+    "input": null,
+    "input_key": "musique_few_shot_top5_pinned600",
+    "input_resolved": "/content/work/Thesis---QAv2/runs/exp-014/retrieval/s2_pinned600_imbalanced_rerank_top5.jsonl",
+    "input_sha256": "3f95c7dc18c14fc6bea3473f1be5c0d7fb21b7b2f2b2a1175dbfaebb5092fdb0",
+    "mode": "typed",
+    "k": 5,
+    "require_input": true
+  },
+  "generation": {
+    "max_new_tokens": 1024,
+    "do_sample": false,
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "generation_overrides": {
+    "max_new_tokens": 1024
+  },
+  "loader": {
+    "trust_remote_code": false,
+    "quantization": "4bit",
+    "cuda_dtype": "float16",
+    "cpu_dtype": "float32",
+    "device_map_cuda": "auto"
+  },
+  "few_shot": {
+    "enabled": true,
+    "k": 3
+  },
+  "post_process": {
+    "strip_think": false,
+    "truncate_at": [
+      "Question:",
+      "Task:",
+      "Answer:"
+    ]
+  },
+  "post_process_model_folder": {
+    "strip_think": false,
+    "truncate_at": [
+      "Question:"
+    ]
+  },
+  "step_parser": {
+    "scaffold_truncate_at": [
+      "Task:",
+      "Answer:"
+    ]
+  },
+  "shared_config": "/content/work/Thesis---QAv2/configs/decomposer_musique.json",
+  "model_config": "/content/work/Thesis---QAv2/components/decomposer/models/mistral_7b_instruct/config.json",
+  "logging": {
+    "prompt_log_every": 5,
+    "anchor_ids_file": "configs/anchor_set_45.json",
+    "anchor_ids_file_resolved": "/content/work/Thesis---QAv2/configs/anchor_set_45.json",
+    "anchor_ids_file_sha256": "c03aa351377894b2b1e371af0e2802365868b7ee39aac18e296572a699da7111",
+    "anchor_ids_count": 45
+  },
+  "output_root": "runs/exp-037/mistral_count_first/decomposer",
+  "dry_run": false,
+  "evaluation_set": {
+    "expected_rows_per_hop": 200,
+    "expected_hops": [
+      2,
+      3,
+      4
+    ],
+    "rows_source": "/content/work/Thesis---QAv2/runs/exp-014/retrieval/s2_pinned600_imbalanced_rerank_top5.jsonl",
+    "pinned": true,
+    "allow_unpinned_flag": false,
+    "id_identity_checked": true,
+    "pinned_id_files": [
+      "/content/work/Thesis---QAv2/../thesis-qav2-data/musique/dev_data/musique_ans_v1.0_dev_sample_2_hop_200.jsonl",
+      "/content/work/Thesis---QAv2/../thesis-qav2-data/musique/dev_data/musique_ans_v1.0_dev_sample_3_hop_200.jsonl",
+      "/content/work/Thesis---QAv2/../thesis-qav2-data/musique/dev_data/musique_ans_v1.0_dev_sample_4_hop_200.jsonl"
+    ],
+    "pinned_id_count": 600,
+    "ids_missing_count": 0,
+    "ids_unexpected_count": 0,
+    "rows_loaded_total": 600,
+    "rows_loaded_per_hop": {
+      "2": 200,
+      "3": 200,
+      "4": 200
+    },
+    "distinct_query_ids": 600
+  },
+  "few_shot_self_exclusion": {
+    "enabled": true,
+    "by": [
+      "pool_id == query_id",
+      "normalized pool_question == normalized query"
+    ],
+    "note": "an exemplar that is the query itself is dropped from the ranked list before the top-k is taken, on the reranked, bi-encoder and random paths"
+  },
+  "git": {
+    "commit": "158f4846dd97617c2c91b5d11b465d1bf38ef573",
+    "branch": "HEAD",
+    "dirty": false,
+    "dirty_file_count": 0,
+    "dirty_files": []
+  }
+}
