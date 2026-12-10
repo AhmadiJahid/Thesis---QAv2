@@ -100,3 +100,14 @@
   numbers stay exp-043's.
 - The guarantee touches every query, not only 1-hop ones (the gold hop is not used), so it can cost
   2/3-hop EM; the per-hop table shows whether it did.
+
+## Note (2026-12-11, PR #85 review I-4): a held-out arm-B number existed before the freeze
+
+Item 6 says the rule list was frozen at the commit that adds this ADR (e664d18, 02:08:54 +03:00). A
+full 750-item arm-B trial, `runs/exp-045/scratch/B_try`, was run at 01:59:29 +03:00 from uncommitted
+code (commit 5d7d243, dirty tree), **before** that freeze, so an arm-B number over the held-out items
+existed before the rules were frozen. Its normaliser config sha256 is `261c7aad...`, the same as the
+committed file on an LF checkout and as the final run's record (the `ecf1cd6c...` hash quoted in review
+is that file with CRLF endings; the contents are byte-identical); the rule ids are identical; B_try's
+four dumps are byte-identical to the final arm B's, so no outcome changed. The uncommitted Python code it
+ran is not recoverable. Details: `experiments/exp-045/notes.md`, "Disclosure".

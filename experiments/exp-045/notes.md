@@ -36,3 +36,29 @@ B vs A exact McNemar (uncorrected; Holm over the pre-declared 9 is computed once
 this is the overfitting pattern: expected, since the held-out-only failure kinds (quotes, "the video
 game", "the documentary", "described with") were deliberately left out of the frozen list. The two
 held-out gains are capitalised tag values (tags_lowercase).
+
+## Disclosure: a full arm-B trial run before the freeze (PR #85 review, I-4)
+
+A full 750-item run of the entity normaliser on A's repaired predictions, `runs/exp-045/scratch/B_try`
+(gitignored), was made at 01:59:29 (+03:00; `created_utc` 2026-12-10T22:59:29Z) from **uncommitted
+code**: its snapshot records commit 5d7d243 with a dirty tree (10 files: the normaliser script and
+config, the entnorm configs, `evaluate_decompositions.py`, `run_metaqa_compile_execute.py`, the
+prompt-variant files). That is **before** the freeze commit e664d18 (02:08:54 +03:00). The final arm B
+(`runs/exp-045/B/ce`, 02:09:13 +03:00) was run from e664d18 on a clean tree. **So a held-out arm-B
+number existed before the rule list was frozen**: B_try's metrics hold arm B's EM over all 750 items
+(501 of them held-out) and its `answer_details.json` gives the held-out split item by item.
+
+What differed between the two runs, checked by diffing B_try against B/ce:
+
+- Normaliser config: B_try recorded sha256 `261c7aad638d250974cc8aa6278e55336ccc1188c8e3af9c5ef5564e952fd0a0`;
+  the committed `configs/metaqa_entity_normaliser.json` (blob 437a9545, stored with LF endings) hashes
+  to the **same** `261c7aad...` on this checkout, and B/ce recorded `261c7aad...` too. The review's
+  `ecf1cd6c8d8476d57698108a1169b504862586ce5b4a7c4c580e45956cec01ec` is the sha256 of the same file with
+  CRLF line endings (reproduced by converting LF to CRLF and hashing), i.e. a checkout-line-ending
+  artefact, not a content change. The config contents B_try used and the committed ones are
+  byte-identical; the rule ids are identical (`tags_lowercase`, `strip_type_prefix`, `casefold_unique`).
+- The uncommitted Python code B_try ran is not recoverable (only the config sha is snapshotted), so
+  whether it differed from e664d18's code is unknown.
+- Outputs: B_try's `success / compile_fail / exec_fail / answer_details.json` are byte-identical to
+  B/ce's (`cmp`); the two `metaqa_e2e_metrics.json` / config snapshots differ only in `created_utc`,
+  run paths and the git block. No outcome changed between the trial and the reported arm B.

@@ -16,7 +16,8 @@
 #                 disjoint from eval250 and the vanilla test split -> experiments/exp-045/exemplar_provenance.json
 #   arm_b         strict compile-execute + entity normaliser on A's repaired predictions -> runs/exp-045/B/ce
 #   eval_set      (Colab) exp-039's 250/hop set: fetch, draw, refuse unless = the committed manifest
-#   smoke_c       (Colab, GPU) 6 questions (2/hop) through the variant decode + strict compile-execute
+#   smoke_c       (Colab, GPU) 6 questions (2/hop) through the variant decode + strict compile-execute;
+#                 exit 3 unless every row has few_shot_source similarity and the guarantee already_present/swapped
 #   decode_c      (Colab, GPU) the 750-question variant decode (resumable) + gate + sha256
 #   repair_c      strict compile-execute of C's decode (BEFORE), then exp-043's frozen repair of its
 #                 non-executed items -> runs/exp-045/C/predictions/results.json
@@ -172,7 +173,14 @@ import json, sys
 rows = json.load(open(sys.argv[1], encoding="utf-8"))
 assert len(rows) == 6, len(rows)
 for r in rows:
-    print(r["hop_count"], r.get("few_shot_single_step_guarantee"), "|", r["question"], "=>", r["decomposition"].replace("\n", " // "))
+    print(r["hop_count"], r.get("few_shot_source"), r.get("few_shot_single_step_guarantee"), "|", r["question"], "=>", (r["decomposition"] or "").replace("\n", " // "))
+# the variant's few-shot path must be the similarity ranking with the single-step guarantee applied
+bad = [(r["question"], r.get("few_shot_source"), r.get("few_shot_single_step_guarantee")) for r in rows
+       if r.get("few_shot_source") != "similarity"
+       or r.get("few_shot_single_step_guarantee") not in ("already_present", "swapped")]
+if bad:
+    print(f"smoke gate: {len(bad)}/6 rows not on the similarity path with the single-step guarantee: {bad}", file=sys.stderr)
+    sys.exit(3)
 assert any((r["decomposition"] or "").strip() for r in rows), "every smoke row is empty"
 PYEOF
     ;;
