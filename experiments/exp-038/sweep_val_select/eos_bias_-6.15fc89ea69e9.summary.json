@@ -1,0 +1,116 @@
+{
+ "candidate": {
+  "name": "eos_bias_-6",
+  "kind": "token_logit_bias",
+  "token_ids": "eos",
+  "bias": -6.0,
+  "role": "control"
+ },
+ "candidate_sha256": "15fc89ea69e92352afa5c2643c376158a97efa8a171fc998230b40bf2078f571",
+ "split": "val_select",
+ "seconds": 1079.3,
+ "summary": {
+  "overall": {
+   "n": 300,
+   "hop_count_exact_match_rate": 0.7866666666666666,
+   "under_decomposition_rate": 0.13666666666666666,
+   "over_decomposition_rate": 0.07666666666666666,
+   "mean_pred_steps": 5.653333333333333,
+   "mean_signed_error": 2.6533333333333333,
+   "counts": {
+    "exact": 236,
+    "under": 41,
+    "over": 23
+   },
+   "pred_step_hist": {
+    "2": 106,
+    "3": 109,
+    "4": 74,
+    "5": 2,
+    "86": 4,
+    "87": 4,
+    "159": 1
+   }
+  },
+  "hop2": {
+   "n": 100,
+   "hop_count_exact_match_rate": 0.9,
+   "under_decomposition_rate": 0.0,
+   "over_decomposition_rate": 0.1,
+   "mean_pred_steps": 5.43,
+   "mean_signed_error": 3.43,
+   "counts": {
+    "exact": 90,
+    "under": 0,
+    "over": 10
+   },
+   "pred_step_hist": {
+    "2": 90,
+    "3": 6,
+    "86": 3,
+    "87": 1
+   }
+  },
+  "hop3": {
+   "n": 100,
+   "hop_count_exact_match_rate": 0.78,
+   "under_decomposition_rate": 0.13,
+   "over_decomposition_rate": 0.09,
+   "mean_pred_steps": 5.44,
+   "mean_signed_error": 2.44,
+   "counts": {
+    "exact": 78,
+    "under": 13,
+    "over": 9
+   },
+   "pred_step_hist": {
+    "2": 13,
+    "3": 78,
+    "4": 6,
+    "86": 1,
+    "87": 2
+   }
+  },
+  "hop4": {
+   "n": 100,
+   "hop_count_exact_match_rate": 0.68,
+   "under_decomposition_rate": 0.28,
+   "over_decomposition_rate": 0.04,
+   "mean_pred_steps": 6.09,
+   "mean_signed_error": 2.09,
+   "counts": {
+    "exact": 68,
+    "under": 28,
+    "over": 4
+   },
+   "pred_step_hist": {
+    "2": 3,
+    "3": 25,
+    "4": 68,
+    "5": 2,
+    "87": 1,
+    "159": 1
+   }
+  }
+ },
+ "hit_max_new_tokens": 10,
+ "edit": {
+  "kind": "token_logit_bias",
+  "label": "eos_bias_-6",
+  "tensors": [
+   {
+    "name": "lm_head.bias",
+    "rows": [
+     2
+    ],
+    "numel": 1
+   }
+  ],
+  "lm_head_embed_untied": true,
+  "lm_head_bias_created": true,
+  "token_ids_resolved": [
+   2
+  ],
+  "parameters_changed": 1
+ }
+}

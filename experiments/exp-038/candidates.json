@@ -1,0 +1,242 @@
+{
+ "_note": "Proposed by `directions`; Claude may edit this file before `sweep` and records why in choices.md.",
+ "candidates": [
+  {
+   "name": "baseline",
+   "kind": "none"
+  },
+  {
+   "name": "orth_stop_vs_continue_L28_a0.5",
+   "kind": "orthogonalize",
+   "direction": "stop_vs_continue",
+   "direction_layer": 28,
+   "alpha": 0.5,
+   "layers": "all",
+   "matrices": [
+    "o_proj",
+    "down_proj",
+    "embed_tokens"
+   ],
+   "role": "edit"
+  },
+  {
+   "name": "orth_stop_vs_continue_L28_a1.0",
+   "kind": "orthogonalize",
+   "direction": "stop_vs_continue",
+   "direction_layer": 28,
+   "alpha": 1.0,
+   "layers": "all",
+   "matrices": [
+    "o_proj",
+    "down_proj",
+    "embed_tokens"
+   ],
+   "role": "edit"
+  },
+  {
+   "name": "orth_stop_vs_continue_L26_a0.5",
+   "kind": "orthogonalize",
+   "direction": "stop_vs_continue",
+   "direction_layer": 26,
+   "alpha": 0.5,
+   "layers": "all",
+   "matrices": [
+    "o_proj",
+    "down_proj",
+    "embed_tokens"
+   ],
+   "role": "edit"
+  },
+  {
+   "name": "orth_stop_vs_continue_L26_a1.0",
+   "kind": "orthogonalize",
+   "direction": "stop_vs_continue",
+   "direction_layer": 26,
+   "alpha": 1.0,
+   "layers": "all",
+   "matrices": [
+    "o_proj",
+    "down_proj",
+    "embed_tokens"
+   ],
+   "role": "edit"
+  },
+  {
+   "name": "orth_stop_vs_continue_L27_a0.5",
+   "kind": "orthogonalize",
+   "direction": "stop_vs_continue",
+   "direction_layer": 27,
+   "alpha": 0.5,
+   "layers": "all",
+   "matrices": [
+    "o_proj",
+    "down_proj",
+    "embed_tokens"
+   ],
+   "role": "edit"
+  },
+  {
+   "name": "orth_stop_vs_continue_L27_a1.0",
+   "kind": "orthogonalize",
+   "direction": "stop_vs_continue",
+   "direction_layer": 27,
+   "alpha": 1.0,
+   "layers": "all",
+   "matrices": [
+    "o_proj",
+    "down_proj",
+    "embed_tokens"
+   ],
+   "role": "edit"
+  },
+  {
+   "name": "actadd_stop_vs_continue_L28",
+   "kind": "actadd",
+   "direction": "stop_vs_continue",
+   "direction_layer": 28,
+   "role": "diagnostic",
+   "_note": "inference-time steering: subtract the class-mean gap along the direction at this one layer's output"
+  },
+  {
+   "name": "orth_premature_vs_correct_stop_L17_a0.5",
+   "kind": "orthogonalize",
+   "direction": "premature_vs_correct_stop",
+   "direction_layer": 17,
+   "alpha": 0.5,
+   "layers": "all",
+   "matrices": [
+    "o_proj",
+    "down_proj",
+    "embed_tokens"
+   ],
+   "role": "edit"
+  },
+  {
+   "name": "orth_premature_vs_correct_stop_L17_a1.0",
+   "kind": "orthogonalize",
+   "direction": "premature_vs_correct_stop",
+   "direction_layer": 17,
+   "alpha": 1.0,
+   "layers": "all",
+   "matrices": [
+    "o_proj",
+    "down_proj",
+    "embed_tokens"
+   ],
+   "role": "edit"
+  },
+  {
+   "name": "orth_premature_vs_correct_stop_L18_a0.5",
+   "kind": "orthogonalize",
+   "direction": "premature_vs_correct_stop",
+   "direction_layer": 18,
+   "alpha": 0.5,
+   "layers": "all",
+   "matrices": [
+    "o_proj",
+    "down_proj",
+    "embed_tokens"
+   ],
+   "role": "edit"
+  },
+  {
+   "name": "orth_premature_vs_correct_stop_L18_a1.0",
+   "kind": "orthogonalize",
+   "direction": "premature_vs_correct_stop",
+   "direction_layer": 18,
+   "alpha": 1.0,
+   "layers": "all",
+   "matrices": [
+    "o_proj",
+    "down_proj",
+    "embed_tokens"
+   ],
+   "role": "edit"
+  },
+  {
+   "name": "orth_premature_vs_correct_stop_L20_a0.5",
+   "kind": "orthogonalize",
+   "direction": "premature_vs_correct_stop",
+   "direction_layer": 20,
+   "alpha": 0.5,
+   "layers": "all",
+   "matrices": [
+    "o_proj",
+    "down_proj",
+    "embed_tokens"
+   ],
+   "role": "edit"
+  },
+  {
+   "name": "orth_premature_vs_correct_stop_L20_a1.0",
+   "kind": "orthogonalize",
+   "direction": "premature_vs_correct_stop",
+   "direction_layer": 20,
+   "alpha": 1.0,
+   "layers": "all",
+   "matrices": [
+    "o_proj",
+    "down_proj",
+    "embed_tokens"
+   ],
+   "role": "edit"
+  },
+  {
+   "name": "actadd_premature_vs_correct_stop_L17",
+   "kind": "actadd",
+   "direction": "premature_vs_correct_stop",
+   "direction_layer": 17,
+   "role": "diagnostic",
+   "_note": "inference-time steering: subtract the class-mean gap along the direction at this one layer's output"
+  },
+  {
+   "name": "eos_bias_-0.5",
+   "kind": "token_logit_bias",
+   "token_ids": "eos",
+   "bias": -0.5,
+   "role": "control"
+  },
+  {
+   "name": "eos_bias_-1",
+   "kind": "token_logit_bias",
+   "token_ids": "eos",
+   "bias": -1.0,
+   "role": "control"
+  },
+  {
+   "name": "eos_bias_-2",
+   "kind": "token_logit_bias",
+   "token_ids": "eos",
+   "bias": -2.0,
+   "role": "control"
+  },
+  {
+   "name": "eos_bias_-3",
+   "kind": "token_logit_bias",
+   "token_ids": "eos",
+   "bias": -3.0,
+   "role": "control"
+  },
+  {
+   "name": "eos_bias_-4",
+   "kind": "token_logit_bias",
+   "token_ids": "eos",
+   "bias": -4.0,
+   "role": "control"
+  },
+  {
+   "name": "eos_bias_-6",
+   "kind": "token_logit_bias",
+   "token_ids": "eos",
+   "bias": -6.0,
+   "role": "control"
+  },
+  {
+   "name": "final_norm_x0.6",
+   "kind": "final_norm_scale",
+   "scale": 0.6,
+   "role": "sanity_check",
+   "_note": "under greedy decoding a uniform logit scale cannot change an argmax"
+  }
+ ]
+}

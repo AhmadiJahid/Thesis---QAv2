@@ -1,0 +1,19 @@
+{
+  "script": "metaqa_arm_report.py",
+  "config_path": "/content/work/Thesis---QAv2/configs/metaqa_arm_report.json",
+  "arms": {
+    "oracle": "runs/exp-039/oracle/ce",
+    "qwen_prompted": "runs/exp-039/qwen_prompted/ce",
+    "mistral_prompted": "runs/exp-039/mistral_prompted/ce",
+    "mistral_ft": "runs/exp-039/mistral_ft/ce",
+    "qwen_ft": "runs/exp-039/qwen_ft/ce"
+  },
+  "seed": 42,
+  "git": {
+    "commit": "e6fd804a60ba69887e8aee5435cdbff84985fcd0",
+    "branch": "main",
+    "dirty": false,
+    "dirty_file_count": 0,
+    "dirty_files": []
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "exp_id": "exp-038",
+  "git_head_at_compute": "8cc115c560cb69cf60564e94707e42a0877ca395",
+  "settings": {
+    "seed": 42,
+    "bootstrap_iterations": 10000,
+    "alpha": 0.05,
+    "min_items": 30,
+    "families": "one Holm family per pair: 7 report-card terms x 4 strata (overall, hop 2/3/4) = 28 tests",
+    "p_basis": "exact McNemar for binary terms, paired t for continuous (the bootstrap emits a CI, not a p)"
+  },
+  "evaluator_sha256": "b3901a326da8a334208525cfe59be66117369241f2cecb67a0a1e0d3783e6c9e",
+  "inputs": {
+    "baseline": {
+      "path": "/content/exp038/pinned600/baseline.e59aed6ae285/eval/eval_per_item.json",
+      "sha256": "82ae31bd45724589bf5c1389435be80b1cc032b095e8266086fb3b7e8266d84b"
+    },
+    "edit": {
+      "path": "/content/exp038/pinned600/edit.8280be93d63a/eval/eval_per_item.json",
+      "sha256": "d9877db8d577cd0498cd631e9fcda7c6ff6f2306cb4b2b28a63fa284f376f12e"
+    },
+    "eos_control": {
+      "path": "/content/exp038/pinned600/eos_control.7249498a6764/eval/eval_per_item.json",
+      "sha256": "8df8f0b01bd7f4de15148d9d61cbed6fa918c67d7a436026c5c90c6b116024a1"
+    },
+    "random": {
+      "path": "/content/exp038/pinned600/random.18155bd34e39/eval/eval_per_item.json",
+      "sha256": "16ce4a0ec159da0038d5093c1bd05f83fa64b238fd95031540e1fa3b034211a0"
+    },
+    "norm_control": {
+      "path": "/content/exp038/pinned600/norm_control.1696f6343fb0/eval/eval_per_item.json",
+      "sha256": "2ddd183bdc346210b41b469fe5fba08b46569c5d3e04edff722dc82e65bd6197"
+    },
+    "exp026_stored": {
+      "path": "/content/work038/Thesis---QAv2/runs/exp-026/eval/eval_per_item.json",
+      "sha256": "10d256c928496431d1e2064251422243ad86836874561c7057177a73624f18fe"
+    }
+  }
+}

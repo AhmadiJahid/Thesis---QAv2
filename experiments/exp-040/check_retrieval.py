@@ -20,14 +20,17 @@ Checks (any failure exits 2 and writes nothing to the pin file):
   later check refuses a file whose sha256 differs (a rebuilt file is a different input).
 
 Reported (never gating): typed exemplar identity vs exp-014 - per query, whether the ordered
-top-k pool_id list equals exp-014's - which decides the typed comparator
-(config.json typed_comparator_rule), and the top-k overlap between modes.
+top-k pool_id list equals exp-014's - over the 600 and (``--subset``) over the 150-id evaluation
+subset; the subset count decides the typed comparator (config.json typed_comparator_rule); and
+the top-k overlap between modes. The build and its checks stay on the pinned 600 (it is exp-014's
+command); the arms read only the subset's rows of it (subset.py filter).
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -50,8 +53,14 @@ def load_rows(path: Path) -> list[dict]:
         return [json.loads(line) for line in fh if line.strip()]
 
 
+_HOP_RX = re.compile(r"^(\d+)hop")
+
+
 def hop_of(query_id: str) -> str:
-    return str(query_id).split("hop__", 1)[0]
+    """'2hop__..' -> '2', '3hop1__..' -> '3'. (Splitting on 'hop__' missed the '3hop1__' /
+    '4hop2__' ids that make up the pinned 3- and 4-hop files.)"""
+    m = _HOP_RX.match(str(query_id))
+    return m.group(1) if m else ""
 
 
 def ordered_ids(row: dict, mode: str, k: int) -> list[str]:
@@ -59,7 +68,7 @@ def ordered_ids(row: dict, mode: str, k: int) -> list[str]:
 
 
 def check(artifact: Path, exp014: Path, *, k: int, exp014_sha256: str, expected_rows: int,
-          expected_per_hop: int) -> dict:
+          expected_per_hop: int, subset_ids: set[str] | None = None) -> dict:
     errors: list[str] = []
     got014 = sha256(exp014)
     if got014 != exp014_sha256:
@@ -96,6 +105,18 @@ def check(artifact: Path, exp014: Path, *, k: int, exp014_sha256: str, expected_
     same = [q for q in shared if ordered_ids(by_id[q], "typed", k) == ordered_ids(base_by_id[q], "typed", k)]
     same_set = [q for q in shared
                 if set(ordered_ids(by_id[q], "typed", k)) == set(ordered_ids(base_by_id[q], "typed", k))]
+    sub_identity = None
+    if subset_ids is not None:
+        sub = sorted(subset_ids & set(shared))
+        if len(sub) != len(subset_ids):
+            errors.append(f"{len(subset_ids) - len(sub)} evaluation-subset ids are not in both artifacts")
+        same_ids = set(same)
+        sub_identity = {
+            "compared": len(sub),
+            "identical": sum(1 for q in sub if q in same_ids),
+            "rule": "as typed_identity, restricted to the exp-040 evaluation subset (the only ids any arm decodes)",
+            "differing_ids": [q for q in sub if q not in same_ids],
+        }
     overlap = {}
     for a, b in (("typed", "uniform"), ("typed", "raw"), ("uniform", "raw")):
         vals = [len(set(ordered_ids(r, a, k)) & set(ordered_ids(r, b, k))) for r in rows]
@@ -115,6 +136,7 @@ def check(artifact: Path, exp014: Path, *, k: int, exp014_sha256: str, expected_
             "rule": "ordered top-k pool_id list equal to exp-014's for the same query id",
             "differing_ids_first_20": [q for q in shared if q not in set(same)][:20],
         },
+        "typed_identity_subset": sub_identity,
         "mode_overlap_top_k": overlap,
         "errors": errors,
         "ok": not errors,
@@ -143,6 +165,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--verify", action="store_true", help="only check sha256 against the existing pin")
     ap.add_argument("--k", type=int, default=5)
+    ap.add_argument("--subset", type=Path, default=None,
+                    help="evaluation-subset manifest (subset_50perhop.json): also report typed identity on its ids")
     args = ap.parse_args(argv)
 
     if args.verify:
@@ -150,9 +174,14 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit(f"refusing: no pin at {args.pin}; run the retrieval step first")
         print(f"[exp-040] retrieval artifact {apply_pin(args.pin, sha256(args.artifact))}")
         return 0
+    subset_ids = None
+    if args.subset is not None:
+        sys.path.insert(0, str(HERE))
+        from subset import manifest_ids
+        subset_ids = manifest_ids(args.subset)
     rep = check(args.artifact, args.exp014, k=args.k,
                 exp014_sha256=cfg["inputs"]["exp014_typed_artifact"]["sha256"],
-                expected_rows=600, expected_per_hop=200)
+                expected_rows=600, expected_per_hop=200, subset_ids=subset_ids)
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
@@ -165,6 +194,9 @@ def main(argv: list[str] | None = None) -> int:
     ti = rep["typed_identity"]
     print(f"[exp-040] retrieval OK, sha256 {rep['artifact_sha256']} ({rep['pin']}); typed exemplars "
           f"identical to exp-014 for {ti['identical']}/{ti['compared']} queries")
+    if rep["typed_identity_subset"] is not None:
+        ts = rep["typed_identity_subset"]
+        print(f"[exp-040] on the evaluation subset: {ts['identical']}/{ts['compared']} identical")
     return 0
 
 
