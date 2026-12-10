@@ -99,7 +99,8 @@ from compare_answer_accuracy import jaccard, load_gold_by_hop, run_analysis  # n
 from evaluate_decompositions import compile_strict, evaluate_decomposition_rate  # noqa: E402
 from kg import build_metaqa_kg  # noqa: E402
 from run_artifacts import now_iso, write_run_artifacts  # noqa: E402
-from run_config import load_config, load_paths, require, resolve_path, runs_path  # noqa: E402
+from metaqa_entity_normaliser import load_normaliser  # noqa: E402
+from run_config import load_config, load_paths, optional, require, resolve_path, runs_path  # noqa: E402
 from run_decomposer import sha256_file  # noqa: E402
 from seeding import set_global_seed  # noqa: E402
 
@@ -413,6 +414,14 @@ def main() -> None:
     print(f"Loading MetaQA KG from {kb_path} ...")
     kg = build_metaqa_kg(kb_path)
 
+    # exp-045 (ADR 0051): an entity normaliser only when the kg-eval config names one. Every
+    # config before exp-045 lacks the key, so its run is exactly what it was.
+    ent_cfg_name = optional(kg_cfg, "entity_normaliser_config")
+    ent_cfg = load_config(ent_cfg_name) if ent_cfg_name else None
+    normaliser = load_normaliser(ent_cfg) if ent_cfg is not None else None
+    if normaliser is not None:
+        print(f"Entity normaliser ON: {ent_cfg.get('_config_path')} rules {normaliser.rule_ids}")
+
     # ---- half 1: compile + execute (the existing path, called, not reimplemented)
     print(f"Compiling and executing decompositions in {args.predictions} ...")
     rate = evaluate_decomposition_rate(
@@ -424,6 +433,7 @@ def main() -> None:
         output_dir=analysis_dir,
         exclude_topic=bool(require(kg_cfg, "exclude_topic_after_first_step")),
         strict=compile_strict(kg_cfg),
+        entity_normaliser=normaliser,
     )
     coverage = rate.as_dict()
 
@@ -681,6 +691,12 @@ def main() -> None:
         },
         "dumps_written": [str(analysis_dir / name) for name in DUMP_FILES],
     }
+    if ent_cfg is not None:  # only when on, so an exp-039-style snapshot keeps its schema
+        snapshot["entity_normaliser_config"] = {
+            "path": ent_cfg.get("_config_path"),
+            "sha256": sha256_file(Path(ent_cfg["_config_path"])),
+            "rules": normaliser.rule_ids,
+        }
 
     write_run_artifacts(
         run_dir,

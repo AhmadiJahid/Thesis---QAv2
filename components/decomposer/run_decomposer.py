@@ -97,6 +97,11 @@ from run_config import (  # noqa: E402
     resolve_path,
     runs_path,
 )
+from prompt_variants import (  # noqa: E402
+    assert_pool_disjoint,
+    ensure_single_step_exemplar,
+    load_prompt_variant,
+)
 from seeding import new_rng, set_global_seed  # noqa: E402
 from step_lines import (  # noqa: E402
     completed_step_line_count,
@@ -2603,6 +2608,17 @@ def main() -> None:
     prompt_file = require(model_cfg, "prompt_file")
     if not guided and unguided_prompt_file:
         prompt_file = unguided_prompt_file
+    # exp-045 (ADR 0051): an optional shared-config prompt variant. Absent - every config before
+    # exp-045 - nothing below changes; present, its prompt file replaces the folder's unguided one.
+    prompt_variant = load_prompt_variant(
+        optional(cfg, "prompt_variant"), src=cfg.get("_config_path", "<config>")
+    )
+    if prompt_variant is not None:
+        if guided:
+            raise SystemExit(
+                f"prompt_variant {prompt_variant['name']!r} is for unguided runs only; this run is guided"
+            )
+        prompt_file = prompt_variant["unguided_prompt_file"]
     prompt_path = model_dir / prompt_file
     if not prompt_path.exists():
         raise SystemExit(f"prompt file not found: {prompt_path}")
@@ -2768,6 +2784,8 @@ def main() -> None:
         "stop_after_step_lines": stop_after_step_lines,
         # Only on a count-first arm, so every other arm's snapshot keeps its schema.
         **({"count_first": count_first_record} if count_first_record else {}),
+        # Only with a prompt variant (exp-045), for the same reason.
+        **({"prompt_variant": prompt_variant} if prompt_variant else {}),
         "seed": seed,
         "seeded": seeded,
         "sample_size": sample_size,
@@ -3042,6 +3060,25 @@ def main() -> None:
     # question must not move that question into the 3-hop row of the table, or the pinned-set
     # assertion would fail on a correctly loaded set and the per-hop numbers would be filed
     # under a prediction.
+    # exp-045 (ADR 0051): the variant may require the few-shot pool to share no question with
+    # the questions this run decomposes. Checked here, before any model loads.
+    if prompt_variant is not None and prompt_variant["assert_pool_disjoint_from_eval"]:
+        if not few_shot_data:
+            raise SystemExit(
+                "prompt_variant.assert_pool_disjoint_from_eval is set but no few-shot pool was loaded"
+            )
+        checked = assert_pool_disjoint(
+            [it.get("question") for it in all_pool_items(few_shot_data)],
+            [r["question"] for r in inference_rows],
+            src=require(cfg, "few_shot_pool_key"),
+        )
+        snapshot["prompt_variant_pool_overlap"] = {
+            "pool_questions_checked": checked,
+            "eval_questions_checked": len(inference_rows),
+            "overlap": 0,
+        }
+        print(f"[decomposer] few-shot pool vs this run's questions: 0 overlap ({checked} pool questions)")
+
     rows_loaded_total = len(inference_rows)
     rows_loaded_per_hop = {
         str(hop): sum(1 for r in inference_rows if r["gold_hop_count"] == hop)
@@ -3132,6 +3169,7 @@ def main() -> None:
         stop_after_step_lines=stop_after_step_lines,
         dry_run=bool(args.dry_run),
         query_ids=[str(r["query_id"]) for r in inference_rows],
+        **({"prompt_variant": prompt_variant} if prompt_variant else {}),
     )
     resumed_rows: dict[str, dict] = {}
     if args.resume is not None:
@@ -3240,6 +3278,7 @@ def main() -> None:
         retrieved = row.get("retrieval_examples") or []
         sampled: list[dict] = []
         source = "none"
+        single_step_status: str | None = None
 
         if few_shot_enabled:
             if retrieved:
@@ -3248,19 +3287,26 @@ def main() -> None:
             elif decomposer_items and decomposer_embeddings is not None and embed_model and mask_fn:
                 from pool_embeddings import top_k_similar_decomposer
 
+                guarantee = bool(prompt_variant and prompt_variant["few_shot_min_single_step"])
                 similar = top_k_similar_decomposer(
                     mask_fn(question),
                     decomposer_items,
                     decomposer_embeddings,
                     embed_model,
                     model_id=embed_model_id,
-                    k=few_shot_k,
+                    # exp-045: the guarantee needs the whole ranking; its first k entries are
+                    # exactly the plain top-k (same scores, same stable sort).
+                    k=len(decomposer_items) if guarantee else few_shot_k,
                     # Same self-exclusion as the reranked path: the query may not be its own
                     # few-shot example. Harmless while the pool is MuSiQue train and the
                     # queries are dev; leakage the moment a pool is drawn from the same split.
                     exclude_question=question,
                     exclude_ids=[row.get("query_id")] if row.get("query_id") else None,
                 )
+                if guarantee:
+                    similar, single_step_status = ensure_single_step_exemplar(
+                        similar, few_shot_k, lambda ex: exemplar_gold_hop_count(ex) == 1
+                    )
                 sampled = [it for it, _ in similar]
                 sampled_with_scores = similar
                 source = "similarity"
@@ -3269,6 +3315,8 @@ def main() -> None:
                     few_shot_data, few_shot_k, fallback_rng, exclude_question=question
                 )
                 source = "random"
+        if prompt_variant and prompt_variant["few_shot_min_single_step"] and single_step_status is None:
+            single_step_status = "not_similarity_path"
 
         few_shot_str = (
             format_few_shot_examples(
@@ -3495,6 +3543,12 @@ def main() -> None:
                     if count_first
                     else {}
                 ),
+                # Only on a prompt-variant arm with the single-step guarantee (exp-045).
+                **(
+                    {"few_shot_single_step_guarantee": single_step_status}
+                    if prompt_variant and prompt_variant["few_shot_min_single_step"]
+                    else {}
+                ),
             }
         )
 
@@ -3545,6 +3599,19 @@ def main() -> None:
             src: sum(1 for r in results if r["few_shot_source"] == src)
             for src in sorted({r["few_shot_source"] for r in results})
         },
+        # Only with a prompt variant (exp-045): how often the single-step guarantee swapped an
+        # exemplar in, so the arm's few-shot change is countable from its metrics alone.
+        **(
+            {
+                "prompt_variant": prompt_variant["name"],
+                "few_shot_single_step_guarantee_counts": {
+                    st: sum(1 for r in results if r.get("few_shot_single_step_guarantee") == st)
+                    for st in sorted({str(r.get("few_shot_single_step_guarantee")) for r in results})
+                },
+            }
+            if prompt_variant
+            else {}
+        ),
         "few_shot_self_exclusion": {
             "enabled": bool(few_shot_enabled),
             "rows_with_a_self_example_dropped": self_excluded_rows,

@@ -31,6 +31,7 @@ sys.path.insert(0, str(_REPO_ROOT / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from kg import MetaQAKG, build_metaqa_kg  # noqa: E402
+from metaqa_entity_normaliser import EntityNormaliser, resolve  # noqa: E402
 from run_artifacts import now_iso, write_run_artifacts  # noqa: E402
 from run_config import load_config, load_paths, require, resolve_path, runs_path  # noqa: E402
 from seeding import set_global_seed  # noqa: E402
@@ -434,28 +435,53 @@ def must_entity_id(kg: MetaQAKG, name: str) -> int:
     raise KeyError(name)
 
 
-def movie_id(kg: MetaQAKG, op: StepOp) -> int:
+def movie_id(kg: MetaQAKG, op: StepOp, normaliser: Optional[EntityNormaliser] = None) -> int:
     """The KB id of a VALUES_OF_MOVIE op's movie.
 
     The unstripped name is tried first: "Movie 43" is a title, while the stripped "43" could
     be some other KB string. A phrase like "the film Patch Adams" is no KB entity, so the
-    stripped name is used for it."""
+    stripped name is used for it.
+
+    With an entity normaliser (exp-045, off unless a config names one) the same two exact
+    lookups run first, unchanged; only when both fail is the normaliser tried on the stripped,
+    then the unstripped name."""
     if op.movie_unstripped is not None:
         try:
             return must_entity_id(kg, op.movie_unstripped)
         except KeyError:
             pass
-    return must_entity_id(kg, op.movie or "")
+    if normaliser is None:
+        return must_entity_id(kg, op.movie or "")
+    try:
+        return must_entity_id(kg, op.movie or "")
+    except KeyError:
+        pass
+    for name in (op.movie or "", op.movie_unstripped):
+        if name:
+            try:
+                return resolve(kg, name, must_entity_id, normaliser, relation=op.relation, value_side=False)
+            except KeyError:
+                continue
+    raise KeyError(op.movie or "")
 
 
-def topic_entity_id(kg: MetaQAKG, ops: List[StepOp]) -> Optional[int]:
+def value_entity_id(kg: MetaQAKG, op: StepOp, normaliser: Optional[EntityNormaliser] = None) -> int:
+    """The KB id of a MOVIES_WITH_VALUE op's named value (the exact lookup without a normaliser)."""
+    if normaliser is None:
+        return must_entity_id(kg, op.entity or "")
+    return resolve(kg, op.entity or "", must_entity_id, normaliser, relation=op.relation, value_side=True)
+
+
+def topic_entity_id(
+    kg: MetaQAKG, ops: List[StepOp], normaliser: Optional[EntityNormaliser] = None
+) -> Optional[int]:
     """The KB id of the entity the first step names (its movie or value), if any."""
     if not ops:
         return None
     try:
         if ops[0].op == "VALUES_OF_MOVIE":
-            return movie_id(kg, ops[0])
-        return must_entity_id(kg, ops[0].entity) if ops[0].entity is not None else None
+            return movie_id(kg, ops[0], normaliser)
+        return value_entity_id(kg, ops[0], normaliser) if ops[0].entity is not None else None
     except KeyError:
         return None
 
@@ -465,6 +491,7 @@ def exec_ops(
     reverse_index: Dict[Tuple[str, int], Set[int]],
     ops: List[StepOp],
     exclude_topic: bool = False,
+    normaliser: Optional[EntityNormaliser] = None,
 ) -> Set[int]:
     """Execute ops sequentially; returns the ID set produced by the last op.
 
@@ -480,7 +507,7 @@ def exec_ops(
     Raises ``EmptyResultError`` when the final step produces no entity.
     """
     results: Dict[int, Set[int]] = {}
-    topic = topic_entity_id(kg, ops) if exclude_topic else None
+    topic = topic_entity_id(kg, ops, normaliser) if exclude_topic else None
 
     def _store(i: int, ids: Set[int]) -> None:
         if topic is not None and i > 1:
@@ -491,7 +518,7 @@ def exec_ops(
         if op.op == "VALUES_OF_MOVIE":
             if not op.movie:
                 raise KGExecutionError(f"Step {i} missing movie")
-            mid = movie_id(kg, op)
+            mid = movie_id(kg, op, normaliser)
             _store(i, {oid for rel, oid in kg.out_adj[mid] if rel == op.relation})
             continue
 
@@ -499,7 +526,7 @@ def exec_ops(
             movie_ids: Set[int] = set()
 
             if op.entity is not None:
-                vid = must_entity_id(kg, op.entity)
+                vid = value_entity_id(kg, op, normaliser)
                 movie_ids |= reverse_index.get((op.relation, vid), set())
                 _store(i, movie_ids)
                 continue
@@ -554,9 +581,11 @@ class DecompositionMetrics:
     exec_fail_reasons: Counter
     compile_mode: str = "lenient"
     repaired_items: int = 0
+    # exp-045: only set when an entity normaliser ran, so every earlier run's dict is unchanged.
+    entity_normaliser: Optional[Dict[str, Any]] = None
 
     def as_dict(self) -> Dict[str, Any]:
-        return {
+        out = {
             "total": self.total,
             "compiled_ok": self.compiled_ok,
             "executed_ok": self.executed_ok,
@@ -572,6 +601,9 @@ class DecompositionMetrics:
             # where such a step is a type_mismatch compile failure instead).
             "repaired_items": self.repaired_items,
         }
+        if self.entity_normaliser is not None:
+            out["entity_normaliser"] = self.entity_normaliser
+        return out
 
 
 def evaluate_decomposition_rate(
@@ -581,6 +613,7 @@ def evaluate_decomposition_rate(
     output_dir: Optional[str | Path] = None,
     exclude_topic: bool = False,
     strict: bool = False,
+    entity_normaliser: Optional[EntityNormaliser] = None,
 ) -> DecompositionMetrics:
     items = json.loads(Path(results_json_path).read_text(encoding="utf-8"))
     if not isinstance(items, list):
@@ -635,8 +668,17 @@ def evaluate_decomposition_rate(
         if repaired:
             repaired_items += 1
 
+        # exp-045: the rules that resolved a lookup in this item, recorded on its dump row
+        # only when a normaliser runs (no extra key otherwise).
+        if entity_normaliser is not None:
+            entity_normaliser.start_item()
         try:
-            results = exec_ops(kg, reverse_index, ops, exclude_topic=exclude_topic)
+            try:
+                results = exec_ops(kg, reverse_index, ops, exclude_topic=exclude_topic,
+                                   normaliser=entity_normaliser)
+            finally:
+                if entity_normaliser is not None:
+                    it = {**it, "entity_normaliser_fired": entity_normaliser.end_item()}
             executed_ok += 1
             readable = [kg.id_to_entity[rid] for rid in results]
             success_items.append({**it, "ops": [str(o) for o in ops], "kg_results": readable,
@@ -689,6 +731,7 @@ def evaluate_decomposition_rate(
         exec_fail_reasons=exec_fail_reasons,
         compile_mode="strict" if strict else "lenient",
         repaired_items=repaired_items,
+        entity_normaliser=entity_normaliser.summary() if entity_normaliser is not None else None,
     )
 
 
