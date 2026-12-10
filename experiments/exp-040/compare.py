@@ -9,6 +9,10 @@ repo's paired bootstrap + exact McNemar + paired t with Holm beside the uncorrec
 (ADR 0009, 0036). Pairs, families and the typed-comparator rule are read from
 experiments/exp-040/config.json, committed before any exp-040 p-value existed.
 
+Every system is read on the fixed 150-id evaluation subset (subset_50perhop.json, 50 per hop;
+ADR 0046 amendment): each arm must hold exactly those ids, and the stored exp-020 per-item file
+and results (pinned 600) are restricted to them.
+
 Usage (repo root)::
 
     python experiments/exp-040/compare.py
@@ -29,7 +33,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 CONFIG = HERE / "config.json"
-N_ITEMS = 600
+SUBSET = HERE / "subset_50perhop.json"
 STRATA = ("overall", "2", "3", "4")
 
 
@@ -43,6 +47,11 @@ def _load_module(name: str, path: Path):
 
 R = _load_module("exp029_reanalysis", REPO / "experiments" / "exp-029" / "reanalysis.py")
 C36 = _load_module("exp036_compare", REPO / "experiments" / "exp-036" / "compare.py")
+SUB = _load_module("exp040_subset", HERE / "subset.py")
+#: Every arm and the stored exp-020 control are read on the same fixed 150 ids (50 per hop,
+#: subset_50perhop.json; Jahid 2026-12-09, ADR 0046 amendment).
+SUBSET_IDS = SUB.manifest_ids(SUBSET)
+N_ITEMS = len(SUBSET_IDS)
 
 
 def sha256(p: Path) -> str:
@@ -58,10 +67,13 @@ def typed_comparator(check: dict | None, have_rebuilt: bool) -> dict:
     exemplars (ordered pool ids) for every query; otherwise typed_rebuilt, which must exist."""
     if check is None:
         raise SystemExit("runs/exp-040/retrieval/check.json missing - the retrieval step did not finish")
-    ti = check["typed_identity"]
+    ti = check.get("typed_identity_subset")
+    if ti is None:
+        raise SystemExit("check.json has no typed_identity_subset - it was not built with --subset")
     identical = ti["identical"] == ti["compared"] == N_ITEMS
     if identical:
-        return {"system": "typed_rerun", "typed_identity": ti, "reason": "rebuilt typed exemplars == exp-014's for 600/600 queries"}
+        return {"system": "typed_rerun", "typed_identity": ti,
+                "reason": f"rebuilt typed exemplars == exp-014's for {N_ITEMS}/{N_ITEMS} evaluation-subset queries"}
     if not have_rebuilt:
         raise SystemExit(f"typed exemplars differ from exp-014's for {ti['compared'] - ti['identical']} queries, "
                          "so the pre-declared typed comparator is typed_rebuilt - run `run.sh typed_rebuilt` first")
@@ -70,9 +82,11 @@ def typed_comparator(check: dict | None, have_rebuilt: bool) -> dict:
 
 
 def hardware_control(results_a: Path, results_b: Path, rule: str) -> dict:
+    """typed_rerun (150 rows) vs stored exp-020 restricted to the same 150 ids."""
     a = {str(r["query_id"]): r["decomposition"] for r in json.loads(results_a.read_text(encoding="utf-8"))}
-    b = {str(r["query_id"]): r["decomposition"] for r in json.loads(results_b.read_text(encoding="utf-8"))}
-    if set(a) != set(b) or len(a) != N_ITEMS:
+    b = {str(r["query_id"]): r["decomposition"] for r in json.loads(results_b.read_text(encoding="utf-8"))
+         if str(r["query_id"]) in SUBSET_IDS}
+    if set(a) != set(b) or set(a) != SUBSET_IDS:
         raise SystemExit(f"hardware control: id sets differ ({len(a)} vs {len(b)})")
     same = sum(a[q] == b[q] for q in a)
     return {"items": len(a), "identical_decompositions": same, "reproduced": same == N_ITEMS, "rule": rule,
@@ -139,9 +153,12 @@ def main(argv: list[str] | None = None) -> int:
             if key == "typed_rebuilt":
                 continue
             raise SystemExit(f"missing per-item file for {key}: {path}")
-        systems[key] = C36.load_items(path)
-        if len(systems[key]) != N_ITEMS:
-            raise SystemExit(f"{key}: {len(systems[key])} items, expected the pinned {N_ITEMS}")
+        items = C36.load_items(path)
+        if key == "exp020_stored":   # stored on the pinned 600: read on the evaluation subset only
+            items = {i: r for i, r in items.items() if i in SUBSET_IDS}
+        if set(items) != SUBSET_IDS:
+            raise SystemExit(f"{key}: {len(items)} items, not the {N_ITEMS} evaluation-subset ids ({SUBSET.name})")
+        systems[key] = items
         inputs[key] = {"path": str(path), "sha256": sha256(path), "n_items": N_ITEMS,
                        "report_card_means": C36.means(systems[key], metrics)}
     alias = {"typed": tc["system"]}
@@ -177,6 +194,9 @@ def main(argv: list[str] | None = None) -> int:
                      "min_items_for_significance_claim": R.MIN_ITEMS,
                      "difference_direction": "system_a minus system_b",
                      "holm": "within each family of config.json comparisons.holm_families; evaluator verdicts stay uncorrected (ADR 0036)"},
+        "evaluation_subset": {"manifest": str(SUBSET.relative_to(REPO)), "sha256": sha256(SUBSET),
+                              "n": N_ITEMS, "per_hop": json.loads(SUBSET.read_text(encoding="utf-8"))["per_hop_counts"],
+                              "exp020_stored": "restricted to these ids (per-item file and hardware control)"},
         "typed_comparator": tc, "retrieval_check": check, "hardware_control": hw,
         "inputs": inputs, "pairs": results, "families": fam_out,
         "wording": cc["wording"],
