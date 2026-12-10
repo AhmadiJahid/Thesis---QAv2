@@ -1,0 +1,88 @@
+{
+ "experiment": "exp-043",
+ "adr": "0049",
+ "frozen_commit": "0025a429d3fefd7fef6f6cc3ff7631f6c03f4549",
+ "seed": 42,
+ "compile_execute_config": "configs/metaqa_compile_execute_eval250.json (strict, unchanged)",
+ "report_config": "configs/metaqa_arm_report.json (seed, bootstrap_iterations, alpha)",
+ "dev_split": "experiments/exp-043/dev_split.json",
+ "exp039_launch_commit": "e6fd804a60ba69887e8aee5435cdbff84985fcd0",
+ "arms": {
+  "qwen_prompted": {
+   "model_id": "Qwen/Qwen3.5-9B",
+   "adapter": null,
+   "no_few_shot": false,
+   "input_predictions_sha256": "e822c8e8ea3c6f28fca35ffd2c30de7e1f535455e783692abe4bff7a4121016a",
+   "repaired_predictions_sha256": "7b1eb053940f708089f8be6f61b5c2e3c5c505a06bd0ede32244415c6837f4bd",
+   "repair_summary": {
+    "rows": 750,
+    "not_executed_before": 254,
+    "text_changed": 230,
+    "class_counts": {
+     "template": 206,
+     "noop_step": 28,
+     "implicit_ref": 23,
+     "relation_synonym": 51,
+     "format": 1
+    }
+   }
+  },
+  "mistral_prompted": {
+   "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+   "adapter": null,
+   "no_few_shot": false,
+   "input_predictions_sha256": "779997c52d0bb99e1b958373ea09b03e67723d8619802acd07a039cf7397bec8",
+   "repaired_predictions_sha256": "e22bfff24f9efa114c5d2f4e412a10f4cdd6e04cc7a5db23e5355bd68010079f",
+   "repair_summary": {
+    "rows": 750,
+    "not_executed_before": 306,
+    "text_changed": 255,
+    "class_counts": {
+     "relation_synonym": 73,
+     "template": 206,
+     "noop_step": 38,
+     "format": 13,
+     "implicit_ref": 1
+    }
+   }
+  },
+  "mistral_ft": {
+   "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+   "adapter": "/content/work/Thesis---QAv2/runs/exp-026/20260920_024535/adapter",
+   "no_few_shot": true,
+   "input_predictions_sha256": "65ad540c93f4ee3c5478ab81f0a0275f78d44a200521366bd1120b3fde28af1e",
+   "repaired_predictions_sha256": "10f33b739d7e8a036a586b229866082bd729704d49a4529031b754b5fc661645",
+   "repair_summary": {
+    "rows": 750,
+    "not_executed_before": 746,
+    "text_changed": 739,
+    "class_counts": {
+     "format": 641,
+     "musique_arrow": 654,
+     "template": 204,
+     "noop_step": 3,
+     "relation_synonym": 67
+    }
+   }
+  },
+  "qwen_ft": {
+   "model_id": "Qwen/Qwen3.5-9B",
+   "adapter": "/content/drive/MyDrive/thesis-exp-036/runs/exp-036/train/20261127_053354/adapter",
+   "no_few_shot": true,
+   "input_predictions_sha256": "7efad1b89dfefc20fb7664fb0d60aaf0bd52cbc7ae52a2d22eaf70c6bb48ef62",
+   "repaired_predictions_sha256": "04aed16878a3355cba1d648149ef752a344040e4d16aa229eff0b17548f21e7c",
+   "repair_summary": {
+    "rows": 750,
+    "not_executed_before": 746,
+    "text_changed": 746,
+    "class_counts": {
+     "format": 673,
+     "musique_arrow": 706,
+     "template": 128,
+     "noop_step": 29,
+     "relation_synonym": 58
+    }
+   }
+  }
+ }
+}

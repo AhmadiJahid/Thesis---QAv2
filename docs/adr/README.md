@@ -76,7 +76,7 @@ When **not** to write one:
 | [0046](./0046-exp-040-masking-on-the-v2-pipeline.md) | exp-040: Query Masking Re-Run on the v2 Pipeline, the Rebuilt Artifact, and the Typed Comparator | Accepted (lead, 2026-11-27, under Jahid's grant of technical authority; his to reverse). 0045 is exp-039's (its branch); the lead reserves 0046 on main (ADR 0040 item 2). Amended 2026-12-09 (Jahid): 50 questions per hop (150) instead of the pinned 600 |
 | [0047](./0047-exp-041-training-seed-variance.md) | exp-041: Training-Seed Variance of the Pool-Only Fine-Tune (Seeds, Comparators, Families) | Accepted (lead, 2026-11-27, under Jahid's grant of technical authority; his to reverse). 0045 = exp-039, 0046 = exp-040 (their branches); the lead reserves 0047 on main (ADR 0040 item 2) |
 | [0048](./0048-exp-042-break-rescore-of-every-stored-evaluation.md) | exp-042: Break Re-Score of Every Stored Evaluation (Inventory, Canonical Files, Aliases) | Accepted (lead session, 2026-12-09, under Jahid's grant of technical authority; his to reverse) |
-| 0049 | Post-hoc mechanical compile repair of exp-039's stored MetaQA decompositions (exp-043) | Reserved (lead session, 2026-12-09) — repair classes, dev/held-out split, frozen evaluation |
+| [0049](./0049-exp-043-post-hoc-mechanical-compile-repair-of-exp-039.md) | exp-043: Post-Hoc Mechanical Compile Repair of exp-039's Stored MetaQA Decompositions | Accepted (repair asked by Jahid 2026-12-09; rules the lead's, his to reverse) — exp-043 |
 | [0050](./0050-exp-044-two-small-decomposers.md) | exp-044: Two Small Decomposers of Different Families on the Same Tasks (Qwen2.5-1.5B, SmolLM2-1.7B) | Accepted (lead, 2026-12-09, under Jahid's free hand on technical work; his to reverse). Reserved on main 2026-12-09 (ADR 0040 item 2) |
 
 ---
