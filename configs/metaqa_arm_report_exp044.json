@@ -1,0 +1,27 @@
+{
+  "_note": "Config for scripts/metaqa_arm_report.py: exp-044 (ADR 0050) - exp-039's MetaQA report (configs/metaqa_arm_report.json, ADR 0045) for the two small decomposers; every key except _note, comparisons and run_subdir is that file's, unchanged. Arm names: <model folder>_prompted (unguided, 4-bit, few-shot from the MetaQA pool) and <model folder>_ft (the model's exp-044 MuSiQue pool adapter, 4-bit, --no-few-shot). Primary family, exp-039's shape: exact McNemar on STRICT answer EM, ft vs prompted for each model x 3 hops = 6 tests, Holm (ADR 0036); the script's secondary families (Jaccard paired t, EM over items both arms compiled, lenient EM) come with it. Fixed here before any exp-044 arm has run.",
+  "seed": 42,
+  "hops": [
+    1,
+    2,
+    3
+  ],
+  "questions_template_key": "metaqa_eval250_questions_template",
+  "answers_template_key": "metaqa_eval250_answers_template",
+  "answer_separator": "|",
+  "analysis_subdir": "analysis",
+  "bootstrap_iterations": 10000,
+  "alpha": 0.05,
+  "comparisons": [
+    [
+      "qwen2_5_1_5b_instruct_ft",
+      "qwen2_5_1_5b_instruct_prompted"
+    ],
+    [
+      "smollm2_1_7b_instruct_ft",
+      "smollm2_1_7b_instruct_prompted"
+    ]
+  ],
+  "run_subdir": "exp-044/metaqa_report",
+  "paths_config": "paths.json"
+}

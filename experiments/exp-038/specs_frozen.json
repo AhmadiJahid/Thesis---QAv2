@@ -1,0 +1,13 @@
+{
+ "choice_commit": "8cc115c560cb69cf60564e94707e42a0877ca395",
+ "frozen_utc": "2026-12-09T12:46:40Z",
+ "files": {
+  "direction_edit.npy": "d552d50179c1363e4934c24f0f002a4217b87038a208b2c52086f3347be82981",
+  "direction_random.npy": "9d84dd06f4d39b49dcad9ac42182ca39f75d0557c29ddbab11bd00ddc8492aad",
+  "spec_baseline.json": "e59aed6ae2853e9274d6d32fd8ec7e24e1af160c01eb81ce0e9eccddf3d261a6",
+  "spec_edit.json": "8280be93d63a6df28fbe730aa2294ac11632e490bbc4da1257a55507a1b0f1a8",
+  "spec_eos_control.json": "7249498a67648db15fdc57bcf3a9a72bfc4e32d3202b3983fdcf0ad6b30e8f6f",
+  "spec_norm_control.json": "1696f6343fb0505f0cf1251d44dea5f7cc8c87c9263373c1e7dafd59086abb75",
+  "spec_random.json": "18155bd34e39a40a8be39303cea5ce98692e8a36db6f2dd4d0ac224dd289940c"
+ }
+}

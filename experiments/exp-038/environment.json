@@ -1,0 +1,27 @@
+{
+ "commits": [
+  {
+   "stage": "start",
+   "commit": "d4d4fd3bc6c4a4d51f3679cd235397a6c70fe8c9",
+   "utc": "2026-12-09T07:10:54Z"
+  },
+  {
+   "stage": "start",
+   "commit": "d4d4fd3bc6c4a4d51f3679cd235397a6c70fe8c9",
+   "utc": "2026-12-09T07:28:12Z"
+  },
+  {
+   "stage": "after_pause_1",
+   "commit": "86e0ce4caa49adb234c6cc591639af6af99a5edf",
+   "utc": "2026-12-09T07:45:21Z"
+  },
+  {
+   "stage": "after_pause_2",
+   "commit": "8cc115c560cb69cf60564e94707e42a0877ca395",
+   "utc": "2026-12-09T12:46:40Z"
+  }
+ ],
+ "torch": "2.10.0+cu128",
+ "transformers": "5.5.4",
+ "peft": "0.20.0"
+}

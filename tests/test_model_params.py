@@ -161,6 +161,8 @@ class TestRegistryWiring(unittest.TestCase):
         models = dict(pmp.registry_models("decomposer"))
         self.assertEqual(models["qwen2_5_7b_instruct"], "Qwen/Qwen2.5-7B-Instruct")
         self.assertEqual(models["qwen2_5_14b_instruct"], "Qwen/Qwen2.5-14B-Instruct")
+        self.assertEqual(models["qwen2_5_1_5b_instruct"], "Qwen/Qwen2.5-1.5B-Instruct")
+        self.assertEqual(models["smollm2_1_7b_instruct"], "HuggingFaceTB/SmolLM2-1.7B-Instruct")
         self.assertEqual(models["mistral_7b_instruct"], "mistralai/Mistral-7B-Instruct-v0.3")
 
     def test_every_registered_model_id_matches_its_committed_config(self) -> None:

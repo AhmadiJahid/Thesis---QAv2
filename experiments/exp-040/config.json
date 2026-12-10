@@ -1,8 +1,24 @@
 {
-  "_note": "Pre-run plan for exp-040 (query masking re-run on the v2 pipeline). Written before any run; nothing in this file is a measured exp-040 result. The per-run snapshots the runner writes (runs/exp-040/<arm>/decomposer/<ts>/config.json) are the record of what actually ran and are copied here after the run. ONE factor moves between arms: which masked form of the question the few-shot retrieval matches on (--retrieval-mode raw | uniform | typed). The prompt always shows the RAW query and the RAW exemplar questions (run_decomposer.examples_from_reranked_row reads pool_question), so masking changes only WHICH 5 exemplars are retrieved. Model, 4-bit precision, condition, pool, retriever (e5-small-v2 top-20 -> ms-marco-MiniLM-L-12-v2 top-5), few-shot ordering, decoding, seed, step parser and evaluation set are exp-020's. experiments/exp-040/run.sh and notebooks/exp-040_masking_v2_colab.ipynb read the commands from this file's description; tests/test_exp040_plan.py holds them against exp-020's and exp-014's recorded commands.",
+  "_note": "Pre-run plan for exp-040 (query masking re-run on the v2 pipeline). Written before any run; nothing in this file is a measured exp-040 result. The per-run snapshots the runner writes (runs/exp-040/<arm>/decomposer/<ts>/config.json) are the record of what actually ran and are copied here after the run. ONE factor moves between arms: which masked form of the question the few-shot retrieval matches on (--retrieval-mode raw | uniform | typed). The prompt always shows the RAW query and the RAW exemplar questions (run_decomposer.examples_from_reranked_row reads pool_question), so masking changes only WHICH 5 exemplars are retrieved. Model, 4-bit precision, condition, pool, retriever (e5-small-v2 top-20 -> ms-marco-MiniLM-L-12-v2 top-5), few-shot ordering, decoding, seed and step parser are exp-020's. EVALUATION SET (amended 2026-12-09, Jahid's decision, ADR 0046 amendment): a fixed 150-id subset of exp-020's pinned 600, 50 per hop (evaluation_subset below), read by every arm and by the stored exp-020 hardware control; see evaluation_subset. experiments/exp-040/run.sh and notebooks/exp-040_masking_v2_colab.ipynb read the commands from this file's description; tests/test_exp040_plan.py holds them against exp-020's and exp-014's recorded commands.",
   "exp_id": "exp-040",
   "why": "The thesis's masking result (typed > uniform > raw) is v1 prior work, never re-run in v2, and none of its 15 tests survives Holm (docs/analysis/2026-08-20-v1-masking-and-retrieval-significance.json task_a_masking.holm_bonferroni; writing-audit (d) rank 1). exp-040 measures the three masking modes on the current fixed method.",
   "seed": 42,
+  "evaluation_subset": {
+    "_note": "Jahid, 2026-12-09 (in session): exp-040 must NOT use the full pinned 600; 50 questions per hop (150) instead, to save GPU time. Recorded in the ADR 0046 amendment. Fixed before any exp-040 number existed (no arm had produced a row).",
+    "manifest": "experiments/exp-040/subset_50perhop.json",
+    "ids_sha256": "6f106eb6efb1a970cdc4f62b01a882038b19846d0612ab0f1b2e386bb6c912e3",
+    "n": 150,
+    "per_hop": 50,
+    "seed": 42,
+    "draw": "experiments/exp-040/subset.py draw: per hop 2/3/4, random.Random(42).sample(sorted pinned ids of that hop, 50), fresh generator per hop, from the ids of the exp-014 artifact (exp-020's input = the ADR 0007 pinned 600)",
+    "how_arms_read_it": "run.sh filters each arm's retrieval file to the manifest ids (subset.py filter: the input's lines byte for byte, input order, refuses unless exactly the 150 ids come out) into runs/exp-040/subset/*.jsonl and decodes that file with --retrieval-input <subset file> --allow-unpinned-eval-set. run_decomposer then records evaluation_set.pinned=false with the reason (150 loaded, 200/hop expected); that is expected for every exp-040 arm. NOT run_decomposer --sample-size, which with --retrieval-input keeps the first N rows (all 2-hop in these hop-ordered files).",
+    "subset_files": {
+      "typed_rerun": {"path": "runs/exp-040/subset/exp014_typed_subset150.jsonl", "from": "runs/exp-014/retrieval/s2_pinned600_imbalanced_rerank_top5.jsonl", "sha256": "15386875c5fbb6f8bee2743e80a11e9487a2bf9efa8689ce25ae78c932ad1490", "sha256_note": "computed on the laptop from the exp-014 artifact (sha256 3f95c7dc...fdb0); run.sh refuses any other"},
+      "raw_uniform_typed_rebuilt": {"path": "runs/exp-040/subset/allmodes_subset150.jsonl", "from": "runs/exp-040/retrieval/pinned600_allmodes_rerank_top5.jsonl (pinned at first build)", "sha256": "unknown until the build; recorded in each arm's run snapshot"}
+    },
+    "unchanged_by_the_subset": "the retrieval build (exp-014's command over the pinned 600) and its checks; every decode flag except the input file and --allow-unpinned-eval-set; the evaluator command; the Holm families' members (only n changes)",
+    "power": "ESTIMATE (experiments/exp-040/power_estimate.json, ADR 0046 amendment): at n=50 per hop exact McNemar detects only large differences; see the ADR for the minimum detectable differences."
+  },
   "model": {
     "folder": "mistral_7b_instruct",
     "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
@@ -49,33 +65,37 @@
     ],
     "artifact": "runs/exp-040/retrieval/pinned600_allmodes_rerank_top5.jsonl",
     "pin_file": "runs/exp-040/retrieval/PINNED_SHA256",
-    "check": "experiments/exp-040/check_retrieval.py -> runs/exp-040/retrieval/check.json: 600 rows, 600 distinct ids equal to the exp-014 artifact's ids, 200/200/200 by hop prefix, >= 5 candidates per mode per row; typed exemplar identity vs exp-014 (ordered top-5 pool_id lists, per query); top-5 overlap between modes (descriptive)."
+    "check": "experiments/exp-040/check_retrieval.py --subset experiments/exp-040/subset_50perhop.json -> runs/exp-040/retrieval/check.json: 600 rows, 600 distinct ids equal to the exp-014 artifact's ids, 200/200/200 by hop prefix, >= 5 candidates per mode per row; typed exemplar identity vs exp-014 (ordered top-5 pool_id lists, per query) over the 600 and over the 150 subset ids (typed_identity_subset, which the typed comparator rule reads); top-5 overlap between modes (descriptive)."
   },
   "arms": {
     "typed_rerun": {
       "role": "the typed arm: exp-020's exact command re-run on the same Colab GPU (exp-037's same-machine convention, ADR 0043 item 7). Also the hardware control against stored exp-020.",
-      "retrieval_input": "runs/exp-014/retrieval/s2_pinned600_imbalanced_rerank_top5.jsonl",
+      "retrieval_input": "runs/exp-040/subset/exp014_typed_subset150.jsonl",
+      "retrieval_input_from": "runs/exp-014/retrieval/s2_pinned600_imbalanced_rerank_top5.jsonl",
       "retrieval_mode": null,
       "retrieval_mode_note": "not passed: configs/decomposer_musique.json retrieval.mode is typed, as in exp-020's command",
       "required": true
     },
     "raw": {
       "role": "raw questions on both sides of the bi-encoder and the cross-encoder",
-      "retrieval_input": "runs/exp-040/retrieval/pinned600_allmodes_rerank_top5.jsonl",
+      "retrieval_input": "runs/exp-040/subset/allmodes_subset150.jsonl",
+      "retrieval_input_from": "runs/exp-040/retrieval/pinned600_allmodes_rerank_top5.jsonl",
       "retrieval_mode": "raw",
       "required": true
     },
     "uniform": {
       "role": "every NER entity replaced by one [MASK] placeholder on both sides",
-      "retrieval_input": "runs/exp-040/retrieval/pinned600_allmodes_rerank_top5.jsonl",
+      "retrieval_input": "runs/exp-040/subset/allmodes_subset150.jsonl",
+      "retrieval_input_from": "runs/exp-040/retrieval/pinned600_allmodes_rerank_top5.jsonl",
       "retrieval_mode": "uniform",
       "required": true
     },
     "typed_rebuilt": {
-      "role": "CONDITIONAL. Typed mode read from the rebuilt artifact. Runs only if check.json typed_identity.identical < 600, i.e. if the rebuild did not reproduce exp-014's typed exemplars for every query; then the typed arm the primary pairs use is this one (same artifact build as raw/uniform), and typed_rerun stays as the hardware control.",
-      "retrieval_input": "runs/exp-040/retrieval/pinned600_allmodes_rerank_top5.jsonl",
+      "role": "CONDITIONAL. Typed mode read from the rebuilt artifact. Runs only if check.json typed_identity_subset.identical < 150, i.e. if the rebuild did not reproduce exp-014's typed exemplars for every evaluation-subset query; then the typed arm the primary pairs use is this one (same artifact build as raw/uniform), and typed_rerun stays as the hardware control.",
+      "retrieval_input": "runs/exp-040/subset/allmodes_subset150.jsonl",
+      "retrieval_input_from": "runs/exp-040/retrieval/pinned600_allmodes_rerank_top5.jsonl",
       "retrieval_mode": "typed",
-      "required": "only if typed_identity.identical < 600"
+      "required": "only if typed_identity_subset.identical < 150"
     },
     "shared_argv": [
       "components/decomposer/run_decomposer.py",
@@ -85,6 +105,8 @@
       "--seed", "42",
       "--quantization", "4bit"
     ],
+    "subset_argv": ["--allow-unpinned-eval-set"],
+    "subset_argv_note": "added to every exp-040 decode (and canary) because the input is the 150-id subset, not the pinned 600; it changes nothing the model sees",
     "exp020_argv": [
       "components/decomposer/run_decomposer.py",
       "--model", "mistral_7b_instruct",
@@ -99,17 +121,18 @@
   },
   "typed_comparator_rule": {
     "_note": "Declared before any run. Which run is 'typed' in the primary pairs.",
-    "if_typed_identity_600_of_600": "typed_rerun. Its prompts are byte-identical to what typed mode on the rebuilt artifact would give (same exemplars, same order), so the arms differ only in --retrieval-mode.",
+    "if_typed_identity_150_of_150": "typed_rerun (on the evaluation subset: check.json typed_identity_subset). Its prompts are byte-identical to what typed mode on the rebuilt artifact would give (same exemplars, same order), so the arms differ only in --retrieval-mode.",
     "otherwise": "typed_rebuilt (same artifact build as raw and uniform); typed_rerun is then reported as context and as the hardware control.",
     "recorded_in": "compare_metrics.json typed_comparator"
   },
   "canary": {
-    "_note": "Before each arm's full decode: the same command on the first 20 rows of its retrieval file (--sample-size 20 --allow-unpinned-eval-set, own output root runs/exp-040/canary/<arm>), then the output-health check on those 20 rows. A canary is not an experiment arm and is never compared.",
+    "_note": "Before each arm's full decode: the same command on the first 20 rows of its 150-row subset file (--sample-size 20; these are 20 of the subset's 2-hop questions), own output root runs/exp-040/canary/<arm>, then the output-health check on those 20 rows. A canary is not an experiment arm and is never compared.",
     "rows": 20
   },
   "output_health_gate": {
     "_note": "Applied to every canary and every full decode by experiments/exp-040/check_health.py; a failure stops that arm and is recorded in runs/exp-040/<arm>/HEALTH_FAILED.json. Thresholds are pre-declared here and ARBITRARY beyond what is stated: exp-020 recorded rows_with_empty_decomposition 0 (experiments/exp-020/metrics.json); the 1%-of-rows ceiling exists to stop a broken run (NaN logits, a wrong template) without failing an arm that legitimately leaves one or two rows empty.",
-    "rows_expected": {"canary": 20, "full": 600},
+    "rows_expected": {"canary": 20, "full": 150},
+    "rows_expected_note": "full = the 150-id evaluation subset (amended 2026-12-09); at 150 rows the 1% ceiling allows 1 empty row and the 5% ceiling 7 rows at max_new_tokens (floor of fraction x rows)",
     "max_empty_fraction": 0.01,
     "not_all_empty": true,
     "max_rows_at_max_new_tokens_fraction": 0.05,
@@ -130,18 +153,20 @@
     "stored_comparators": {
       "exp020_stored": {
         "per_item": "runs/exp-032/exp-020/eval/eval_per_item.json",
+        "restricted_to": "the 150 evaluation-subset ids (compare.py)",
         "results": "runs/exp-032/exp-020/reparse/results.json",
         "note": "exp-020 read through exp-032's re-parse (ADR 0039 cross-parser rule; 24/600 rows changed by the re-parse), because exp-040 runs on the ADR 0039 parser"
       }
     },
+    "holm_families_note": "Unchanged members and sizes after the 2026-12-09 subset amendment; only n changes: overall n = 150, each hop n = 50 (above configs/musique_eval.json min_items_for_significance_claim = 30).",
     "holm_families": {
-      "F1_primary_overall": {"pairs": ["typed_vs_uniform", "typed_vs_raw"], "strata": ["overall"], "size": 14},
-      "F2_primary_per_hop": {"pairs": ["typed_vs_uniform", "typed_vs_raw"], "strata": ["2", "3", "4"], "size": 42}
+      "F1_primary_overall": {"pairs": ["typed_vs_uniform", "typed_vs_raw"], "strata": ["overall"], "size": 14, "n_per_cell": 150},
+      "F2_primary_per_hop": {"pairs": ["typed_vs_uniform", "typed_vs_raw"], "strata": ["2", "3", "4"], "size": 42, "n_per_cell": 50}
     },
     "holm_p_basis": "ADR 0036 item 3: exact McNemar p for break_exact_match, hop_count_exact_match, under/over_decomposition; paired-t p for sari, ged, chain_validity; bootstrap CI beside it, disagreements disclosed.",
     "pre_declared_direction": "none. v1 reported typed > uniform > raw before correction; exp-040 tests both primary pairs two-sided and reports every term.",
     "hardware_control": {
-      "reproduced_if": "typed_rerun's recorded decomposition equals runs/exp-032/exp-020/reparse/results.json's decomposition as exact strings for 600/600 query ids",
+      "reproduced_if": "typed_rerun's recorded decomposition equals runs/exp-032/exp-020/reparse/results.json's decomposition as exact strings for 150/150 evaluation-subset query ids (stored exp-020 restricted to those ids)",
       "consequence": "Primary pairs are unaffected either way (all arms on one machine). If not reproduced, any statement setting exp-040 numbers beside stored v2 numbers carries the hardware caveat."
     },
     "wording": "ADR 0036 item 4: non-significance is 'not distinguishable', never 'equal'. A claim that masking helps is made only for cells that survive Holm in F1/F2."
@@ -157,26 +182,28 @@
     }
   },
   "wall_clock_estimate": {
-    "_note": "ESTIMATES, not measurements, for a GPU used by this notebook alone (A100 and L4 below); a GPU shared with another job is slower. Bases: exp-020 decode 2,526 s on the RTX 3090 (4-bit, 600 queries, few-shot prompts); exp-014 built its typed artifact on a 64-thread CPU in 62.5 s (similarity) + 51.5 s (rerank). 4-bit decoding at batch 1 is bandwidth-bound; an A100 should be at or below the 3090 time (exp-037 README). The rebuild does three modes instead of one on Colab's ~12 vCPUs.",
+    "_note": "ESTIMATES, not measurements, for a GPU used by this notebook alone (A100 and L4 below); a GPU shared with another job is slower. Amended 2026-12-09 for the 150-row subset: each full decode and each evaluation is scaled to a quarter of the 600-row figure (4-bit batch-1 decoding is per row); setup, the retrieval build (still over the pinned 600) and the 20-row canaries are unchanged, so the total falls to roughly 40% of the 600-row plan, not to a quarter. Bases: exp-020 decode 2,526 s on the RTX 3090 (4-bit, 600 queries, few-shot prompts); exp-014 built its typed artifact on a 64-thread CPU in 62.5 s (similarity) + 51.5 s (rerank). 4-bit decoding at batch 1 is bandwidth-bound; an A100 should be at or below the 3090 time (exp-037 README). The rebuild does three modes instead of one on Colab's ~12 vCPUs.",
     "A100": {
       "setup_min": [15, 25],
       "retrieval_build_min": [10, 25],
       "canaries_min": [6, 12],
-      "per_decode_arm_min": [30, 45],
-      "evaluator_per_arm_min": [2, 6],
-      "total_h_three_arms": [2.3, 3.4],
-      "extra_if_typed_rebuilt_runs_h": [0.55, 0.85]
+      "per_decode_arm_min": [8, 12],
+      "evaluator_per_arm_min": [1, 3],
+      "total_h_three_arms": [1.0, 1.8],
+      "extra_if_typed_rebuilt_runs_h": [0.2, 0.3],
+      "plan_600_for_reference": {"per_decode_arm_min": [30, 45], "total_h_three_arms": [2.3, 3.4]}
     },
     "L4": {
-      "_note": "UNMEASURED. Per-arm decode taken from exp-037's L4 estimate for the same Mistral 4-bit decode (~1.5-2.5 h; an L4 has about a third of the 3090's memory bandwidth). The code reviewer's independent guess was ~5-7 h total.",
+      "_note": "UNMEASURED. Per-arm decode taken from exp-037's L4 estimate for the same Mistral 4-bit decode (~1.5-2.5 h for 600 rows, so ~23-38 min for 150; an L4 has about a third of the 3090's memory bandwidth). The code reviewer's independent guess was ~5-7 h total.",
       "setup_min": [15, 25],
       "retrieval_build_min": [10, 25],
       "canaries_min": [8, 15],
-      "per_decode_arm_min": [90, 150],
-      "evaluator_per_arm_min": [2, 6],
-      "total_h_three_arms": [5.1, 8.6],
-      "extra_if_typed_rebuilt_runs_h": [1.5, 2.6]
+      "per_decode_arm_min": [23, 38],
+      "evaluator_per_arm_min": [1, 3],
+      "total_h_three_arms": [1.75, 3.1],
+      "extra_if_typed_rebuilt_runs_h": [0.45, 0.8],
+      "plan_600_for_reference": {"per_decode_arm_min": [90, 150], "total_h_three_arms": [5.1, 8.6]}
     }
   },
-  "approval": "The lead's brief of 2026-11-27 under Jahid's grant of full authority over technical choices (writing-audit (d) rank 1). Recorded in ADR 0046."
+  "approval": "The lead's brief of 2026-11-27 under Jahid's grant of full authority over technical choices (writing-audit (d) rank 1). Recorded in ADR 0046. Evaluation-set scope (150 = 50/hop instead of the pinned 600): Jahid's own decision, 2026-12-09, recorded in the ADR 0046 amendment."
 }

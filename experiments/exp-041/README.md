@@ -1,7 +1,8 @@
 # exp-041 — training-seed variance of the headline fine-tune
 
-**Status: PENDING, not run.** Nothing here is a result yet. Decisions: ADR 0047. Plan, commands,
-gates and families: `run_config.json` (committed before any run).
+**Status: COMPLETE** (Colab L4, 2026-12-09, commit e6fd804, every step rc=0). Results:
+`compare_metrics.json`; run note: `notes.md`; log row in `experiments/log.md`. Decisions: ADR 0047. Plan,
+commands, gates and families: `run_config.json` (committed before the run).
 
 ## Why
 
