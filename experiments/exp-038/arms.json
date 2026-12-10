@@ -1,0 +1,15 @@
+{
+ "baseline": "/content/exp038/pinned600/baseline.e59aed6ae285/eval/eval_per_item.json",
+ "edit": "/content/exp038/pinned600/edit.8280be93d63a/eval/eval_per_item.json",
+ "eos_control": "/content/exp038/pinned600/eos_control.7249498a6764/eval/eval_per_item.json",
+ "random": "/content/exp038/pinned600/random.18155bd34e39/eval/eval_per_item.json",
+ "norm_control": "/content/exp038/pinned600/norm_control.1696f6343fb0/eval/eval_per_item.json",
+ "exp026_stored": "/content/work038/Thesis---QAv2/runs/exp-026/eval/eval_per_item.json",
+ "decomposer_metrics": {
+  "baseline": "/content/exp038/pinned600/baseline.e59aed6ae285/decomposer/20261209_125752/metrics.json",
+  "edit": "/content/exp038/pinned600/edit.8280be93d63a/decomposer/20261209_132648/metrics.json",
+  "eos_control": "/content/exp038/pinned600/eos_control.7249498a6764/decomposer/20261209_134616/metrics.json",
+  "random": "/content/exp038/pinned600/random.18155bd34e39/decomposer/20261209_140718/metrics.json",
+  "norm_control": "/content/exp038/pinned600/norm_control.1696f6343fb0/decomposer/20261209_142605/metrics.json"
+ }
+}

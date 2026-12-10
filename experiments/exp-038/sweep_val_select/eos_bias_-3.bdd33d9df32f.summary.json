@@ -1,0 +1,107 @@
+{
+ "candidate": {
+  "name": "eos_bias_-3",
+  "kind": "token_logit_bias",
+  "token_ids": "eos",
+  "bias": -3.0,
+  "role": "control"
+ },
+ "candidate_sha256": "bdd33d9df32fe23884f13f62f337bd5bf698bdec10de0c73b7ed4f952466fac2",
+ "split": "val_select",
+ "seconds": 81.5,
+ "summary": {
+  "overall": {
+   "n": 300,
+   "hop_count_exact_match_rate": 0.82,
+   "under_decomposition_rate": 0.14333333333333334,
+   "over_decomposition_rate": 0.03666666666666667,
+   "mean_pred_steps": 2.8833333333333333,
+   "mean_signed_error": -0.11666666666666667,
+   "counts": {
+    "exact": 246,
+    "under": 43,
+    "over": 11
+   },
+   "pred_step_hist": {
+    "2": 113,
+    "3": 111,
+    "4": 74,
+    "5": 2
+   }
+  },
+  "hop2": {
+   "n": 100,
+   "hop_count_exact_match_rate": 0.96,
+   "under_decomposition_rate": 0.0,
+   "over_decomposition_rate": 0.04,
+   "mean_pred_steps": 2.04,
+   "mean_signed_error": 0.04,
+   "counts": {
+    "exact": 96,
+    "under": 0,
+    "over": 4
+   },
+   "pred_step_hist": {
+    "2": 96,
+    "3": 4
+   }
+  },
+  "hop3": {
+   "n": 100,
+   "hop_count_exact_match_rate": 0.81,
+   "under_decomposition_rate": 0.14,
+   "over_decomposition_rate": 0.05,
+   "mean_pred_steps": 2.91,
+   "mean_signed_error": -0.09,
+   "counts": {
+    "exact": 81,
+    "under": 14,
+    "over": 5
+   },
+   "pred_step_hist": {
+    "2": 14,
+    "3": 81,
+    "4": 5
+   }
+  },
+  "hop4": {
+   "n": 100,
+   "hop_count_exact_match_rate": 0.69,
+   "under_decomposition_rate": 0.29,
+   "over_decomposition_rate": 0.02,
+   "mean_pred_steps": 3.7,
+   "mean_signed_error": -0.3,
+   "counts": {
+    "exact": 69,
+    "under": 29,
+    "over": 2
+   },
+   "pred_step_hist": {
+    "2": 3,
+    "3": 26,
+    "4": 69,
+    "5": 2
+   }
+  }
+ },
+ "hit_max_new_tokens": 0,
+ "edit": {
+  "kind": "token_logit_bias",
+  "label": "eos_bias_-3",
+  "tensors": [
+   {
+    "name": "lm_head.bias",
+    "rows": [
+     2
+    ],
+    "numel": 1
+   }
+  ],
+  "lm_head_embed_untied": true,
+  "lm_head_bias_created": true,
+  "token_ids_resolved": [
+   2
+  ],
+  "parameters_changed": 1
+ }
+}
