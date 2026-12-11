@@ -4,7 +4,8 @@
 Every arm is a strict compile-execute run directory of the unchanged
 ``scripts/run_metaqa_compile_execute.py`` on the fresh 250/hop set (``configs/exp047_report.json``):
 ``raw`` (exp-039's qwen_prompted decode settings on the fresh set), ``repaired`` (+ exp-043's frozen
-repair), ``repaired_norm`` (+ exp-045's frozen normaliser), ``exp046`` (once exp-046 merges) and
+repair), ``repaired_norm`` (+ exp-045's frozen normaliser), ``exp046_t`` / ``exp046_r`` / ``exp046_tr``
+(``repaired`` + exp-046's frozen T, R, TR: the fresh-set analogue of exp-046's A+T, A+R, A+TR) and
 ``oracle`` (gold-like decompositions: the fresh set's KB ceiling, descriptive).
 
 - Per arm x hop (1, 2, 3, all): EM, any-hit, RHits@1, compiled, executed, each with a seeded
@@ -19,7 +20,8 @@ repair), ``repaired_norm`` (+ exp-045's frozen normaliser), ``exp046`` (once exp
   incomplete: no Holm value is reported and the output is labelled PARTIAL.
 
     python scripts/exp047_report.py --arm raw=runs/exp-047/raw/ce --arm repaired=runs/exp-047/repaired/ce \
-        --arm repaired_norm=runs/exp-047/repaired_norm/ce [--arm exp046=...] [--arm oracle=...] \
+        --arm repaired_norm=runs/exp-047/repaired_norm/ce [--arm exp046_t=...] [--arm exp046_r=...] \
+        [--arm exp046_tr=...] [--arm oracle=...] \
         --out experiments/exp-047/metrics.json
 """
 from __future__ import annotations
@@ -41,7 +43,7 @@ from metaqa_arm_report import boot_ci, holm, load_gold, mcnemar_exact_p, score_a
 from run_artifacts import now_iso  # noqa: E402
 from run_config import load_config, load_paths, require  # noqa: E402
 
-ARMS = ("raw", "repaired", "repaired_norm", "exp046", "oracle")
+ARMS = ("raw", "repaired", "repaired_norm", "exp046_t", "exp046_r", "exp046_tr", "oracle")
 FIX_STATUSES = ("ready", "pending", "not_merged")
 
 

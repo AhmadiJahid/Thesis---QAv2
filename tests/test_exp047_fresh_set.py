@@ -7,7 +7,9 @@
 3. On the real data, when present: exp-039's manifest and exp-047's manifest both reproduce.
 4. Config identity: every fresh-set config equals its exp-039/045 counterpart except the eval-set keys.
 5. The report's family logic on synthetic arms.
-6. run.sh (bash syntax, steps, the exp-046 placeholder), its decode gate on a synthetic decode, and the notebook.
+6. run.sh (bash syntax, steps), its decode gate on a synthetic decode, and the notebook.
+7. exp-046 on the fresh set (ADR 0053 item 6 + amendment): the three fix entries (T, R, TR vs repaired), the
+   family they produce from exp-046's committed eval250 metrics, ce_exp046's argv and its freeze check.
 """
 from __future__ import annotations
 
@@ -25,7 +27,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from build_metaqa_eval_set import draw, load_exclusion, normalize_text, parse_line  # noqa: E402
-from exp047_report import build_family  # noqa: E402
+from exp047_report import ARMS, build_family, eval250_gain  # noqa: E402
 from prompt_variants import normalize_question  # noqa: E402
 from run_config import load_paths, resolve_path  # noqa: E402
 from seeding import new_rng  # noqa: E402
@@ -56,6 +58,12 @@ BASH = _working_bash()
 def _bash_fn(name: str) -> str:
     start = RUN_SH.index(f"{name}() {{")
     return RUN_SH[start: RUN_SH.index("\nPYEOF\n}\n", start) + 8]
+
+
+def _bash_simple_fn(name: str) -> str:
+    """A run.sh function without a heredoc: from 'name() {' to the first line that is just '}'."""
+    start = RUN_SH.index(f"{name}() {{")
+    return RUN_SH[start: RUN_SH.index("\n}\n", start) + 3]
 
 
 def _cfg(name: str) -> dict:
@@ -229,19 +237,39 @@ class ReportFamilyTest(unittest.TestCase):
         raw = {q: {"em": 0.0} for h in self.qs for q in self.qs[h]}
         repaired = {q: {"em": 1.0 if int(q.split("_")[1]) < 40 else 0.0} for q in raw}
         self.scored = {"raw": raw, "repaired": repaired, "repaired_norm": dict(repaired)}
+        # exp-046 arms: T adds 10 items per hop over repaired, R and TR add 20 (a fix only adds EM)
+        for arm, k in (("exp046_t", 50), ("exp046_r", 60), ("exp046_tr", 60)):
+            self.scored[arm] = {q: {"em": 1.0 if int(q.split("_")[1]) < k else 0.0} for q in raw}
 
     def qset(self, hop):
         return [q for h in (1, 2, 3) if hop in ("all", h) for q in self.qs[h]]
 
     def _fixes(self, exp046_status: str) -> list:
         fx = json.loads(json.dumps(self.cfg["fixes"]))
-        fx[2]["status"] = exp046_status
+        for f in fx:
+            if f["name"].startswith("exp046"):
+                f["status"] = exp046_status
         return fx
 
     def test_pending_exp046_leaves_holm_unreported(self) -> None:
         fam = build_family(self._fixes("pending"), self.scored, self.qset, 42, 200, 0.05)
         self.assertFalse(fam["complete"])
         self.assertTrue(all(t["holm_p"] is None for t in fam["tests"]))
+
+    def test_committed_config_has_exp046_ready(self) -> None:
+        fam = build_family(self.cfg["fixes"], self.scored, self.qset, 42, 200, 0.05)
+        self.assertTrue(fam["complete"], fam["pending"])
+        # eval250 gains read from the committed metrics: repair +74/+57/+28, normaliser +7/0/+1,
+        # exp-046 A+T +8/0/0, A+R +14/+2/+1, A+TR +14/+2/+1 -> 12 tests
+        self.assertEqual(fam["family_size"], 12)
+        self.assertEqual([(t["fix"], t["hop"]) for t in fam["outside_family_eval250_gain_zero"]],
+                         [("normaliser", 2), ("exp046_T", 2), ("exp046_T", 3)])
+        ex = [t for t in fam["tests"] if t["fix"].startswith("exp046")]
+        self.assertEqual(len(ex), 7)
+        self.assertTrue(all(t["b"] == "repaired" and t["same_sign"] and "holm_p" in t for t in ex))
+        self.assertEqual({t["fix"]: t["only_a"] for t in ex if t["hop"] == 1},
+                         {"exp046_T": 10, "exp046_R": 20, "exp046_TR": 20})
+        self.assertEqual(len(fam["pooled_descriptive"]), 5)
 
     def test_complete_family_and_verdicts(self) -> None:
         fam = build_family(self._fixes("not_merged"), self.scored, self.qset, 42, 200, 0.05)
@@ -259,20 +287,114 @@ class ReportFamilyTest(unittest.TestCase):
         fam = build_family(self._fixes("not_merged"), scored, self.qset, 42, 200, 0.05)
         self.assertFalse(fam["complete"])
         self.assertTrue(any("skipped" in t for t in fam["tests"]))
+        scored = {k: v for k, v in self.scored.items() if k != "exp046_r"}
+        fam = build_family(self.cfg["fixes"], scored, self.qset, 42, 200, 0.05)
+        self.assertFalse(fam["complete"])
+        self.assertEqual(fam["pending"], ["exp046_R (arms ['exp046_r'] missing)"])
+        self.assertTrue(all(t["holm_p"] is None for t in fam["tests"]))
+
+
+class Exp046OnFreshSetConfigTest(unittest.TestCase):
+    """configs/exp047_report.json's exp-046 entries: exp-046's A+T / A+R / A+TR vs A, A = the fresh 'repaired'."""
+
+    def setUp(self) -> None:
+        self.cfg = _cfg("exp047_report.json")
+        self.ex = [f for f in self.cfg["fixes"] if f["name"].startswith("exp046")]
+
+    def test_three_ready_entries_against_repaired(self) -> None:
+        self.assertEqual([(f["name"], f["status"], f["a"], f["b"]) for f in self.ex],
+                         [("exp046_T", "ready", "exp046_t", "repaired"), ("exp046_R", "ready", "exp046_r", "repaired"),
+                          ("exp046_TR", "ready", "exp046_tr", "repaired")])
+        for f in self.ex:
+            ref = f["eval250_reference"]
+            self.assertEqual(ref["metrics"], "experiments/exp-046/metrics.json")
+            self.assertEqual(ref["b_path"], ["per_arm", "A", "all"])
+            self.assertEqual(ref["a_path"], ["per_arm", "A+" + f["name"].split("_")[1], "all"])
+        self.assertNotIn("exp046", [f["name"] for f in self.cfg["fixes"]])
+
+    def test_every_arm_named_is_a_report_arm(self) -> None:
+        for f in self.cfg["fixes"]:
+            self.assertIn(f["a"], ARMS)
+            self.assertIn(f["b"], ARMS)
+        for n in self.cfg["descriptive_arms"]:
+            if not n.startswith("_"):
+                self.assertIn(n, ARMS)
+
+    def test_exp046_input_a_is_the_repaired_stage(self) -> None:
+        """exp-046's A on eval250 has exp-043 qwen_prompted AFTER's EM counts, the stage 'repaired' re-creates."""
+        m43 = json.loads((REPO_ROOT / "experiments/exp-043/metrics.json").read_text(encoding="utf-8"))
+        m46 = json.loads((REPO_ROOT / "experiments/exp-046/metrics.json").read_text(encoding="utf-8"))
+        for h in ("1", "2", "3"):
+            self.assertEqual(m46["per_arm"]["A"]["all"][h]["em"]["count"],
+                             m43["per_arm"]["qwen_prompted"]["after"]["all"][h]["em"]["count"])
+        for f in self.ex:
+            for h in (1, 2, 3):
+                self.assertGreaterEqual(eval250_gain(f["eval250_reference"], h)["gain_count"], 0)
 
 
 
 class RunShAndNotebookTest(unittest.TestCase):
-    def test_steps_and_placeholder(self) -> None:
+    def test_steps(self) -> None:
         for step in ("eval_set", "smoke", "decode", "oracle", "ce_raw", "repair", "ce_repaired", "ce_repaired_norm",
                      "ce_exp046", "report", "cpu_after_gpu"):
             self.assertIn(f"\n  {step})", RUN_SH, step)
-        self.assertIn("PLACEHOLDER", RUN_SH)
+        self.assertNotIn("PLACEHOLDER", RUN_SH)
+        self.assertNotIn("exit 2 ;;\n  report)", RUN_SH)
         self.assertIn("--config metaqa_eval_set_fresh250.json", RUN_SH)
         self.assertIn("DECODE_CFG=decomposer_metaqa_fresh250.json", RUN_SH)
         self.assertNotIn("single_lookup", RUN_SH)
         # exp-039's qwen_prompted argv, with the fresh config
         self.assertIn('--model qwen3_5_9b --config "$DECODE_CFG" \\\n        --seed 42 --quantization 4bit --output-root', RUN_SH)
+
+    def test_ce_exp046_and_cpu_after_gpu(self) -> None:
+        step = RUN_SH[RUN_SH.index("\n  ce_exp046)"): RUN_SH.index("\n  report)")]
+        self.assertIn("preflight; need_kb; exp046_frozen", step)
+        self.assertIn('[ -f "$R/repaired/ce/metaqa_e2e_metrics.json" ]', step)
+        self.assertIn("for f in t r tr; do", step)
+        self.assertIn('ce "$CE_CFG" "$R/repaired/predictions/results.json" "$R/exp046_$f/ce" "metaqa_kg_eval_$f.json"', step)
+        for f in ("t", "r", "tr"):
+            self.assertTrue((CONFIGS / f"metaqa_kg_eval_{f}.json").exists())
+        self.assertIn("cpu_after_gpu) for s in ce_raw repair ce_repaired ce_repaired_norm ce_exp046 oracle report;", RUN_SH)
+        report = RUN_SH[RUN_SH.index("\n  report)"): RUN_SH.index("\n  cpu_after_gpu)")]
+        self.assertIn("for a in " + " ".join(ARMS) + "; do", report)
+        self.assertIn("PY=~/thesis-exp046/.venv/bin/python", RUN_SH)
+
+    @unittest.skipUnless(BASH, "no working bash")
+    def test_ce_passes_the_kg_eval_config_only_when_given(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp) / "py.sh"
+            fake.write_text('#!/usr/bin/env bash\nprintf "%s|" "$@"; echo\n', encoding="utf-8")
+            pre = f'PY="bash {fake.as_posix()}"\nlog() {{ :; }}\n' + _bash_simple_fn("ce") + "\n"
+            r = subprocess.run([BASH, "-c", pre + f'ce C.json p.json "{tmp}/x" metaqa_kg_eval_tr.json\nce C.json p.json "{tmp}/y"'],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            with_kg, without = r.stdout.strip().splitlines()
+            self.assertTrue(with_kg.endswith("--seed|42|--kg-eval-config|metaqa_kg_eval_tr.json|"), with_kg)
+            self.assertTrue(without.endswith("--seed|42|"), without)
+            self.assertIn("scripts/run_metaqa_compile_execute.py|--config|C.json|--predictions|p.json|", without)
+
+    @unittest.skipUnless(BASH, "no working bash")
+    def test_exp046_frozen_check(self) -> None:
+        frozen = RUN_SH.split("EXP046_FROZEN=")[1].split("\n")[0].strip()
+        self.assertEqual(len(frozen), 40)
+        known = subprocess.run(["git", "cat-file", "-e", frozen + "^{commit}"], cwd=REPO_ROOT, capture_output=True)
+        if known.returncode != 0:
+            self.skipTest("exp-046 merge commit not in this clone")
+        files = RUN_SH[RUN_SH.index("EXP046_FILES=("): RUN_SH.index(")\n", RUN_SH.index("EXP046_FILES=(")) + 2]
+        for needle in ("metaqa_kg_eval_tr.json", "metaqa_step_templates_exp046.json", "relation_head.json",
+                       "metaqa_step_fallback.py", "evaluate_decompositions.py"):
+            self.assertIn(needle, files)
+        script = f'EXP046_FROZEN={frozen}\n{files}log() {{ echo "$*"; }}\n' + _bash_simple_fn("exp046_frozen") + "\n"
+        r = subprocess.run([BASH, "-c", script + "exp046_frozen"], cwd=REPO_ROOT, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        r = subprocess.run([BASH, "-c", script + "EXP046_FROZEN=" + "0" * 40 + "\nexp046_frozen"], cwd=REPO_ROOT,
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 2)
+        # a commit where the files differ (main before exp-046 merged: the T/R configs do not exist there)
+        before = subprocess.run(["git", "rev-parse", frozen + "^1"], cwd=REPO_ROOT, capture_output=True, text=True)
+        r = subprocess.run([BASH, "-c", script + f"EXP046_FROZEN={before.stdout.strip()}\nexp046_frozen"],
+                           cwd=REPO_ROOT, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 3, r.stderr)
 
     @unittest.skipUnless(BASH, "no working bash")
     def test_bash_syntax(self) -> None:

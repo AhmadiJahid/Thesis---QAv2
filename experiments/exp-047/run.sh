@@ -19,12 +19,25 @@
 #   repair            exp-043's frozen repair (ADR 0049) of ce_raw's non-executed items
 #   ce_repaired       strict compile-execute of the repaired predictions            (= the exp-043 analogue)
 #   ce_repaired_norm  the same + exp-045's frozen entity normaliser (ADR 0051)     (= the exp-045 arm B analogue)
-#   ce_exp046         PLACEHOLDER for exp-046's frozen compiler fixes: filled in by the lead once exp-046 merges
+#   ce_exp046         (contabo: R needs torch) exp-046's FROZEN compiler fixes T, R, TR (ADR 0052) on the repaired
+#                     predictions = the fresh-set analogue of exp-046's input A (exp-043 after repair), strict,
+#                     via --kg-eval-config metaqa_kg_eval_{t,r,tr}.json -> $R/exp046_{t,r,tr}/ce. Refuses unless
+#                     the T/R files equal exp-046's merge commit (EXP046_FROZEN). exp-046's inputs C/D are exp-045
+#                     prompt-variant decodes, not re-decoded on the fresh set: no C/D arms (ADR 0053 amendment)
 #   report            scripts/exp047_report.py -> experiments/exp-047/metrics.json (+ .tables.md)
-#   cpu_after_gpu     ce_raw repair ce_repaired ce_repaired_norm oracle report  (after runs/exp-047/decode is copied back)
+#   cpu_after_gpu     ce_raw repair ce_repaired ce_repaired_norm ce_exp046 oracle report
+#                     (after the Colab decode is copied back to runs/exp-047/decode/; on contabo, see below)
 #
 # A finished compile-execute or decode is never redone; an interrupted decode resumes.
 # Exit 3 = a gate failed; exit 4 = not enough FREE VRAM (nothing started). PY defaults to "python".
+#
+# CPU steps on contabo (ce_exp046's R loads intfloat/e5-small-v2 through torch; the laptop .venv-cpu has none).
+# The checkout must sit NEXT TO the data folder, because configs/paths.json resolves data_root as
+# ../thesis-qav2-data from the repo root (DATA_ROOT below only moves run.sh's own checks, not the scripts):
+#   ~/thesis-exp046/thesis-qav2-data     data (metaqa/kb.txt; the fresh set lands in metaqa/fresh250/)
+#   ~/thesis-exp046/exp047               a git worktree of ~/thesis-exp046/Thesis---QAv2 on this branch
+#   PY=~/thesis-exp046/.venv/bin/python  Python 3.12, torch 2.10.0+cpu, transformers 5.5.4 (ADR 0052 item 9)
+# e.g. (in tmux):  cd ~/thesis-exp046/exp047 && PY=~/thesis-exp046/.venv/bin/python bash experiments/exp-047/run.sh cpu_after_gpu
 set -euo pipefail
 PY=${PY:-python}
 R=runs/exp-047
@@ -35,6 +48,13 @@ DECODE_CFG=decomposer_metaqa_fresh250.json
 CE_CFG=metaqa_compile_execute_fresh250.json
 CE_NORM_CFG=metaqa_compile_execute_fresh250_entnorm.json
 VRAM_GIB=10   # as exp-045: Qwen3.5-9B 4-bit + e5-small; exp-039 sampled 12.8 GiB whole-GPU peak on an L4
+# exp-046 (ADR 0052) as merged to main (PR #87): T and R, their kg-eval configs and the code that applies them
+# must equal this commit when ce_exp046 runs (relation_head.json's sha256 b0c301d2... is also checked by the loader)
+EXP046_FROZEN=7f9841a817a8657caed019d2f975f74bc2de4c3e
+EXP046_FILES=(configs/metaqa_kg_eval.json configs/metaqa_kg_eval_t.json configs/metaqa_kg_eval_r.json
+  configs/metaqa_kg_eval_tr.json configs/metaqa_step_templates_exp046.json configs/metaqa_relation_classifier_exp046.json
+  experiments/exp-046/relation_head.json scripts/metaqa_step_fallback.py scripts/evaluate_decompositions.py
+  scripts/run_metaqa_compile_execute.py)
 
 log() { echo "[exp-047 $(date -Iseconds)] $*"; }
 sha() { $PY -c "import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest())" "$1"; }
@@ -70,9 +90,19 @@ need_fresh_set() {
   log "fresh set = committed manifest; 0 overlap with eval250 and the few-shot pool"
 }
 
-ce() {  # $1 config, $2 predictions, $3 run dir
+ce() {  # $1 config, $2 predictions, $3 run dir, [$4 kg-eval config replacing the one $1 names (exp-046)]
   if [ -f "$3/metaqa_e2e_metrics.json" ]; then log "already complete: $3"; return 0; fi
-  $PY scripts/run_metaqa_compile_execute.py --config "$1" --predictions "$2" --run-dir "$3" --seed 42
+  $PY scripts/run_metaqa_compile_execute.py --config "$1" --predictions "$2" --run-dir "$3" --seed 42 \
+    ${4:+--kg-eval-config "$4"}
+}
+exp046_frozen() {  # exp-046's T/R as merged; refuses on any difference (exit 3) or if the commit is unknown (exit 2)
+  git cat-file -e "${EXP046_FROZEN}^{commit}" 2>/dev/null \
+    || { echo "exp-046 merge commit $EXP046_FROZEN not in this clone (git fetch origin)" >&2; exit 2; }
+  if ! git diff --quiet "$EXP046_FROZEN" HEAD -- "${EXP046_FILES[@]}"; then
+    echo "refusing ce_exp046: exp-046's frozen T/R files differ from $EXP046_FROZEN:" >&2
+    git diff --stat "$EXP046_FROZEN" HEAD -- "${EXP046_FILES[@]}" >&2; exit 3
+  fi
+  log "exp-046 T/R files = $EXP046_FROZEN"
 }
 
 decode_dir() {  # the one decode dir
@@ -222,25 +252,22 @@ PYEOF
     preflight; need_kb
     ce "$CE_NORM_CFG" "$R/repaired/predictions/results.json" "$R/repaired_norm/ce" ;;
   ce_exp046)
-    # ===================================================================================================
-    # PLACEHOLDER - exp-046's frozen compiler fixes. Filled in by the LEAD once exp-046 merges; nothing
-    # here implements exp-046. Fill in, in one commit before this step first runs on the fresh set:
-    #   1. the exp-046 compile-execute config(s) pointed at the fresh set (as metaqa_compile_execute_fresh250*.json
-    #      do for exp-039/045), and the exact predictions exp-046 applies its fixes to (e.g. $R/repaired/predictions);
-    #   2. the run dir: $R/exp046/ce (scripts/exp047_report.py reads arm "exp046" from there);
-    #   3. configs/exp047_report.json -> fixes[name=exp046]: status "ready", the base arm it is compared with,
-    #      and the eval250 reference (exp-046's committed metrics.json + the JSON paths of its two arms).
-    # ADR 0053 item 6 fixes the rule that decides its cells' family membership before any decode.
-    # ===================================================================================================
-    echo "ce_exp046 is a placeholder until exp-046 merges (see experiments/exp-047/run.sh and ADR 0053 item 6)" >&2
-    exit 2 ;;
+    # exp-046's frozen T, R, TR (ADR 0052 items 3, 10) applied unchanged to the fresh-set analogue of exp-046's
+    # input A (= exp-043 after repair = $R/repaired), strict compile-execute on the fresh set: the eval-set config
+    # stays $CE_CFG and only the kg-eval config is swapped, exactly as exp-046's run.sh does on eval250.
+    # Each arm is compared with $R/repaired/ce (configs/exp047_report.json fixes exp046_T / exp046_R / exp046_TR).
+    preflight; need_kb; exp046_frozen
+    [ -f "$R/repaired/ce/metaqa_e2e_metrics.json" ] || { echo "run '$0 ce_repaired' first" >&2; exit 2; }
+    for f in t r tr; do
+      ce "$CE_CFG" "$R/repaired/predictions/results.json" "$R/exp046_$f/ce" "metaqa_kg_eval_$f.json"
+    done ;;
   report)
     preflight
     args=()
-    for a in raw repaired repaired_norm exp046 oracle; do
+    for a in raw repaired repaired_norm exp046_t exp046_r exp046_tr oracle; do
       [ -f "$R/$a/ce/metaqa_e2e_metrics.json" ] && args+=(--arm "$a=$R/$a/ce")
     done
     $PY scripts/exp047_report.py "${args[@]}" --out experiments/exp-047/metrics.json ;;
-  cpu_after_gpu) for s in ce_raw repair ce_repaired ce_repaired_norm oracle report; do bash "$0" "$s"; done ;;
+  cpu_after_gpu) for s in ce_raw repair ce_repaired ce_repaired_norm ce_exp046 oracle report; do bash "$0" "$s"; done ;;
   *) echo "usage: $0 {eval_set|smoke|decode|oracle|ce_raw|repair|ce_repaired|ce_repaired_norm|ce_exp046|report|cpu_after_gpu}" >&2; exit 2 ;;
 esac

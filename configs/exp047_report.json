@@ -9,6 +9,7 @@
   "bootstrap_iterations": 10000,
   "alpha": 0.05,
   "expected_items": 750,
+  "_exp046_note": "ADR 0053 item 6 and its 2026-12-11 amendment (pre-decode-results): exp-046 merged to main at 7f9841a, so its fixes are ready. Each primary comparison ADR 0052 item 8 declares whose input exists on the fresh set is one fix entry: A+T, A+R, A+TR vs A, where exp-046's A (exp-043 after repair, strict) is the fresh arm 'repaired' and the fixed arms are runs/exp-047/exp046_{t,r,tr}/ce (run.sh ce_exp046). exp-046's inputs C and D are exp-045 prompt-variant decodes, which are not re-decoded on the fresh set (ADR 0053 item 8), so C/D+T/R/TR have no fresh-set arm. Their cells join the family by the unchanged rule (eval250 per-hop gain, read from experiments/exp-046/metrics.json, not 0).",
   "fixes": [
     {
       "name": "repair",
@@ -35,13 +36,40 @@
       }
     },
     {
-      "name": "exp046",
-      "label": "exp-046 frozen compiler fixes (filled in by the lead once exp-046 merges)",
-      "status": "pending",
-      "_status_note": "pending = the family is incomplete and no Holm value is reported (the report is labelled PARTIAL). The lead sets 'ready' with a, b and eval250_reference once exp-046 merges, or 'not_merged' if exp-046 does not merge before the thesis deadline (then its cells leave the family and the family size used is stated). The value is set before ce_exp046 runs on the fresh set (ADR 0053 item 6).",
-      "a": "exp046",
-      "b": null,
-      "eval250_reference": null
+      "name": "exp046_T",
+      "label": "exp-046 frozen compiler fix T (ADR 0052) on the repaired predictions (= exp-046 arm A+T vs A)",
+      "status": "ready",
+      "a": "exp046_t",
+      "b": "repaired",
+      "eval250_reference": {
+        "metrics": "experiments/exp-046/metrics.json",
+        "a_path": ["per_arm", "A+T", "all"],
+        "b_path": ["per_arm", "A", "all"]
+      }
+    },
+    {
+      "name": "exp046_R",
+      "label": "exp-046 frozen compiler fix R (ADR 0052) on the repaired predictions (= exp-046 arm A+R vs A)",
+      "status": "ready",
+      "a": "exp046_r",
+      "b": "repaired",
+      "eval250_reference": {
+        "metrics": "experiments/exp-046/metrics.json",
+        "a_path": ["per_arm", "A+R", "all"],
+        "b_path": ["per_arm", "A", "all"]
+      }
+    },
+    {
+      "name": "exp046_TR",
+      "label": "exp-046 frozen compiler fix TR (ADR 0052) on the repaired predictions (= exp-046 arm A+TR vs A)",
+      "status": "ready",
+      "a": "exp046_tr",
+      "b": "repaired",
+      "eval250_reference": {
+        "metrics": "experiments/exp-046/metrics.json",
+        "a_path": ["per_arm", "A+TR", "all"],
+        "b_path": ["per_arm", "A", "all"]
+      }
     }
   ],
   "descriptive_arms": {
@@ -49,6 +77,9 @@
     "raw": {"metrics": "experiments/exp-043/metrics.json", "path": ["per_arm", "qwen_prompted", "before", "all"]},
     "repaired": {"metrics": "experiments/exp-043/metrics.json", "path": ["per_arm", "qwen_prompted", "after", "all"]},
     "repaired_norm": {"metrics": "experiments/exp-045/metrics.json", "path": ["per_arm", "B", "all"]},
+    "exp046_t": {"metrics": "experiments/exp-046/metrics.json", "path": ["per_arm", "A+T", "all"]},
+    "exp046_r": {"metrics": "experiments/exp-046/metrics.json", "path": ["per_arm", "A+R", "all"]},
+    "exp046_tr": {"metrics": "experiments/exp-046/metrics.json", "path": ["per_arm", "A+TR", "all"]},
     "oracle": {"metrics": "experiments/exp-043/metrics.json", "path": ["per_arm", "oracle", "before", "all"]}
   },
   "paths_config": "paths.json"

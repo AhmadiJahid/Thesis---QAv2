@@ -111,6 +111,48 @@ set from the uncommitted working tree, to check that the fresh-set configs resol
 involves no decode and none of the fixes. Its numbers are not reported here; `run.sh oracle` reruns it
 from the committed code. The same scratch run also exercised `scripts/exp047_report.py` once as a plumbing check, feeding the oracle's compile-execute output in as the raw, repaired and repaired_norm arms (outputs in the gitignored `runs/exp-047-scratch/report/`, written 04:01 +03:00, before the code commit f25c693 at 04:07); those numbers are the fresh-set oracle ceiling, not any arm, and no family rule depends on them (review finding on PR #86).
 
+
+## Amendment (pre-decode-results), 2026-12-11
+
+Written after exp-046 merged to main (7f9841a, PR #87) and while the fresh-set decode runs on Colab from
+f25c693; **no fresh-set decode result exists in this repo or was read** when it was written. It fills
+item 6's exp-046 entry and changes nothing else: the primary question, the metrics, the family rule and
+alpha stay as above. The decode is untouched (it runs from f25c693; no file it reads is changed here).
+
+- **The exp-046 entry is `ready`, as three fix entries.** Item 6 says each primary comparison ADR 0052
+  declares becomes one fix entry, compared with the arm it is applied to on eval250. ADR 0052 item 8's
+  comparisons are {A, C, D} + {T, R, TR} vs their input. Only input **A** (exp-043 qwen_prompted after
+  repair, strict) has a fresh-set analogue: the arm `repaired`. **C and D are exp-045 prompt-variant
+  decodes (C, and C + the normaliser), and the prompt variant is not re-decoded on the fresh set
+  (item 8)**, so C/D + T/R/TR have no fresh-set arm and are not in exp-047. The entries in
+  `configs/exp047_report.json` are `exp046_T`, `exp046_R`, `exp046_TR`: arm a = `exp046_t` / `exp046_r`
+  / `exp046_tr`, arm b = `repaired`, eval250 reference = `experiments/exp-046/metrics.json`
+  `per_arm.A+T|A+R|A+TR.all` vs `per_arm.A.all` (read by the report, never typed). Item 5's single
+  `exp046` arm is these three arms.
+- **The arms.** `run.sh ce_exp046` runs the unchanged strict compile-execute on the fresh set
+  (`--config metaqa_compile_execute_fresh250.json`) with only the kg-eval config swapped,
+  `--kg-eval-config metaqa_kg_eval_{t,r,tr}.json` (ADR 0052 items 3 and 10), on
+  `runs/exp-047/repaired/predictions/results.json`, into `runs/exp-047/exp046_{t,r,tr}/ce`. It refuses
+  unless T, R, their kg-eval configs and the code that applies them equal exp-046's merge commit
+  7f9841a (`EXP046_FROZEN` / `EXP046_FILES` in run.sh); the loader also checks the head sha256
+  `b0c301d2...`. Not used: the `metaqa_kg_eval_entnorm_{t,r,tr}.json` variants, because their eval250
+  inputs (D) do not exist on the fresh set.
+- **The family, by the unchanged rule.** With exp-046's committed eval250 gains (A+T +8 / 0 / 0,
+  A+R +14 / +2 / +1, A+TR +14 / +2 / +1 of 250), 7 exp-046 cells join, so the family is **12 tests**:
+  repair x 3 hops, normaliser hops 1 and 3, exp-046 T hop 1, R x 3, TR x 3; Holm at 0.05. Reported
+  outside it (eval250 gain 0): normaliser hop 2, T hops 2 and 3. A+R and A+TR have the same eval250
+  per-hop counts; both stay in the family as ADR 0052 declares them, which only makes Holm more
+  conservative. ADR 0052's limit carries over: every eval 1-hop question is a T pattern, and the fresh
+  sample shares the same 161 MetaQA wordings, so the 1-hop cells test whether the gain recurs on new
+  questions of the same wordings, not generalisation to new phrasing.
+- **Venue and environment.** R needs torch, which the laptop venv lacks; all of `run.sh cpu_after_gpu`
+  (now `ce_raw repair ce_repaired ce_repaired_norm ce_exp046 oracle report`) runs on contabo in one
+  venue: a worktree `~/thesis-exp046/exp047` beside `~/thesis-exp046/thesis-qav2-data`, `PY` =
+  `~/thesis-exp046/.venv/bin/python` (ADR 0052 item 9), in tmux. These CPU steps run at this branch's
+  head, after merging main: exp-046 refactored the compiler, with flag off byte-identical on four
+  stored eval250 runs (ADR 0052 item 3), so the raw / repaired / repaired_norm arms are computed by
+  the same compiler behaviour as on eval250.
+
 ## Consequences
 
 - If a fix's gains replicate, the eval250 numbers of exp-043/045(/046) carry beyond the sample they were
