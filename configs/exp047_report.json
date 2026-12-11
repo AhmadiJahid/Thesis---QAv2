@@ -1,0 +1,55 @@
+{
+  "_note": "Config for scripts/exp047_report.py (exp-047, ADR 0053), fixed before the fresh-set decode. Scoring = metaqa_arm_report.score_arm on the fresh 250/hop set (EM = exact set, any-hit, RHits@1; a failed row scores 0); cells = exp043_report.cell (seeded percentile bootstrap, 10,000 resamples, seed 42). Each entry of 'fixes' is one frozen fix: on the fresh set arm 'a' is the fix applied, arm 'b' the arm it is applied to, exactly as on eval250. Its eval250 reference gain per hop is READ from the committed metrics file named in eval250_reference (EM counts of the two arms), never typed here. Primary family (ADR 0053 item 5): one exact McNemar test on EM per (fix, hop) whose eval250 per-hop gain is non-zero, Holm over all of them. A (fix, hop) whose eval250 gain is 0 is reported, outside the family.",
+  "seed": 42,
+  "hops": [1, 2, 3],
+  "questions_template_key": "metaqa_fresh250_questions_template",
+  "answers_template_key": "metaqa_fresh250_answers_template",
+  "answer_separator": "|",
+  "analysis_subdir": "analysis",
+  "bootstrap_iterations": 10000,
+  "alpha": 0.05,
+  "expected_items": 750,
+  "fixes": [
+    {
+      "name": "repair",
+      "label": "exp-043 frozen mechanical compile repair (ADR 0049) on the raw decode",
+      "status": "ready",
+      "a": "repaired",
+      "b": "raw",
+      "eval250_reference": {
+        "metrics": "experiments/exp-043/metrics.json",
+        "a_path": ["per_arm", "qwen_prompted", "after", "all"],
+        "b_path": ["per_arm", "qwen_prompted", "before", "all"]
+      }
+    },
+    {
+      "name": "normaliser",
+      "label": "exp-045 frozen entity normaliser (ADR 0051) on the repaired predictions (= arm B vs arm A)",
+      "status": "ready",
+      "a": "repaired_norm",
+      "b": "repaired",
+      "eval250_reference": {
+        "metrics": "experiments/exp-045/metrics.json",
+        "a_path": ["per_arm", "B", "all"],
+        "b_path": ["per_arm", "A", "all"]
+      }
+    },
+    {
+      "name": "exp046",
+      "label": "exp-046 frozen compiler fixes (filled in by the lead once exp-046 merges)",
+      "status": "pending",
+      "_status_note": "pending = the family is incomplete and no Holm value is reported (the report is labelled PARTIAL). The lead sets 'ready' with a, b and eval250_reference once exp-046 merges, or 'not_merged' if exp-046 does not merge before the thesis deadline (then its cells leave the family and the family size used is stated). The value is set before ce_exp046 runs on the fresh set (ADR 0053 item 6).",
+      "a": "exp046",
+      "b": null,
+      "eval250_reference": null
+    }
+  ],
+  "descriptive_arms": {
+    "_note": "Fresh-set level beside the eval250 level of the same pipeline stage (descriptive, no test: different questions).",
+    "raw": {"metrics": "experiments/exp-043/metrics.json", "path": ["per_arm", "qwen_prompted", "before", "all"]},
+    "repaired": {"metrics": "experiments/exp-043/metrics.json", "path": ["per_arm", "qwen_prompted", "after", "all"]},
+    "repaired_norm": {"metrics": "experiments/exp-045/metrics.json", "path": ["per_arm", "B", "all"]},
+    "oracle": {"metrics": "experiments/exp-043/metrics.json", "path": ["per_arm", "oracle", "before", "all"]}
+  },
+  "paths_config": "paths.json"
+}
