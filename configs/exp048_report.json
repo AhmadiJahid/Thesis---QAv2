@@ -1,0 +1,256 @@
+{
+  "_note": "Config for scripts/exp048_report.py (exp-048, ADR 0054), fixed before the NTM decode. Scoring = metaqa_arm_report.score_arm on the NTM paraphrases of eval250's 750 items (EM = exact set, any-hit, RHits@1; a failed row scores 0); cells = exp043_report.cell (seeded percentile bootstrap, 10,000 resamples, seed 42). 'fixes' is exp-047's list unchanged (configs/exp047_report.json): on the NTM set arm 'a' is the fix applied, arm 'b' the arm it is applied to, exactly as on eval250; each eval250 reference gain is READ from the committed metrics file named in eval250_reference, never typed. Primary family (ADR 0054 item 6, = ADR 0053's rule): one exact McNemar test on EM per (fix, hop) whose eval250 per-hop gain is non-zero, Holm over all of them; replicated = same sign and Holm p < alpha. Secondary (descriptive, uncorrected): the NTM arm vs the vanilla eval250 arm of the same stage on the same items (vanilla_arms, item i of one paired with item i of the other), the T-vs-R contrast, and the wording strata (strata_file).",
+  "seed": 42,
+  "hops": [
+    1,
+    2,
+    3
+  ],
+  "questions_template_key": "metaqa_ntm250_questions_template",
+  "answers_template_key": "metaqa_ntm250_answers_template",
+  "answer_separator": "|",
+  "analysis_subdir": "analysis",
+  "bootstrap_iterations": 10000,
+  "alpha": 0.05,
+  "expected_items": 750,
+  "eval250_gold": {
+    "_note": "The vanilla eval250 files (exp-039's set). The report pairs NTM item i of a hop with eval250 item i of that hop (both files are in the manifest's line order) and refuses unless every pair has the same gold answer set.",
+    "questions_template_key": "metaqa_eval250_questions_template",
+    "answers_template_key": "metaqa_eval250_answers_template"
+  },
+  "_fixes_note": "Identical to configs/exp047_report.json 'fixes' (tested): exp-043 repair (repaired vs raw), exp-045 normaliser (repaired_norm vs repaired), exp-046 T/R/TR (exp046_t/r/tr vs repaired).",
+  "fixes": [
+    {
+      "name": "repair",
+      "label": "exp-043 frozen mechanical compile repair (ADR 0049) on the raw decode",
+      "status": "ready",
+      "a": "repaired",
+      "b": "raw",
+      "eval250_reference": {
+        "metrics": "experiments/exp-043/metrics.json",
+        "a_path": [
+          "per_arm",
+          "qwen_prompted",
+          "after",
+          "all"
+        ],
+        "b_path": [
+          "per_arm",
+          "qwen_prompted",
+          "before",
+          "all"
+        ]
+      }
+    },
+    {
+      "name": "normaliser",
+      "label": "exp-045 frozen entity normaliser (ADR 0051) on the repaired predictions (= arm B vs arm A)",
+      "status": "ready",
+      "a": "repaired_norm",
+      "b": "repaired",
+      "eval250_reference": {
+        "metrics": "experiments/exp-045/metrics.json",
+        "a_path": [
+          "per_arm",
+          "B",
+          "all"
+        ],
+        "b_path": [
+          "per_arm",
+          "A",
+          "all"
+        ]
+      }
+    },
+    {
+      "name": "exp046_T",
+      "label": "exp-046 frozen compiler fix T (ADR 0052) on the repaired predictions (= exp-046 arm A+T vs A)",
+      "status": "ready",
+      "a": "exp046_t",
+      "b": "repaired",
+      "eval250_reference": {
+        "metrics": "experiments/exp-046/metrics.json",
+        "a_path": [
+          "per_arm",
+          "A+T",
+          "all"
+        ],
+        "b_path": [
+          "per_arm",
+          "A",
+          "all"
+        ]
+      }
+    },
+    {
+      "name": "exp046_R",
+      "label": "exp-046 frozen compiler fix R (ADR 0052) on the repaired predictions (= exp-046 arm A+R vs A)",
+      "status": "ready",
+      "a": "exp046_r",
+      "b": "repaired",
+      "eval250_reference": {
+        "metrics": "experiments/exp-046/metrics.json",
+        "a_path": [
+          "per_arm",
+          "A+R",
+          "all"
+        ],
+        "b_path": [
+          "per_arm",
+          "A",
+          "all"
+        ]
+      }
+    },
+    {
+      "name": "exp046_TR",
+      "label": "exp-046 frozen compiler fix TR (ADR 0052) on the repaired predictions (= exp-046 arm A+TR vs A)",
+      "status": "ready",
+      "a": "exp046_tr",
+      "b": "repaired",
+      "eval250_reference": {
+        "metrics": "experiments/exp-046/metrics.json",
+        "a_path": [
+          "per_arm",
+          "A+TR",
+          "all"
+        ],
+        "b_path": [
+          "per_arm",
+          "A",
+          "all"
+        ]
+      }
+    }
+  ],
+  "descriptive_arms": {
+    "_note": "eval250 level of the same pipeline stage, read from the committed metrics (beside the NTM level), and the per-hop EM counts each vanilla arm's stored dumps must reproduce.",
+    "raw": {
+      "metrics": "experiments/exp-043/metrics.json",
+      "path": [
+        "per_arm",
+        "qwen_prompted",
+        "before",
+        "all"
+      ]
+    },
+    "repaired": {
+      "metrics": "experiments/exp-043/metrics.json",
+      "path": [
+        "per_arm",
+        "qwen_prompted",
+        "after",
+        "all"
+      ]
+    },
+    "repaired_norm": {
+      "metrics": "experiments/exp-045/metrics.json",
+      "path": [
+        "per_arm",
+        "B",
+        "all"
+      ]
+    },
+    "exp046_t": {
+      "metrics": "experiments/exp-046/metrics.json",
+      "path": [
+        "per_arm",
+        "A+T",
+        "all"
+      ]
+    },
+    "exp046_r": {
+      "metrics": "experiments/exp-046/metrics.json",
+      "path": [
+        "per_arm",
+        "A+R",
+        "all"
+      ]
+    },
+    "exp046_tr": {
+      "metrics": "experiments/exp-046/metrics.json",
+      "path": [
+        "per_arm",
+        "A+TR",
+        "all"
+      ]
+    },
+    "oracle": {
+      "metrics": "experiments/exp-043/metrics.json",
+      "path": [
+        "per_arm",
+        "oracle",
+        "before",
+        "all"
+      ]
+    }
+  },
+  "vanilla_arms": {
+    "_note": "The stored eval250 per-item dumps of each stage (analysis/success.json, compile_fail.json, exec_fail.json), copied (never linked) into runs/exp-048/vanilla/<arm>/analysis/ (run.sh vanilla_inputs). The report refuses unless each file's sha256 after CRLF->LF equals the pin here AND the per-hop EM counts it scores equal the committed metrics named in descriptive_arms. Pins recorded 2026-12-11 from the contabo / laptop copies before any NTM decode.",
+    "raw": {
+      "source": "exp-039 qwen_prompted strict compile-execute (stored; the exp-043 BEFORE input; on contabo: ~/thesis-exp046/Thesis---QAv2/runs/exp-046/inputs/stored/exp039_qwen_prompted_ce)",
+      "analysis_sha256_lf": {
+        "success.json": "904bc43856690be517a794a73cdfa724fbd71623f40c3a5785dd477f684d8935",
+        "compile_fail.json": "b747b4cda9afa5760b8330858600d3f2d26fe0d309c929491570ccabbcdac9ab",
+        "exec_fail.json": "0fdc2dd04dc8e12549776a38a9d3e2ce06ec606ced481860fd5fe48d89cdddb9"
+      }
+    },
+    "repaired": {
+      "source": "exp-043 qwen_prompted AFTER = exp-046 input A (stored; contabo: .../runs/exp-046/inputs/stored/A_ce)",
+      "analysis_sha256_lf": {
+        "success.json": "3cd373b0989eac498d28f9cc54ed16c084a9503891ddfd09068a5fd239ff8a84",
+        "compile_fail.json": "f93500d0ebc98a716cb5ed56d5add6038421a773938ef8dda87e6f1c90c93951",
+        "exec_fail.json": "332b491f67c4d312366328b0a26c5236048b6ed0cdbb08523524513fff09b986"
+      }
+    },
+    "repaired_norm": {
+      "source": "exp-045 arm B (laptop: .worktrees/exp-045/runs/exp-045/B/ce; copy to contabo)",
+      "analysis_sha256_lf": {
+        "success.json": "85e1680f78011519a6befb0fa153ee14cf2a146eccdc4cecaa04680fb763061b",
+        "compile_fail.json": "f93500d0ebc98a716cb5ed56d5add6038421a773938ef8dda87e6f1c90c93951",
+        "exec_fail.json": "5ec7c0abf016a53875f1f57358b4863856cf107e53a9020cf6d107c2379c2d50"
+      }
+    },
+    "exp046_t": {
+      "source": "exp-046 arm A+T (contabo: .../runs/exp-046/arms/A+T)",
+      "analysis_sha256_lf": {
+        "success.json": "2dbf43b1d0f85b1e65be4efdac6f5cbca3422ccc2f275ba6c8f1f561efce13f4",
+        "compile_fail.json": "818a9bdbeb684d90361075285abf881b710fa853b9e9750950f871516b34f86b",
+        "exec_fail.json": "309dc9143d5b2520ccb6a8f77de4ed5e4c9fbcefbda9c57360f4291ebe176bb2"
+      }
+    },
+    "exp046_r": {
+      "source": "exp-046 arm A+R (contabo: .../runs/exp-046/arms/A+R)",
+      "analysis_sha256_lf": {
+        "success.json": "703e33cea2229359cf260482a82d9fb82b58fc667ec6dadbcc34cc527f601238",
+        "compile_fail.json": "5348ed3265a14dd339322324f042085265549c03011114c4a35d5ae288e0a160",
+        "exec_fail.json": "9d80840cdfe423d5c9b00a5872a0571209b23e9c59f482e42f01f3b58bcc457d"
+      }
+    },
+    "exp046_tr": {
+      "source": "exp-046 arm A+TR (contabo: .../runs/exp-046/arms/A+TR)",
+      "analysis_sha256_lf": {
+        "success.json": "adaea6d0930475184b8a3e9a8be2751440b94f3acc02a01f0125b40c601940ea",
+        "compile_fail.json": "5348ed3265a14dd339322324f042085265549c03011114c4a35d5ae288e0a160",
+        "exec_fail.json": "9de14b55ac1479614c61c4d489d14447091f0feed1a562af083c543984cde1ce"
+      }
+    },
+    "oracle": {
+      "source": "exp-039/043 oracle strict compile-execute (contabo: .../runs/exp-046/inputs/stored/oracle_ce)",
+      "analysis_sha256_lf": {
+        "success.json": "d42a1c2885968e1025e52684169a73d0678ecefba8e1feb7455ac38b799f4577",
+        "compile_fail.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "exec_fail.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    }
+  },
+  "primary_vanilla_comparison_arm": "raw",
+  "t_vs_r": {
+    "_note": "ADR 0054 item 7 (hypothesis, not a result): T, built from train wordings, should lose more of its eval250 gain on paraphrases than R. Reported descriptively: per hop each fix's NTM gain beside its eval250 gain, and exact McNemar exp046_r vs exp046_t on the NTM set (uncorrected).",
+    "t": "exp046_t",
+    "r": "exp046_r",
+    "base": "repaired"
+  },
+  "strata_file": "experiments/exp-048/wording_strata.json",
+  "paths_config": "paths.json"
+}

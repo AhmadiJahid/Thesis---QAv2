@@ -19,6 +19,11 @@
     "metaqa_fresh250_questions_template": "metaqa/fresh250/refined_{hop}hop.txt",
     "metaqa_fresh250_answers_template": "metaqa/fresh250/answers_{hop}hop.txt",
     "metaqa_fresh250_topics_template": "metaqa/fresh250/topics_{hop}hop.txt",
+    "metaqa_ntm_dir": "metaqa/ntm_mirror",
+    "metaqa_ntm250_dir": "metaqa/ntm250",
+    "metaqa_ntm250_questions_template": "metaqa/ntm250/refined_{hop}hop.txt",
+    "metaqa_ntm250_answers_template": "metaqa/ntm250/answers_{hop}hop.txt",
+    "metaqa_ntm250_topics_template": "metaqa/ntm250/topics_{hop}hop.txt",
 
     "musique_train": "musique/musique_ans_v1.0_train.jsonl",
     "musique_dev": "musique/musique_ans_v1.0_dev.jsonl",
