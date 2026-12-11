@@ -3,7 +3,11 @@
 ADR [0056](../../docs/adr/0056-exp-050-metaqa-paraphrase-augmented-relation-classifier.md). A labelled post-hoc check,
 not a new headline: exp-039 strict on eval250 stays the pre-registered headline.
 
-**Status: R2 frozen; eval-set runs pending.**
+**Status: COMPLETE (2026-12-11). Null on the pre-declared family.** R2 vs R on exp-048's NTM 750: +4 / +2 / +4 items of
+250 per hop, none significant after Holm (p 0.219 / 0.5 / 0.125). Pooled +10/750 (11:1 discordant, exact p 0.0063,
+secondary and uncorrected): 10 of the 117-item gap at the R stage closed. Vanilla eval250 and exp-047 fresh are unchanged
+item for item (0 discordant). Every NTM 1-hop test wording occurs among the NTM train wordings, so any NTM gain is
+in-distribution for NTM-style paraphrase. Details: `notes.md`.
 
 R2 = exp-046's relation classifier recipe (frozen e5-small-v2 + logistic head, KB-derived labels, topic masked, seed 42,
 held-out split by line) with each MetaQA 1-hop TRAIN line also given in its NTM wording (same label by line alignment).
