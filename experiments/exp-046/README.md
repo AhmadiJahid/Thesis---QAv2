@@ -4,6 +4,10 @@ ADR [0052](../../docs/adr/0052-exp-046-metaqa-compiler-coverage-train-templates-
 Post-hoc, owner-requested (Jahid, 2026-12-11); exp-039 strict stays the headline; exp-043's and
 exp-045's numbers stay theirs. CPU only, stored predictions, no new decode.
 
+**Status: COMPLETE (2026-12-11).** Results, checks and reading in `notes.md` and the exp-046 log row.
+In short: R lifts 1-hop strict EM on every input (D+R 0.900 vs D 0.820; oracle 0.936), surviving Holm;
+T alone gives about half of that; T then R equals R alone; 2/3-hop barely move.
+
 | arm | what |
 |---|---|
 | A / C / D | stored strict runs: exp-043 qwen_prompted after repair; exp-045 C; exp-045 D (C + normaliser) |
