@@ -241,6 +241,10 @@ class RelationClassifier:
                 self._cache[t] = row
         return np.stack([self._cache[t] for t in texts]) if texts else np.zeros((0, len(self.head.classes)))
 
+    def prefetch(self, texts: Sequence[str]) -> None:
+        """Embed many texts in batches up front (one forward pass per text is slow on CPU)."""
+        self.proba(list(dict.fromkeys(texts)))
+
     def mask(self, step: str, start: int, end: int, direction: str) -> str:
         return norm_step(step[:start] + self.placeholders[direction] + step[end:])
 
@@ -339,6 +343,16 @@ class StepFallback:
                 self._record(rec)
                 return rec
         return None
+
+    def candidate_texts(self, step: str) -> List[str]:
+        """Every masked text ``_classify_named`` may score for ``step`` (for ``prefetch``)."""
+        clf = self.classifier
+        s = norm_step(step)
+        out = []
+        for start, end, name in self.mentions.mentions(s)[: clf.max_candidates]:
+            adm = self._admissible(name)
+            out += [clf.mask(s, start, end, d) for d in DIRECTIONS if adm[d]]
+        return out
 
     def _classify_named(self, step: str) -> Optional[Dict[str, Any]]:
         clf = self.classifier

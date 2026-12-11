@@ -257,6 +257,12 @@ def eval_end_to_end(fallback: StepFallback, rows: Sequence[dict], use_templates:
     """The fallback exactly as the compiler calls it, on held-out train questions as steps:
     answered / correct (label in the label set and entity = the topic)."""
     held = [r for r in rows if r["split"] == "heldout"]
+    if fallback.classifier is not None:  # batch-embed every text R will score
+        texts = []
+        for r in held:
+            if not (use_templates and fallback.templates.match(step_text(r))):
+                texts += fallback.candidate_texts(step_text(r))
+        fallback.classifier.prefetch(texts)
     answered = correct = labelled = 0
     by_source: Counter = Counter()
     for r in held:
