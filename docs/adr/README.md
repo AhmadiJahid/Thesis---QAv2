@@ -80,6 +80,7 @@ When **not** to write one:
 | [0050](./0050-exp-044-two-small-decomposers.md) | exp-044: Two Small Decomposers of Different Families on the Same Tasks (Qwen2.5-1.5B, SmolLM2-1.7B) | Accepted (lead, 2026-12-09, under Jahid's free hand on technical work; his to reverse). Reserved on main 2026-12-09 (ADR 0040 item 2) |
 | [0051](./0051-exp-045-metaqa-1hop-prompt-variant-and-entity-normaliser.md) | exp-045: MetaQA 1-Hop Fix — a Single-Lookup Prompt Variant and a Frozen Entity Normaliser | Accepted (fixes and one paid Colab L4 run approved by Jahid 2026-12-11; mechanics the ml-engineer's, his to reverse) — exp-045 |
 | [0052](./0052-exp-046-metaqa-compiler-coverage-train-templates-and-relation-classifier.md) | exp-046: MetaQA Compiler Coverage — Train-Derived Step Templates (T) and a Learned Relation Classifier (R) | Accepted (both fixes approved by Jahid 2026-12-11; mechanics the ml-engineer's, his to reverse). Reserved on main 2026-12-11 (ADR 0040 item 2) — exp-046 |
+| 0054 | exp-048: MetaQA paraphrase check — the pipeline and its frozen fixes on MetaQA's official NTM paraphrases of eval250 | Reserved (ml-engineer, 2026-12-11) — exp-048 (0053 is exp-047, PR #86) |
 
 ---
 
