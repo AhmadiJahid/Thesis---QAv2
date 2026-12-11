@@ -1,0 +1,9 @@
+{
+ "_note": "exp-050 (ADR 0056) R2: exp-046's relation classifier fallback with the head retrained on vanilla + NTM train 1-hop questions. Read only when a kg-eval config names it (relation_classifier_config, configs/metaqa_kg_eval_r2.json). head_sha256 is the freeze. min_entity_len, max_candidates and entity_choice are copied from exp-046's frozen R config.",
+ "version": "exp050-r2-v1",
+ "head_path": "experiments/exp-050/relation_head_r2.json",
+ "head_sha256": "d1a79e16773633fe0b9430506d5fd631b6b831bd66f0a809d2c8152378075471",
+ "min_entity_len": 2,
+ "max_candidates": 8,
+ "entity_choice": "joint_max_prob"
+}

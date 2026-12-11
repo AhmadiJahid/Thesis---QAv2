@@ -1,0 +1,405 @@
+{
+ "created_utc": "2026-12-11T08:21:21.577228+00:00",
+ "config": "exp050_r2_build.json",
+ "version": "exp050-r2-v1",
+ "inputs": {
+  "vanilla_train_file": "metaqa/vanilla_mirror/1-hop/vanilla/qa_train.txt",
+  "vanilla_train_sha256": "bd2ab48b2672232785f7ed2983c892f41f2afe4f5ff4cb0e5f80e29e99b46d44",
+  "ntm_train_file": "metaqa/ntm_mirror/1-hop/ntm/qa_train.txt",
+  "ntm_train_sha256": "ae5afd9bf6b7907f51951fb88e079b9287839a76ea13fa0a34b056893f38525a",
+  "kb_sha256": "9b4d3b3066266075ad1577b4beed68e6e112e76e1a29ed2cb00a2896d2b792af"
+ },
+ "alignment": {
+  "lines": 96106,
+  "ntm_text_equal_vanilla_normalised": 13875
+ },
+ "recipe_reproduced": {
+  "vanilla_labels_sha256": "8200b6b21f5167438d9e3fdc7ca11cf2e6e0550845a3e934f1945e7ab5d6f4d8",
+  "equals_exp046_labels_sha256": true,
+  "vanilla_label_stats": {
+   "labels_1": 77759,
+   "labels_0": 5111,
+   "labels_2+": 13234,
+   "excluded_equal_to_eval_question": 2,
+   "rows": 96104,
+   "build": 86493,
+   "heldout": 9611
+  },
+  "r_head_retrained_vs_frozen": {
+   "classes_equal": true,
+   "exact": false,
+   "max_abs_diff_coef": 6.086198710342217e-06,
+   "max_abs_diff_intercept": 3.486174942057829e-06,
+   "tolerance": 0.0001
+  },
+  "r_head_sha256": "b0c301d264c5e928b7e4ca87f5c3bf4c26d41a9991d5587849dbfd7bcb82a8c0"
+ },
+ "dedup": {
+  "eval_question_keys": [
+   "metaqa_eval250_questions_template",
+   "metaqa_ntm250_questions_template"
+  ],
+  "eval_questions_read_for_exclusion": 1358,
+  "lines_matching_any_eval_question": 2,
+  "extra_lines_dropped_vs_exp046": 0,
+  "_rule": "a line is dropped (both wordings) when its vanilla or NTM text (brackets removed, case-folded) equals a vanilla eval250 or exp-048 NTM question; exp-046's vanilla-only drops come first"
+ },
+ "rows": {
+  "total": 192208,
+  "rows_sha256": "5380ce0ce98f84bbe9a2d4245dca47d133f7a345b6b1de03ac9607c6dffa68e0",
+  "by_wording_split_unambiguous": {
+   "ntm|build|other": 16469,
+   "ntm|build|unamb": 70024,
+   "ntm|heldout|other": 1876,
+   "ntm|heldout|unamb": 7735,
+   "vanilla|build|other": 16469,
+   "vanilla|build|unamb": 70024,
+   "vanilla|heldout|other": 1876,
+   "vanilla|heldout|unamb": 7735
+  }
+ },
+ "r_train": {
+  "unique_texts": 188,
+  "lines": 70024
+ },
+ "r2_train": {
+  "unique_texts": 1186,
+  "lines": 140048,
+  "classes": [
+   "directed_by:fwd",
+   "directed_by:rev",
+   "has_genre:fwd",
+   "has_imdb_rating:fwd",
+   "has_imdb_votes:fwd",
+   "has_tags:fwd",
+   "has_tags:rev",
+   "in_language:fwd",
+   "release_year:fwd",
+   "starred_actors:fwd",
+   "starred_actors:rev",
+   "written_by:fwd",
+   "written_by:rev"
+  ]
+ },
+ "head_out": "experiments/exp-050/relation_head_r2.json",
+ "head_sha256": "d1a79e16773633fe0b9430506d5fd631b6b831bd66f0a809d2c8152378075471",
+ "config_out": "configs/metaqa_relation_classifier_exp050.json",
+ "entity_choice": "joint_max_prob",
+ "model_size": {
+  "component": "retrieval",
+  "model_id": "intfloat/e5-small-v2",
+  "parameter_count": 33360000,
+  "parameter_ceiling": 8000000000,
+  "ceiling_asserted": true
+ },
+ "heldout": {
+  "R": {
+   "vanilla": {
+    "gold_mask": {
+     "n": 9067,
+     "correct": 9057,
+     "accuracy": 0.9988970993713466,
+     "n_unambiguous": 7735,
+     "accuracy_unambiguous": 0.9987071751777634
+    },
+    "end_to_end": {
+     "heldout_lines": 9611,
+     "answered": 9604,
+     "answered_by_source": {
+      "classifier": 9604
+     },
+     "labelled_lines": 9067,
+     "correct": 8936,
+     "accuracy_on_all_labelled": 0.985552001764641,
+     "templates_first": false
+    }
+   },
+   "ntm": {
+    "gold_mask": {
+     "n": 9067,
+     "correct": 8515,
+     "accuracy": 0.9391198852983346,
+     "n_unambiguous": 7735,
+     "accuracy_unambiguous": 0.9431157078215902
+    },
+    "end_to_end": {
+     "heldout_lines": 9611,
+     "answered": 9606,
+     "answered_by_source": {
+      "classifier": 9606
+     },
+     "labelled_lines": 9067,
+     "correct": 8534,
+     "accuracy_on_all_labelled": 0.941215396492776,
+     "templates_first": false
+    }
+   }
+  },
+  "R2": {
+   "vanilla": {
+    "gold_mask": {
+     "n": 9067,
+     "correct": 9061,
+     "accuracy": 0.999338259622808,
+     "n_unambiguous": 7735,
+     "accuracy_unambiguous": 0.999224305106658
+    },
+    "end_to_end": {
+     "heldout_lines": 9611,
+     "answered": 9604,
+     "answered_by_source": {
+      "classifier": 9604
+     },
+     "labelled_lines": 9067,
+     "correct": 8935,
+     "accuracy_on_all_labelled": 0.9854417117017756,
+     "templates_first": false
+    }
+   },
+   "ntm": {
+    "gold_mask": {
+     "n": 9067,
+     "correct": 9034,
+     "accuracy": 0.9963604279254439,
+     "n_unambiguous": 7735,
+     "accuracy_unambiguous": 0.9958629605688429
+    },
+    "end_to_end": {
+     "heldout_lines": 9611,
+     "answered": 9606,
+     "answered_by_source": {
+      "classifier": 9606
+     },
+     "labelled_lines": 9067,
+     "correct": 8884,
+     "accuracy_on_all_labelled": 0.9798169184956436,
+     "templates_first": false
+    }
+   }
+  }
+ },
+ "grouped_by_vanilla_pattern_gold_mask": {
+  "R": {
+   "vanilla": {
+    "folds": [
+     {
+      "fold": 0,
+      "patterns": 32,
+      "n": 15862,
+      "correct": 15859,
+      "accuracy": 0.9998108687429076,
+      "n_unambiguous": 14071,
+      "accuracy_unambiguous": 0.99978679553692
+     },
+     {
+      "fold": 1,
+      "patterns": 32,
+      "n": 16015,
+      "correct": 16008,
+      "accuracy": 0.9995629097720886,
+      "n_unambiguous": 13300,
+      "accuracy_unambiguous": 0.9994736842105263
+     },
+     {
+      "fold": 2,
+      "patterns": 32,
+      "n": 16185,
+      "correct": 16167,
+      "accuracy": 0.9988878591288229,
+      "n_unambiguous": 13418,
+      "accuracy_unambiguous": 0.9986585184081085
+     },
+     {
+      "fold": 3,
+      "patterns": 32,
+      "n": 17696,
+      "correct": 17676,
+      "accuracy": 0.9988698010849909,
+      "n_unambiguous": 15250,
+      "accuracy_unambiguous": 0.9987540983606558
+     },
+     {
+      "fold": 4,
+      "patterns": 32,
+      "n": 16168,
+      "correct": 16131,
+      "accuracy": 0.9977115289460663,
+      "n_unambiguous": 13985,
+      "accuracy_unambiguous": 0.9974258133714694
+     }
+    ],
+    "n": 81926,
+    "correct": 81841,
+    "accuracy": 0.9989624783341063
+   },
+   "ntm": {
+    "folds": [
+     {
+      "fold": 0,
+      "patterns": 32,
+      "n": 15862,
+      "correct": 14491,
+      "accuracy": 0.9135670155087631,
+      "n_unambiguous": 14071,
+      "accuracy_unambiguous": 0.9352569113780115
+     },
+     {
+      "fold": 1,
+      "patterns": 32,
+      "n": 16015,
+      "correct": 14869,
+      "accuracy": 0.9284420855448018,
+      "n_unambiguous": 13300,
+      "accuracy_unambiguous": 0.9270676691729324
+     },
+     {
+      "fold": 2,
+      "patterns": 32,
+      "n": 16185,
+      "correct": 14048,
+      "accuracy": 0.8679641643497065,
+      "n_unambiguous": 13418,
+      "accuracy_unambiguous": 0.8911909375465792
+     },
+     {
+      "fold": 3,
+      "patterns": 32,
+      "n": 17696,
+      "correct": 17255,
+      "accuracy": 0.9750791139240507,
+      "n_unambiguous": 15250,
+      "accuracy_unambiguous": 0.9777704918032787
+     },
+     {
+      "fold": 4,
+      "patterns": 32,
+      "n": 16168,
+      "correct": 14851,
+      "accuracy": 0.9185428005937655,
+      "n_unambiguous": 13985,
+      "accuracy_unambiguous": 0.9149088308902396
+     }
+    ],
+    "n": 81926,
+    "correct": 75514,
+    "accuracy": 0.9217342479798842
+   }
+  },
+  "R2": {
+   "vanilla": {
+    "folds": [
+     {
+      "fold": 0,
+      "patterns": 32,
+      "n": 15862,
+      "correct": 15859,
+      "accuracy": 0.9998108687429076,
+      "n_unambiguous": 14071,
+      "accuracy_unambiguous": 0.99978679553692
+     },
+     {
+      "fold": 1,
+      "patterns": 32,
+      "n": 16015,
+      "correct": 16008,
+      "accuracy": 0.9995629097720886,
+      "n_unambiguous": 13300,
+      "accuracy_unambiguous": 0.9994736842105263
+     },
+     {
+      "fold": 2,
+      "patterns": 32,
+      "n": 16185,
+      "correct": 16167,
+      "accuracy": 0.9988878591288229,
+      "n_unambiguous": 13418,
+      "accuracy_unambiguous": 0.9986585184081085
+     },
+     {
+      "fold": 3,
+      "patterns": 32,
+      "n": 17696,
+      "correct": 17176,
+      "accuracy": 0.970614828209765,
+      "n_unambiguous": 15250,
+      "accuracy_unambiguous": 0.9775081967213115
+     },
+     {
+      "fold": 4,
+      "patterns": 32,
+      "n": 16168,
+      "correct": 16159,
+      "accuracy": 0.9994433448787728,
+      "n_unambiguous": 13985,
+      "accuracy_unambiguous": 0.9994279585269932
+     }
+    ],
+    "n": 81926,
+    "correct": 81369,
+    "accuracy": 0.9932011815540854
+   },
+   "ntm": {
+    "folds": [
+     {
+      "fold": 0,
+      "patterns": 32,
+      "n": 15862,
+      "correct": 15116,
+      "accuracy": 0.9529693607363511,
+      "n_unambiguous": 14071,
+      "accuracy_unambiguous": 0.9513183142633785
+     },
+     {
+      "fold": 1,
+      "patterns": 32,
+      "n": 16015,
+      "correct": 15542,
+      "accuracy": 0.9704651888854199,
+      "n_unambiguous": 13300,
+      "accuracy_unambiguous": 0.966015037593985
+     },
+     {
+      "fold": 2,
+      "patterns": 32,
+      "n": 16185,
+      "correct": 14793,
+      "accuracy": 0.9139944392956442,
+      "n_unambiguous": 13418,
+      "accuracy_unambiguous": 0.930615590997168
+     },
+     {
+      "fold": 3,
+      "patterns": 32,
+      "n": 17696,
+      "correct": 17124,
+      "accuracy": 0.9676763110307414,
+      "n_unambiguous": 15250,
+      "accuracy_unambiguous": 0.9718032786885246
+     },
+     {
+      "fold": 4,
+      "patterns": 32,
+      "n": 16168,
+      "correct": 15269,
+      "accuracy": 0.9443963384463137,
+      "n_unambiguous": 13985,
+      "accuracy_unambiguous": 0.9382195209152664
+     }
+    ],
+    "n": 81926,
+    "correct": 77844,
+    "accuracy": 0.950174547762615
+   }
+  }
+ },
+ "threat_ntm_eval_wording_overlap": {
+  "hop": 1,
+  "items": 250,
+  "ntm_train_wordings": 853,
+  "vanilla_train_wordings": 161,
+  "eval_items_wording_in_ntm_train": 250,
+  "eval_items_wording_in_vanilla_train": 58,
+  "eval_items_wording_in_either": 250,
+  "_definition": "wording = question with its bracketed topic masked as [E], lower-cased, whitespace folded (scripts/exp048_wording_strata.py). Question level; R acts on decomposition steps."
+ }
+}

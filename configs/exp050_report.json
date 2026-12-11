@@ -1,0 +1,116 @@
+{
+  "_note": "Config for scripts/exp050_report.py (exp-050, ADR 0056), fixed at the R2 freeze, before any eval-set run. Scoring = metaqa_arm_report.score_arm (EM = exact answer set; a failed row scores 0); cells = exp043_report.cell (seeded percentile bootstrap, 10,000 resamples, seed 42). Arms <s>_r2 = R2 (configs/metaqa_kg_eval_r2.json) applied to set s's stored repaired predictions; baselines <s>_repaired and <s>_r = the stored per-item dumps of the same predictions without a fallback and with exp-046's frozen R. PRIMARY (ADR 0056 item 4): per hop, exact two-sided McNemar on EM, ntm_r2 vs ntm_r, paired on the same 250 NTM items; Holm over the 3 tests at alpha. SECONDARY (descriptive, uncorrected): van_r2 vs van_r and fresh_r2 vs fresh_r per hop with the paired bootstrap CI and the non-inferiority-style reading against noninferiority_margin; NTM pooled; the paraphrase gap closed; exp-048's wording strata; R2's and R's gains over the repaired input (em lost vs input must be 0).",
+  "seed": 42,
+  "hops": [
+    1,
+    2,
+    3
+  ],
+  "answer_separator": "|",
+  "analysis_subdir": "analysis",
+  "bootstrap_iterations": 10000,
+  "alpha": 0.05,
+  "expected_items": 750,
+  "noninferiority_margin": 0.02,
+  "_noninferiority_note": "Descriptive only, not a test: on van and fresh, R2 is read as 'not worse than R beyond the margin' at a hop when the lower end of the paired-bootstrap 95% CI of EM(R2) - EM(R) is >= -margin (0.02 = 5 of 250 items); otherwise 'cannot exclude a loss of more than the margin'.",
+  "sets": {
+    "ntm": {
+      "questions_template_key": "metaqa_ntm250_questions_template",
+      "answers_template_key": "metaqa_ntm250_answers_template"
+    },
+    "van": {
+      "questions_template_key": "metaqa_eval250_questions_template",
+      "answers_template_key": "metaqa_eval250_answers_template"
+    },
+    "fresh": {
+      "questions_template_key": "metaqa_fresh250_questions_template",
+      "answers_template_key": "metaqa_fresh250_answers_template"
+    }
+  },
+  "_baselines_note": "Copied (never linked) into runs/exp-050/baseline/<name>/analysis by run.sh inputs. The report refuses unless each file's sha256 after CRLF->LF equals the pin AND the per-hop EM counts it scores equal the committed metrics at 'metrics'/'path'. ntm_* and van_* pins = configs/exp049_report.json's (ntm_repaired, ntm_exp046_r, van_repaired, van_exp046_r; tested equal); fresh_* pins recorded 2026-12-11 from contabo, before any R2 run.",
+  "baselines": {
+    "ntm_repaired": {
+      "source": "exp-048 repaired (contabo: ~/thesis-exp046/exp048/runs/exp-048/repaired/ce/analysis)",
+      "metrics": "experiments/exp-048/metrics.json",
+      "path": [
+        "per_arm",
+        "repaired"
+      ],
+      "analysis_sha256_lf": {
+        "success.json": "128dbec3b7459d912f984f2842fd9d126cc9cf0694c2cf97c4d466f2cade2ec3",
+        "compile_fail.json": "19cd9e8f8315af0bc2f507f6fbfd0ebecda10a964f9872ddad60caf9a5f91c37",
+        "exec_fail.json": "cfcb80e578d526bb926a16f539e9ca255db911da2319a493c00aa8d655f09ae5"
+      }
+    },
+    "ntm_r": {
+      "source": "exp-048 exp046_r (contabo: ~/thesis-exp046/exp048/runs/exp-048/exp046_r/ce/analysis)",
+      "metrics": "experiments/exp-048/metrics.json",
+      "path": [
+        "per_arm",
+        "exp046_r"
+      ],
+      "analysis_sha256_lf": {
+        "success.json": "5f01ab25151db1f86132e3214c7aac081b4357213604840fa1d7bc1c82a385b1",
+        "compile_fail.json": "5a44a0f69963e35c912eb47a97ee2aaedeaca3f9ceb8f59035f3031371e5ec7b",
+        "exec_fail.json": "d279d0960341711dcf0db01c0a36b4510d25725a4e3e37f8d67b9317fe34cd54"
+      }
+    },
+    "van_repaired": {
+      "source": "exp-043 qwen_prompted AFTER = exp-046 input A (stored; contabo: .../runs/exp-046/inputs/stored/A_ce) (exp-048 copy: ~/thesis-exp046/exp048/runs/exp-048/vanilla/repaired/analysis)",
+      "metrics": "experiments/exp-043/metrics.json",
+      "path": [
+        "per_arm",
+        "qwen_prompted",
+        "after",
+        "all"
+      ],
+      "analysis_sha256_lf": {
+        "success.json": "3cd373b0989eac498d28f9cc54ed16c084a9503891ddfd09068a5fd239ff8a84",
+        "compile_fail.json": "f93500d0ebc98a716cb5ed56d5add6038421a773938ef8dda87e6f1c90c93951",
+        "exec_fail.json": "332b491f67c4d312366328b0a26c5236048b6ed0cdbb08523524513fff09b986"
+      }
+    },
+    "van_r": {
+      "source": "exp-046 arm A+R (contabo: .../runs/exp-046/arms/A+R) (exp-048 copy: ~/thesis-exp046/exp048/runs/exp-048/vanilla/exp046_r/analysis)",
+      "metrics": "experiments/exp-046/metrics.json",
+      "path": [
+        "per_arm",
+        "A+R",
+        "all"
+      ],
+      "analysis_sha256_lf": {
+        "success.json": "703e33cea2229359cf260482a82d9fb82b58fc667ec6dadbcc34cc527f601238",
+        "compile_fail.json": "5348ed3265a14dd339322324f042085265549c03011114c4a35d5ae288e0a160",
+        "exec_fail.json": "9d80840cdfe423d5c9b00a5872a0571209b23e9c59f482e42f01f3b58bcc457d"
+      }
+    },
+    "fresh_repaired": {
+      "source": "exp-047 repaired (contabo: ~/thesis-exp046/exp047/runs/exp-047/repaired/ce/analysis)",
+      "metrics": "experiments/exp-047/metrics.json",
+      "path": [
+        "per_arm",
+        "repaired"
+      ],
+      "analysis_sha256_lf": {
+        "success.json": "8067fe1e9e82ebd2af7d2007e832f4ccf0a9540a295d3caf80fd57a0d97fa42f",
+        "compile_fail.json": "82d6ec003063d7dc5e4b65e1188547d9bdb422183d7d704bdfe594ff51ee196f",
+        "exec_fail.json": "668ae92f887b76b22d279b5c4d191e2506b8da07f8503a3d520bbed31d15eb9e"
+      }
+    },
+    "fresh_r": {
+      "source": "exp-047 exp046_r (contabo: ~/thesis-exp046/exp047/runs/exp-047/exp046_r/ce/analysis)",
+      "metrics": "experiments/exp-047/metrics.json",
+      "path": [
+        "per_arm",
+        "exp046_r"
+      ],
+      "analysis_sha256_lf": {
+        "success.json": "58486e80d0e94ae8cedfddfaf5da31ea561b1f6f3a9570153100420487eeace7",
+        "compile_fail.json": "079e56967e9f96e08cc9d04f476fb0fb4f413d3472463cf27f28729203bbd68e",
+        "exec_fail.json": "5cc99d417edcfeeecc017f5eeed47476634e808d396024368004454e75cba5a9"
+      }
+    }
+  },
+  "strata_file": "experiments/exp-048/wording_strata.json",
+  "paths_config": "paths.json"
+}
