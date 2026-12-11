@@ -119,8 +119,12 @@
 
 Before this ADR was committed, on the laptop: pool' was built and its manifest written (counts above), the overlap
 check run, and the masking-only pass of the retrieval preview run (question and pool text only). The report ran only
-on synthetic arms in `tests/test_exp049_ntm_pool.py`. No decode with pool' and no compile-execute of a pool' decode has
-been run.
+on synthetic arms in `tests/test_exp049_ntm_pool.py`. On contabo at commit `0e619bd`: `run.sh eval_set` rebuilt
+eval250, the NTM set and pool' from the downloaded pinned files, each identical to its committed manifest (pool' sha256
+`d48b04bc...`, the laptop's), with 0 overlap; `run.sh baseline_inputs` copied the six baselines; and one plumbing run of
+`scripts/exp049_report.py` with **exp-048's own NTM arms standing in for the pool' arms** (output to /tmp, not
+committed) passed every baseline pin and committed-count check and gave 0 discordant pairs in all 9 cells, as it must.
+No decode with pool' and no compile-execute of a pool' decode has been run.
 
 ## Consequences
 
