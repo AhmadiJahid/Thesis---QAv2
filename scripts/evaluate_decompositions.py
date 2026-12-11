@@ -32,6 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from kg import MetaQAKG, build_metaqa_kg  # noqa: E402
 from metaqa_entity_normaliser import EntityNormaliser, resolve  # noqa: E402
+from metaqa_step_fallback import StepFallback, split_movie_prefix  # noqa: E402
 from run_artifacts import now_iso, write_run_artifacts  # noqa: E402
 from run_config import load_config, load_paths, require, resolve_path, runs_path  # noqa: E402
 from seeding import set_global_seed  # noqa: E402
@@ -224,8 +225,13 @@ def compile_decomposition(
     decomposition: str,
     strict: bool = False,
     repairs: Optional[List[int]] = None,
+    fallback: Optional[StepFallback] = None,
 ) -> List[StepOp]:
     """Compile a numbered decomposition into KG ops.
+
+    ``fallback`` (exp-046, ADR 0052; None = exp-039's compiler, unchanged): a
+    ``metaqa_step_fallback.StepFallback`` that is offered only the steps this compiler cannot
+    parse (``_fallback_step``).
 
     ``strict`` (exp-039's primary scoring mode, ADR 0045 item 7): a placeholder step's
     wording decides its direction (RX_ASKS_FOR_MOVIES), and a step whose wording needs the
@@ -249,141 +255,203 @@ def compile_decomposition(
 
     for ln in lines:
         step = normalize_step_text(ln)
-        # Inferred lazily: a template with a fixed relation ("Which words describe M?")
-        # must not fail on a step whose wording names no relation keyword. A step that
-        # needs an inferred relation and has none still fails as cannot_infer_relation,
-        # and so does a step that matches no template and names no relation (unchanged).
+        if fallback is None:
+            _compile_step(step, ops, strict, repairs)
+            continue
+        # exp-046 (ADR 0052): a step the template compiler cannot parse (unsupported_template
+        # or cannot_infer_relation) is offered to the fallback; a step it parses is never
+        # offered, so every step that compiled before compiles to the same op.
+        n_rep = len(repairs) if repairs is not None else 0
         try:
-            rel: Optional[str] = infer_relation(step)
-            rel_error: Optional[ValueError] = None
+            _compile_step(step, ops, strict, repairs)
+        except (NotImplementedError, ValueError):
+            if repairs is not None:
+                del repairs[n_rep:]
+            if not _fallback_step(step, ops, strict, repairs, fallback):
+                raise
+
+    return ops
+
+
+def _compile_step(
+    step: str,
+    ops: List[StepOp],
+    strict: bool,
+    repairs: Optional[List[int]],
+    rel_override: Optional[str] = None,
+) -> None:
+    """Compile one normalised step and append its op to ``ops`` (the template compiler of
+    exp-039, unchanged; it was the loop body of ``compile_decomposition``). ``rel_override``
+    (exp-046 fallback only) supplies the relation in place of ``infer_relation``."""
+    # Inferred lazily: a template with a fixed relation ("Which words describe M?")
+    # must not fail on a step whose wording names no relation keyword. A step that
+    # needs an inferred relation and has none still fails as cannot_infer_relation,
+    # and so does a step that matches no template and names no relation (unchanged).
+    if rel_override is not None:
+        rel, rel_error = rel_override, None
+    else:
+        try:
+            rel = infer_relation(step)
+            rel_error = None
         except ValueError as exc:
             rel, rel_error = None, exc
 
-        ph = PLACEHOLDER_RX.search(step)
-        has_ph = ph is not None
+    ph = PLACEHOLDER_RX.search(step)
+    has_ph = ph is not None
 
-        # ----- 1) Placeholder steps -----
-        m = RX_OTHER_MOVIES_BY_PLACEHOLDER.match(step)
-        if m:
-            # reverse lookup: values from step k -> movies
-            k = int(m.group("k"))
-            ref_kind = _OUTPUT_KIND[ops[k - 1].op] if 1 <= k <= len(ops) else None
-            if strict and ref_kind == "movies":
-                raise TypeMismatchError(f"step {len(ops) + 1} asks for movies by [#{k}], which holds movies")
+    # ----- 1) Placeholder steps -----
+    m = RX_OTHER_MOVIES_BY_PLACEHOLDER.match(step)
+    if m:
+        # reverse lookup: values from step k -> movies
+        k = int(m.group("k"))
+        ref_kind = _OUTPUT_KIND[ops[k - 1].op] if 1 <= k <= len(ops) else None
+        if strict and ref_kind == "movies":
+            raise TypeMismatchError(f"step {len(ops) + 1} asks for movies by [#{k}], which holds movies")
+        ops.append(StepOp(op="MOVIES_WITH_VALUE", relation=_need(rel, rel_error), ref_step=k))
+        return
+
+    if has_ph:
+        k = int(ph.group(1))
+        ref_kind = _OUTPUT_KIND[ops[k - 1].op] if 1 <= k <= len(ops) else None
+        worded_reverse = bool(RX_ASKS_FOR_MOVIES.match(step))
+        needs = "values" if worded_reverse else "movies"
+        if ref_kind is not None and ref_kind != needs:
+            if strict:
+                raise TypeMismatchError(
+                    f"step {len(ops) + 1} needs [#{k}] to hold {needs}, but step {k} produces {ref_kind}")
+            if repairs is not None:
+                repairs.append(len(ops) + 1)
+        if ref_kind == "values" or (ref_kind is None and worded_reverse):
             ops.append(StepOp(op="MOVIES_WITH_VALUE", relation=_need(rel, rel_error), ref_step=k))
-            continue
+        else:
+            ops.append(StepOp(op="PROJECT_VALUES_FROM_MOVIES", relation=_need(rel, rel_error), ref_step=k))
+        return
 
-        if has_ph:
-            k = int(ph.group(1))
-            ref_kind = _OUTPUT_KIND[ops[k - 1].op] if 1 <= k <= len(ops) else None
-            worded_reverse = bool(RX_ASKS_FOR_MOVIES.match(step))
-            needs = "values" if worded_reverse else "movies"
-            if ref_kind is not None and ref_kind != needs:
-                if strict:
-                    raise TypeMismatchError(
-                        f"step {len(ops) + 1} needs [#{k}] to hold {needs}, but step {k} produces {ref_kind}")
-                if repairs is not None:
-                    repairs.append(len(ops) + 1)
-            if ref_kind == "values" or (ref_kind is None and worded_reverse):
-                ops.append(StepOp(op="MOVIES_WITH_VALUE", relation=_need(rel, rel_error), ref_step=k))
-            else:
-                ops.append(StepOp(op="PROJECT_VALUES_FROM_MOVIES", relation=_need(rel, rel_error), ref_step=k))
-            continue
+    # ----- 2) Non-placeholder steps -----
+    m = RX_PERSON_DID_VERB_IN.match(step)
+    if m:
+        person = m.group("person").strip().rstrip("?")
+        ops.append(StepOp(op="MOVIES_WITH_VALUE", relation=_need(rel, rel_error), entity=person))
+        return
 
-        # ----- 2) Non-placeholder steps -----
-        m = RX_PERSON_DID_VERB_IN.match(step)
-        if m:
-            person = m.group("person").strip().rstrip("?")
-            ops.append(StepOp(op="MOVIES_WITH_VALUE", relation=_need(rel, rel_error), entity=person))
-            continue
+    m = RX_PERSON_WAS_IN.match(step)
+    if m:
+        person = m.group("person").strip().rstrip("?")
+        # Almost always a filmography question => starred_actors
+        ops.append(StepOp(op="MOVIES_WITH_VALUE", relation="starred_actors", entity=person))
+        return
 
-        m = RX_PERSON_WAS_IN.match(step)
-        if m:
-            person = m.group("person").strip().rstrip("?")
-            # Almost always a filmography question => starred_actors
-            ops.append(StepOp(op="MOVIES_WITH_VALUE", relation="starred_actors", entity=person))
-            continue
+    m = RX_PERSON_DIRECT_WRITE.match(step)
+    if m:
+        person = m.group("person").strip().rstrip("?")
+        ops.append(StepOp(op="MOVIES_WITH_VALUE", relation=_need(rel, rel_error), entity=person))
+        return
 
-        m = RX_PERSON_DIRECT_WRITE.match(step)
-        if m:
-            person = m.group("person").strip().rstrip("?")
-            ops.append(StepOp(op="MOVIES_WITH_VALUE", relation=_need(rel, rel_error), entity=person))
-            continue
+    m = RX_WHO_DIRECTED_MOVIE.match(step)
+    if m:
+        ops.append(
+            StepOp(op="VALUES_OF_MOVIE", relation="directed_by", **_movie(m))
+        )
+        return
 
-        m = RX_WHO_DIRECTED_MOVIE.match(step)
-        if m:
-            ops.append(
-                StepOp(op="VALUES_OF_MOVIE", relation="directed_by", **_movie(m))
-            )
-            continue
+    m = RX_WHO_WROTE_MOVIE.match(step)
+    if m:
+        ops.append(
+            StepOp(op="VALUES_OF_MOVIE", relation="written_by", **_movie(m))
+        )
+        return
 
-        m = RX_WHO_WROTE_MOVIE.match(step)
-        if m:
-            ops.append(
-                StepOp(op="VALUES_OF_MOVIE", relation="written_by", **_movie(m))
-            )
-            continue
+    m = RX_WHO_STARRED_IN_MOVIE.match(step)
+    if m:
+        ops.append(
+            StepOp(op="VALUES_OF_MOVIE", relation="starred_actors", **_movie(m))
+        )
+        return
 
-        m = RX_WHO_STARRED_IN_MOVIE.match(step)
-        if m:
-            ops.append(
-                StepOp(op="VALUES_OF_MOVIE", relation="starred_actors", **_movie(m))
-            )
-            continue
+    m = RX_WHO_ARE_ACTORS_IN_MOVIE.match(step) or RX_WHAT_ACTORS_IN_MOVIE.match(step)
+    if m:
+        ops.append(
+            StepOp(op="VALUES_OF_MOVIE", relation="starred_actors", **_movie(m))
+        )
+        return
 
-        m = RX_WHO_ARE_ACTORS_IN_MOVIE.match(step) or RX_WHAT_ACTORS_IN_MOVIE.match(step)
-        if m:
-            ops.append(
-                StepOp(op="VALUES_OF_MOVIE", relation="starred_actors", **_movie(m))
-            )
-            continue
+    m = RX_WHO_IS_THE_X_OF_MOVIE.match(step)
+    if m:
+        kw = _movie(m)
+        ops.append(StepOp(op="VALUES_OF_MOVIE", relation=_infer_without(step, kw["movie"]), **kw))
+        return
 
-        m = RX_WHO_IS_THE_X_OF_MOVIE.match(step)
-        if m:
-            kw = _movie(m)
-            ops.append(StepOp(op="VALUES_OF_MOVIE", relation=_infer_without(step, kw["movie"]), **kw))
-            continue
+    m = RX_WHAT_MOVIES_WAS_MOVIE_DIRECTED_BY.match(step)
+    if m:
+        ops.append(
+            StepOp(op="VALUES_OF_MOVIE", relation="directed_by", **_movie(m))
+        )
+        return
 
-        m = RX_WHAT_MOVIES_WAS_MOVIE_DIRECTED_BY.match(step)
-        if m:
-            ops.append(
-                StepOp(op="VALUES_OF_MOVIE", relation="directed_by", **_movie(m))
-            )
-            continue
+    m = RX_WHAT_MOVIES_WAS_MOVIE_WRITTEN_BY.match(step)
+    if m:
+        ops.append(
+            StepOp(op="VALUES_OF_MOVIE", relation="written_by", **_movie(m))
+        )
+        return
 
-        m = RX_WHAT_MOVIES_WAS_MOVIE_WRITTEN_BY.match(step)
-        if m:
-            ops.append(
-                StepOp(op="VALUES_OF_MOVIE", relation="written_by", **_movie(m))
-            )
-            continue
+    m = RX_WHAT_IS_THE_X_OF_MOVIE.match(step) or RX_WHAT_ATTR_IS_MOVIE.match(step)
+    if m:
+        kw = _movie(m)
+        ops.append(StepOp(op="VALUES_OF_MOVIE", relation=_infer_without(step, kw["movie"]), **kw))
+        return
 
-        m = RX_WHAT_IS_THE_X_OF_MOVIE.match(step) or RX_WHAT_ATTR_IS_MOVIE.match(step)
-        if m:
-            kw = _movie(m)
-            ops.append(StepOp(op="VALUES_OF_MOVIE", relation=_infer_without(step, kw["movie"]), **kw))
-            continue
+    m = RX_WHEN_WAS_MOVIE_RELEASED.match(step)
+    if m:
+        ops.append(StepOp(op="VALUES_OF_MOVIE", relation="release_year", **_movie(m, strip="")))
+        return
 
-        m = RX_WHEN_WAS_MOVIE_RELEASED.match(step)
-        if m:
-            ops.append(StepOp(op="VALUES_OF_MOVIE", relation="release_year", **_movie(m, strip="")))
-            continue
+    m = RX_WORDS_DESCRIBE_MOVIE.match(step)
+    if m:
+        ops.append(StepOp(op="VALUES_OF_MOVIE", relation="has_tags", **_movie(m, strip="?.")))
+        return
 
-        m = RX_WORDS_DESCRIBE_MOVIE.match(step)
-        if m:
-            ops.append(StepOp(op="VALUES_OF_MOVIE", relation="has_tags", **_movie(m, strip="?.")))
-            continue
+    m = RX_MOVIES_ABOUT_VALUE.match(step)
+    if m:
+        ops.append(StepOp(op="MOVIES_WITH_VALUE", relation="has_tags", entity=m.group("value").strip().rstrip("?")))
+        return
 
-        m = RX_MOVIES_ABOUT_VALUE.match(step)
-        if m:
-            ops.append(StepOp(op="MOVIES_WITH_VALUE", relation="has_tags", entity=m.group("value").strip().rstrip("?")))
-            continue
+    if rel is None:
+        raise rel_error  # type: ignore[misc]
+    raise NotImplementedError(f"Unsupported step template: {step!r}")
 
-        if rel is None:
-            raise rel_error  # type: ignore[misc]
-        raise NotImplementedError(f"Unsupported step template: {step!r}")
 
-    return ops
+def _fallback_step(
+    step: str,
+    ops: List[StepOp],
+    strict: bool,
+    repairs: Optional[List[int]],
+    fallback: StepFallback,
+) -> bool:
+    """exp-046 (ADR 0052): compile a step the template compiler could not parse with T and/or R.
+
+    A placeholder step gets only its relation from the fallback; the unchanged compiler then
+    decides its op from the wording and type-checks it against step k (``TypeMismatchError``
+    in strict mode propagates as before). A named step gets its op from the fallback's
+    (relation, direction, entity). False when the fallback has no answer (the caller re-raises
+    the compiler's own error, so the failure class is unchanged)."""
+    if PLACEHOLDER_RX.search(step):
+        rec = fallback.placeholder_relation(step, worded_reverse=bool(RX_ASKS_FOR_MOVIES.match(step)))
+        if rec is None:
+            return False
+        rec["step"] = len(ops) + 1
+        _compile_step(step, ops, strict, repairs, rel_override=rec["relation"])
+        return True
+    rec = fallback.named_step(step)
+    if rec is None:
+        return False
+    rec["step"] = len(ops) + 1
+    if rec["direction"] == "fwd":
+        movie, unstripped = split_movie_prefix(rec["entity"])
+        ops.append(StepOp(op="VALUES_OF_MOVIE", relation=rec["relation"], movie=movie, movie_unstripped=unstripped))
+    else:
+        ops.append(StepOp(op="MOVIES_WITH_VALUE", relation=rec["relation"], entity=rec["entity"]))
+    return True
 
 
 def _movie(m: "re.Match[str]", strip: str = "?") -> Dict[str, Optional[str]]:
@@ -583,6 +651,8 @@ class DecompositionMetrics:
     repaired_items: int = 0
     # exp-045: only set when an entity normaliser ran, so every earlier run's dict is unchanged.
     entity_normaliser: Optional[Dict[str, Any]] = None
+    # exp-046: only set when a step fallback (T and/or R) ran.
+    step_fallback: Optional[Dict[str, Any]] = None
 
     def as_dict(self) -> Dict[str, Any]:
         out = {
@@ -603,6 +673,8 @@ class DecompositionMetrics:
         }
         if self.entity_normaliser is not None:
             out["entity_normaliser"] = self.entity_normaliser
+        if self.step_fallback is not None:
+            out["step_fallback"] = self.step_fallback
         return out
 
 
@@ -614,6 +686,7 @@ def evaluate_decomposition_rate(
     exclude_topic: bool = False,
     strict: bool = False,
     entity_normaliser: Optional[EntityNormaliser] = None,
+    step_fallback: Optional[StepFallback] = None,
 ) -> DecompositionMetrics:
     items = json.loads(Path(results_json_path).read_text(encoding="utf-8"))
     if not isinstance(items, list):
@@ -623,6 +696,16 @@ def evaluate_decomposition_rate(
         items = items[:max_items]
 
     reverse_index = build_reverse_index(kg)
+    if step_fallback is not None:
+        # exp-046: R's admissibility check uses this arm's own executor lookups (with its
+        # normaliser, if any), never a gold answer.
+        step_fallback.bind(
+            kg, reverse_index,
+            movie_lookup=lambda name, rel: movie_id(kg, StepOp(op="VALUES_OF_MOVIE", relation=rel, movie=name),
+                                                    entity_normaliser),
+            value_lookup=lambda name, rel: value_entity_id(
+                kg, StepOp(op="MOVIES_WITH_VALUE", relation=rel, entity=name), entity_normaliser),
+        )
 
     compile_fail_reasons: Counter = Counter()
     exec_fail_reasons: Counter = Counter()
@@ -641,8 +724,10 @@ def evaluate_decomposition_rate(
             continue
 
         repaired: List[int] = []
+        if step_fallback is not None:
+            step_fallback.start_item()
         try:
-            ops = compile_decomposition(dec, strict=strict, repairs=repaired)
+            ops = compile_decomposition(dec, strict=strict, repairs=repaired, fallback=step_fallback)
         except TypeMismatchError as exc:
             compile_fail += 1
             compile_fail_reasons["type_mismatch"] += 1
@@ -667,6 +752,9 @@ def evaluate_decomposition_rate(
         compiled_ok += 1
         if repaired:
             repaired_items += 1
+        # exp-046: the steps T/R compiled in this item, on its dump row only when a fallback runs.
+        if step_fallback is not None:
+            it = {**it, "step_fallback": step_fallback.end_item(compiled=True)}
 
         # exp-045: the rules that resolved a lookup in this item, recorded on its dump row
         # only when a normaliser runs (no extra key otherwise).
@@ -732,6 +820,7 @@ def evaluate_decomposition_rate(
         compile_mode="strict" if strict else "lenient",
         repaired_items=repaired_items,
         entity_normaliser=entity_normaliser.summary() if entity_normaliser is not None else None,
+        step_fallback=step_fallback.summary() if step_fallback is not None else None,
     )
 
 

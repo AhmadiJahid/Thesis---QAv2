@@ -1,0 +1,59 @@
+{
+ "labels": {
+  "created_utc": "2026-12-11T01:10:04.232596+00:00",
+  "train_file": "metaqa/vanilla_mirror/1-hop/vanilla/qa_train.txt",
+  "train_file_sha256": "bd2ab48b2672232785f7ed2983c892f41f2afe4f5ff4cb0e5f80e29e99b46d44",
+  "kb_sha256": "9b4d3b3066266075ad1577b4beed68e6e112e76e1a29ed2cb00a2896d2b792af",
+  "train_lines": 96106,
+  "eval_questions_read_for_exclusion": 750,
+  "labels_1": 77759,
+  "labels_0": 5111,
+  "labels_2+": 13234,
+  "excluded_equal_to_eval_question": 2,
+  "rows": 96104,
+  "build": 86493,
+  "heldout": 9611,
+  "build_unambiguous_by_label": {
+   "directed_by:fwd": 6859,
+   "directed_by:rev": 2541,
+   "has_genre:fwd": 8868,
+   "has_imdb_rating:fwd": 239,
+   "has_imdb_votes:fwd": 93,
+   "has_tags:fwd": 6655,
+   "has_tags:rev": 3488,
+   "in_language:fwd": 2298,
+   "release_year:fwd": 11314,
+   "starred_actors:fwd": 9008,
+   "starred_actors:rev": 7342,
+   "written_by:fwd": 5612,
+   "written_by:rev": 5707
+  },
+  "labels_sha256": "8200b6b21f5167438d9e3fdc7ca11cf2e6e0550845a3e934f1945e7ab5d6f4d8",
+  "_method": "PathOracle.matches(topic, 1, gold)['keep_topic'] (scripts/metaqa_gold_path_check.py); labels_1 = unambiguous (trains T and R), labels_2+ = ambiguous, labels_0 = no 1-edge path"
+ },
+ "templates": {
+  "created_utc": "2026-12-11T01:10:39.925149+00:00",
+  "out": "configs/metaqa_step_templates_exp046.json",
+  "sha256": "dd997096a29ba4ee8169115a3a37e6ddc571ef297021daa8b81a455bfa6fab46",
+  "patterns_in_build_split": 161,
+  "templates": 160,
+  "dropped": [
+   {
+    "pattern": "what films can be described by the [E]",
+    "reason": "no unambiguous label",
+    "lines": 1
+   }
+  ],
+  "heldout": {
+   "heldout_lines": 9611,
+   "matched": 9611,
+   "coverage": 1.0,
+   "labelled_lines": 9067,
+   "labelled_matched": 9067,
+   "correct": 9061,
+   "accuracy_on_matched_labelled": 0.999338259622808,
+   "accuracy_on_all_labelled": 0.999338259622808,
+   "_definition": "matched = the whole step fits a template; correct = template label is in the line's KB-derived label set AND the captured entity (movie prefix handled as the compiler does) is the bracketed topic"
+  }
+ }
+}
