@@ -1,0 +1,29 @@
+{
+ "fresh_manifest": "experiments/exp-047/eval_set_manifest.json",
+ "fresh_manifest_sha256_lf": "c534d167e78ded47e7e473d601ec3971a8e435d22ef3c1c3d6deac88c4d3e83c",
+ "eval250_manifest": "experiments/exp-039/eval_set_manifest.json",
+ "eval250_manifest_sha256_lf": "112bb4e0fe706779c8c43e8b22fd65063d2de56d979536e4d2e190e411dee318",
+ "fresh_seed": 47,
+ "manifests": {
+  "line_overlap_per_hop": {
+   "1": 0,
+   "2": 0,
+   "3": 0
+  },
+  "question_sha256_overlap": 0,
+  "fresh_questions": 750,
+  "eval250_questions": 750
+ },
+ "fresh_files": {
+  "fresh_1hop_sha256": "9e2bb0496c3bcf80ee0def745f9cfde97ba7618f3e207af8177a17e44842b007",
+  "fresh_2hop_sha256": "9e3b08b28eab40e45fa7be854a571a2f1dd5c8a9b869e7ee2dcebe924fd496b2",
+  "fresh_3hop_sha256": "3a2a40be9cc3cf58da072780e3117a642fdee2a7824b13335b82a11f8baa5855"
+ },
+ "few_shot_pool": {
+  "path": "few_shot/few_shot_decompositions.json",
+  "sha256_lf": "ab5ab00a00f97e0dedd121b658ba7614f2991a1e57bc1a53b39ed7293da89baa",
+  "pool_questions": 89,
+  "overlap_with_fresh": 0
+ },
+ "text_overlap_fresh_vs_eval250": 0
+}
