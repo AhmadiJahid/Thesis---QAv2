@@ -215,7 +215,9 @@ def main() -> None:
     head_r = json.loads(head_r_path.read_text(encoding="utf-8"))
     repro = head_equal(head_r_rebuilt, head_r)
     print("R reproduced", repro)
-    if not repro["classes_equal"] or max(repro["max_abs_diff_coef"], repro["max_abs_diff_intercept"]) > 1e-6:
+    tol = float(require(cfg, "recipe_reproduction_tolerance"))
+    repro["tolerance"] = tol
+    if not repro["classes_equal"] or max(repro["max_abs_diff_coef"], repro["max_abs_diff_intercept"]) > tol:
         raise SystemExit(f"exp-046's R head does not reproduce from its recipe: {repro}")
 
     # 4. R2

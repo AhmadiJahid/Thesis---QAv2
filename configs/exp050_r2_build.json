@@ -11,6 +11,8 @@
     "lines": 96106,
     "_note": "Relative to data_root. The 1-hop NTM train split from the pinned third-party commit exp-048 / exp-049 used (000Justin000/agnav @ 193d31cc; configs/metaqa_pool_ntm_train.json ntm_train.1, tested equal). Line-aligned with the vanilla train file (verified on every line in exp-049 and re-checked by the builder)."
   },
+  "recipe_reproduction_tolerance": 0.0001,
+  "_recipe_reproduction_note": "Before R2 is built, exp-046's R head is retrained from the reproduced vanilla rows (their jsonl must hash to exp-046's labels_sha256) and compared with the frozen head: classes must be equal and every coefficient / intercept within this absolute tolerance. Not bit-exact by design: exp-046 embedded the training texts in a different batch order (its grouped CV ran first), and the encoder's padded batches differ in the last float bits; the first contabo run measured max |diff| 6.1e-06 (coef) and 3.5e-06 (intercept).",
   "exclude_eval_question_keys": ["metaqa_eval250_questions_template", "metaqa_ntm250_questions_template"],
   "exclude_eval_hops": [1, 2, 3],
   "ntm_eval_manifest": "experiments/exp-048/eval_set_manifest.json",
