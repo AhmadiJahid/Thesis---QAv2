@@ -67,7 +67,7 @@ R +30, TR +30; no fix lost an EM item anywhere.
 
 Verdicts: 7 of 12 cells replicated (repair x3, normaliser 1-hop, T 1-hop, R 1-hop, TR 1-hop; R and
 TR are the same result counted twice, as pre-declared); 4 same sign, not significant (R/TR at 2 and 3 hops, eval250 gains of +2 and +1, too
-small to test on 250 items as ADR 0053 item 6 says); 1 zero (normaliser 3-hop, eval250 +1).
+small to be expected to reach significance on 250 items; ADR 0053 asks for power to be stated with the result); 1 zero (normaliser 3-hop, eval250 +1).
 
 ## Levels: fresh vs eval250 (descriptive only; different questions, no test)
 
@@ -88,7 +88,7 @@ differences between two random 250-item draws and are not tested.
 
 ## Reading
 
-- **Each fix's gain recurs on questions none of them was written on.** The repair replicates at all
+- **7 of 12 cells replicate on questions none of the fixes was written on, and no cell reverses.** The repair replicates at all
   three hops with nearly the eval250 sizes (+74/+56/+29 vs +74/+57/+28). The normaliser's 1-hop gain
   replicates (+8 vs +7), even though on eval250 it sat mostly on the dev items it was written from
   (exp-045: dev +6/249, held-out +2/501); its Holm p (0.0469) is just under 0.05, so this cell is the
