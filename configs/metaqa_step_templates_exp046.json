@@ -1,0 +1,1133 @@
+{
+ "_note": "exp-046 (ADR 0052) T: step templates derived ONLY from MetaQA train 1-hop questions (build split; scripts/exp046_build_step_models.py templates). Each pattern is a train question wording with its bracketed topic masked as [E]; relation/direction = the majority KB-derived label of its unambiguous build-split lines. FROZEN at the commit that adds it, before any evaluation on the 750 eval questions. Read only when a kg-eval config names it (step_templates_config).",
+ "version": "exp046-t-v1",
+ "source": {
+  "train_file": "metaqa/vanilla_mirror/1-hop/vanilla/qa_train.txt",
+  "labels_sha256": "8200b6b21f5167438d9e3fdc7ca11cf2e6e0550845a3e934f1945e7ab5d6f4d8",
+  "min_support": 5,
+  "min_purity": 0.8,
+  "seed": 42
+ },
+ "templates": [
+  {
+   "pattern": "[E] appears in which movies",
+   "relation": "starred_actors",
+   "direction": "rev",
+   "support": 740,
+   "purity": 1.0
+  },
+  {
+   "pattern": "[E] directed which films",
+   "relation": "directed_by",
+   "direction": "rev",
+   "support": 172,
+   "purity": 1.0
+  },
+  {
+   "pattern": "[E] directed which movies",
+   "relation": "directed_by",
+   "direction": "rev",
+   "support": 174,
+   "purity": 1.0
+  },
+  {
+   "pattern": "[E] is a film written by this person",
+   "relation": "written_by",
+   "direction": "fwd",
+   "support": 325,
+   "purity": 0.9969
+  },
+  {
+   "pattern": "[E] was the director of which films",
+   "relation": "directed_by",
+   "direction": "rev",
+   "support": 136,
+   "purity": 1.0
+  },
+  {
+   "pattern": "[E] was the director of which movies",
+   "relation": "directed_by",
+   "direction": "rev",
+   "support": 179,
+   "purity": 1.0
+  },
+  {
+   "pattern": "[E] was the director on which movies",
+   "relation": "directed_by",
+   "direction": "rev",
+   "support": 179,
+   "purity": 1.0
+  },
+  {
+   "pattern": "[E], is it any good",
+   "relation": "has_imdb_rating",
+   "direction": "fwd",
+   "support": 32,
+   "purity": 1.0
+  },
+  {
+   "pattern": "[E], when was it released",
+   "relation": "release_year",
+   "direction": "fwd",
+   "support": 773,
+   "purity": 1.0
+  },
+  {
+   "pattern": "can you describe movie [E] in a few words",
+   "relation": "has_tags",
+   "direction": "fwd",
+   "support": 422,
+   "purity": 1.0
+  },
+  {
+   "pattern": "can you give a few words describing [E]",
+   "relation": "has_tags",
+   "direction": "fwd",
+   "support": 428,
+   "purity": 1.0
+  },
+  {
+   "pattern": "can you give a few words describing what [E] is about",
+   "relation": "has_tags",
+   "direction": "fwd",
+   "support": 380,
+   "purity": 1.0
+  },
+  {
+   "pattern": "can you name a film directed by [E]",
+   "relation": "directed_by",
+   "direction": "rev",
+   "support": 153,
+   "purity": 1.0
+  },
+  {
+   "pattern": "describe [E]",
+   "relation": "has_tags",
+   "direction": "fwd",
+   "support": 407,
+   "purity": 1.0
+  },
+  {
+   "pattern": "describe [E] in a few words",
+   "relation": "has_tags",
+   "direction": "fwd",
+   "support": 425,
+   "purity": 1.0
+  },
+  {
+   "pattern": "describe the movie [E] in a few words",
+   "relation": "has_tags",
+   "direction": "fwd",
+   "support": 393,
+   "purity": 1.0
+  },
+  {
+   "pattern": "how famous of a film was [E]",
+   "relation": "has_imdb_votes",
+   "direction": "fwd",
+   "support": 13,
+   "purity": 1.0
+  },
+  {
+   "pattern": "how famous was [E]",
+   "relation": "has_imdb_votes",
+   "direction": "fwd",
+   "support": 12,
+   "purity": 1.0
+  },
+  {
+   "pattern": "how popular is [E]",
+   "relation": "has_imdb_votes",
+   "direction": "fwd",
+   "support": 12,
+   "purity": 1.0
+  },
+  {
+   "pattern": "how popular of a movie is [E]",
+   "relation": "has_imdb_votes",
+   "direction": "fwd",
+   "support": 16,
+   "purity": 1.0
+  },
+  {
+   "pattern": "how popular of a movie was [E]",
+   "relation": "has_imdb_votes",
+   "direction": "fwd",
+   "support": 19,
+   "purity": 1.0
+  },
+  {
+   "pattern": "how popular was [E]",
+   "relation": "has_imdb_votes",
+   "direction": "fwd",
+   "support": 14,
+   "purity": 1.0
+  },
+  {
+   "pattern": "how would people rate [E]",
+   "relation": "has_imdb_rating",
+   "direction": "fwd",
+   "support": 24,
+   "purity": 1.0
+  },
+  {
+   "pattern": "is [E] considered good",
+   "relation": "has_imdb_rating",
+   "direction": "fwd",
+   "support": 20,
+   "purity": 1.0
+  },
+  {
+   "pattern": "the director of [E] was",
+   "relation": "directed_by",
+   "direction": "fwd",
+   "support": 485,
+   "purity": 0.9959
+  },
+  {
+   "pattern": "the director of [E] was who",
+   "relation": "directed_by",
+   "direction": "fwd",
+   "support": 478,
+   "purity": 0.9979
+  },
+  {
+   "pattern": "the film [E] starred which actors",
+   "relation": "starred_actors",
+   "direction": "fwd",
+   "support": 1304,
+   "purity": 1.0
+  },
+  {
+   "pattern": "the film [E] was directed by who",
+   "relation": "directed_by",
+   "direction": "fwd",
+   "support": 489,
+   "purity": 0.9898
+  },
+  {
+   "pattern": "the film [E] was written by who",
+   "relation": "written_by",
+   "direction": "fwd",
+   "support": 292,
+   "purity": 0.9966
+  },
+  {
+   "pattern": "the movie [E] starred who",
+   "relation": "starred_actors",
+   "direction": "fwd",
+   "support": 1228,
+   "purity": 1.0
+  },
+  {
+   "pattern": "the movie [E], when was it released",
+   "relation": "release_year",
+   "direction": "fwd",
+   "support": 796,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what are some words that describe movie [E]",
+   "relation": "has_tags",
+   "direction": "fwd",
+   "support": 384,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what did [E] direct",
+   "relation": "directed_by",
+   "direction": "rev",
+   "support": 178,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what did audiences think of [E]",
+   "relation": "has_imdb_rating",
+   "direction": "fwd",
+   "support": 18,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what did people think of [E]",
+   "relation": "has_imdb_rating",
+   "direction": "fwd",
+   "support": 27,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what do people think of [E]",
+   "relation": "has_imdb_rating",
+   "direction": "fwd",
+   "support": 18,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what does [E] act in",
+   "relation": "starred_actors",
+   "direction": "rev",
+   "support": 704,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what does [E] appear in",
+   "relation": "starred_actors",
+   "direction": "rev",
+   "support": 725,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what does [E] star in",
+   "relation": "starred_actors",
+   "direction": "rev",
+   "support": 733,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what film did [E] write",
+   "relation": "written_by",
+   "direction": "rev",
+   "support": 452,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what film genre is [E]",
+   "relation": "has_genre",
+   "direction": "fwd",
+   "support": 454,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what films are about [E]",
+   "relation": "has_tags",
+   "direction": "rev",
+   "support": 363,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what films can be described by [E]",
+   "relation": "has_tags",
+   "direction": "rev",
+   "support": 400,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what films did [E] act in",
+   "relation": "starred_actors",
+   "direction": "rev",
+   "support": 714,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what films did [E] direct",
+   "relation": "directed_by",
+   "direction": "rev",
+   "support": 171,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what films did [E] star in",
+   "relation": "starred_actors",
+   "direction": "rev",
+   "support": 772,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what films did [E] write",
+   "relation": "written_by",
+   "direction": "rev",
+   "support": 458,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what films does [E] appear in",
+   "relation": "starred_actors",
+   "direction": "rev",
+   "support": 735,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what films was [E] a writer on",
+   "relation": "written_by",
+   "direction": "rev",
+   "support": 424,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what genre does [E] fall under",
+   "relation": "has_genre",
+   "direction": "fwd",
+   "support": 437,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what genre is [E] in",
+   "relation": "has_genre",
+   "direction": "fwd",
+   "support": 468,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what genre of film is [E]",
+   "relation": "has_genre",
+   "direction": "fwd",
+   "support": 469,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what genre of movie is [E]",
+   "relation": "has_genre",
+   "direction": "fwd",
+   "support": 468,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what is a film directed by [E]",
+   "relation": "directed_by",
+   "direction": "rev",
+   "support": 191,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what is a film written by [E]",
+   "relation": "written_by",
+   "direction": "rev",
+   "support": 414,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what is a movie written by [E]",
+   "relation": "written_by",
+   "direction": "rev",
+   "support": 441,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what is popular opinion about [E]",
+   "relation": "has_imdb_rating",
+   "direction": "fwd",
+   "support": 28,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what is the genre for [E]",
+   "relation": "has_genre",
+   "direction": "fwd",
+   "support": 450,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what is the genre for the film [E]",
+   "relation": "has_genre",
+   "direction": "fwd",
+   "support": 427,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what is the genre for the movie [E]",
+   "relation": "has_genre",
+   "direction": "fwd",
+   "support": 416,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what is the genre of [E]",
+   "relation": "has_genre",
+   "direction": "fwd",
+   "support": 453,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what is the genre of the film [E]",
+   "relation": "has_genre",
+   "direction": "fwd",
+   "support": 466,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what is the genre of the movie [E]",
+   "relation": "has_genre",
+   "direction": "fwd",
+   "support": 444,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what is the language spoken in [E]",
+   "relation": "in_language",
+   "direction": "fwd",
+   "support": 260,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what is the language spoken in the film [E]",
+   "relation": "in_language",
+   "direction": "fwd",
+   "support": 226,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what is the language spoken in the movie [E]",
+   "relation": "in_language",
+   "direction": "fwd",
+   "support": 256,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what is the main language in [E]",
+   "relation": "in_language",
+   "direction": "fwd",
+   "support": 248,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what is the primary language in [E]",
+   "relation": "in_language",
+   "direction": "fwd",
+   "support": 259,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what is the primary language in the film [E]",
+   "relation": "in_language",
+   "direction": "fwd",
+   "support": 271,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what is the rating of [E]",
+   "relation": "has_imdb_rating",
+   "direction": "fwd",
+   "support": 32,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what kind of film is [E]",
+   "relation": "has_genre",
+   "direction": "fwd",
+   "support": 450,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what kind of movie is [E]",
+   "relation": "has_genre",
+   "direction": "fwd",
+   "support": 462,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what language is [E] in",
+   "relation": "in_language",
+   "direction": "fwd",
+   "support": 512,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what language is the movie [E] in",
+   "relation": "in_language",
+   "direction": "fwd",
+   "support": 266,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what movie did [E] write the story for",
+   "relation": "written_by",
+   "direction": "rev",
+   "support": 436,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what movies are about [E]",
+   "relation": "has_tags",
+   "direction": "rev",
+   "support": 381,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what movies can be described by [E]",
+   "relation": "has_tags",
+   "direction": "rev",
+   "support": 393,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what movies can be described with [E]",
+   "relation": "has_tags",
+   "direction": "rev",
+   "support": 387,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what movies did [E] act in",
+   "relation": "starred_actors",
+   "direction": "rev",
+   "support": 744,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what movies did [E] direct",
+   "relation": "directed_by",
+   "direction": "rev",
+   "support": 160,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what movies did [E] star in",
+   "relation": "starred_actors",
+   "direction": "rev",
+   "support": 723,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what movies did [E] write",
+   "relation": "written_by",
+   "direction": "rev",
+   "support": 428,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what movies was [E] an actor in",
+   "relation": "starred_actors",
+   "direction": "rev",
+   "support": 752,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what movies was [E] the writer of",
+   "relation": "written_by",
+   "direction": "rev",
+   "support": 435,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what rating would people give [E]",
+   "relation": "has_imdb_rating",
+   "direction": "fwd",
+   "support": 14,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what sort of film is [E]",
+   "relation": "has_genre",
+   "direction": "fwd",
+   "support": 437,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what sort of movie is [E]",
+   "relation": "has_genre",
+   "direction": "fwd",
+   "support": 465,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what terms are applicable to [E]",
+   "relation": "has_tags",
+   "direction": "fwd",
+   "support": 376,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what topics is [E] about",
+   "relation": "has_tags",
+   "direction": "fwd",
+   "support": 459,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what type of film is [E]",
+   "relation": "has_genre",
+   "direction": "fwd",
+   "support": 425,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what type of movie is [E]",
+   "relation": "has_genre",
+   "direction": "fwd",
+   "support": 438,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what was [E] the director of",
+   "relation": "directed_by",
+   "direction": "rev",
+   "support": 162,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what was the genre of [E]",
+   "relation": "has_genre",
+   "direction": "fwd",
+   "support": 423,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what was the genre of the film [E]",
+   "relation": "has_genre",
+   "direction": "fwd",
+   "support": 400,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what was the genre of the movie [E]",
+   "relation": "has_genre",
+   "direction": "fwd",
+   "support": 416,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what was the popularity rating of [E]",
+   "relation": "has_imdb_votes",
+   "direction": "fwd",
+   "support": 7,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what was the rating of [E]",
+   "relation": "has_imdb_rating",
+   "direction": "fwd",
+   "support": 26,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what was the release date of [E]",
+   "relation": "release_year",
+   "direction": "fwd",
+   "support": 855,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what was the release date of the film [E]",
+   "relation": "release_year",
+   "direction": "fwd",
+   "support": 809,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what was the release date of the movie [E]",
+   "relation": "release_year",
+   "direction": "fwd",
+   "support": 847,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what was the release year of [E]",
+   "relation": "release_year",
+   "direction": "fwd",
+   "support": 803,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what was the release year of the film [E]",
+   "relation": "release_year",
+   "direction": "fwd",
+   "support": 755,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what was the release year of the movie [E]",
+   "relation": "release_year",
+   "direction": "fwd",
+   "support": 819,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what words describe [E]",
+   "relation": "has_tags",
+   "direction": "fwd",
+   "support": 411,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what words describe film [E]",
+   "relation": "has_tags",
+   "direction": "fwd",
+   "support": 441,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what year was [E] released",
+   "relation": "release_year",
+   "direction": "fwd",
+   "support": 800,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what year was the film [E] released",
+   "relation": "release_year",
+   "direction": "fwd",
+   "support": 770,
+   "purity": 1.0
+  },
+  {
+   "pattern": "what year was the movie [E] released",
+   "relation": "release_year",
+   "direction": "fwd",
+   "support": 804,
+   "purity": 1.0
+  },
+  {
+   "pattern": "when was [E] released",
+   "relation": "release_year",
+   "direction": "fwd",
+   "support": 826,
+   "purity": 1.0
+  },
+  {
+   "pattern": "when was the film [E] released",
+   "relation": "release_year",
+   "direction": "fwd",
+   "support": 833,
+   "purity": 1.0
+  },
+  {
+   "pattern": "when was the movie [E] released",
+   "relation": "release_year",
+   "direction": "fwd",
+   "support": 824,
+   "purity": 1.0
+  },
+  {
+   "pattern": "which film did [E] write",
+   "relation": "written_by",
+   "direction": "rev",
+   "support": 413,
+   "purity": 1.0
+  },
+  {
+   "pattern": "which film did [E] write the story for",
+   "relation": "written_by",
+   "direction": "rev",
+   "support": 469,
+   "purity": 1.0
+  },
+  {
+   "pattern": "which films are about [E]",
+   "relation": "has_tags",
+   "direction": "rev",
+   "support": 398,
+   "purity": 1.0
+  },
+  {
+   "pattern": "which films can be described by [E]",
+   "relation": "has_tags",
+   "direction": "rev",
+   "support": 405,
+   "purity": 1.0
+  },
+  {
+   "pattern": "which films did [E] direct",
+   "relation": "directed_by",
+   "direction": "rev",
+   "support": 354,
+   "purity": 1.0
+  },
+  {
+   "pattern": "which movie did [E] write",
+   "relation": "written_by",
+   "direction": "rev",
+   "support": 442,
+   "purity": 1.0
+  },
+  {
+   "pattern": "which movie was [E] the director for",
+   "relation": "directed_by",
+   "direction": "rev",
+   "support": 174,
+   "purity": 1.0
+  },
+  {
+   "pattern": "which movies are about [E]",
+   "relation": "has_tags",
+   "direction": "rev",
+   "support": 372,
+   "purity": 1.0
+  },
+  {
+   "pattern": "which movies can be described by [E]",
+   "relation": "has_tags",
+   "direction": "rev",
+   "support": 389,
+   "purity": 1.0
+  },
+  {
+   "pattern": "which movies did [E] direct",
+   "relation": "directed_by",
+   "direction": "rev",
+   "support": 158,
+   "purity": 1.0
+  },
+  {
+   "pattern": "which movies was [E] a writer on",
+   "relation": "written_by",
+   "direction": "rev",
+   "support": 428,
+   "purity": 1.0
+  },
+  {
+   "pattern": "which movies was [E] the writer of",
+   "relation": "written_by",
+   "direction": "rev",
+   "support": 467,
+   "purity": 1.0
+  },
+  {
+   "pattern": "which person directed [E]",
+   "relation": "directed_by",
+   "direction": "fwd",
+   "support": 477,
+   "purity": 0.9916
+  },
+  {
+   "pattern": "which person wrote [E]",
+   "relation": "written_by",
+   "direction": "fwd",
+   "support": 313,
+   "purity": 1.0
+  },
+  {
+   "pattern": "which person wrote the movie [E]",
+   "relation": "written_by",
+   "direction": "fwd",
+   "support": 303,
+   "purity": 0.9967
+  },
+  {
+   "pattern": "which screenwriter wrote the script for [E]",
+   "relation": "written_by",
+   "direction": "fwd",
+   "support": 327,
+   "purity": 1.0
+  },
+  {
+   "pattern": "which topics is [E] about",
+   "relation": "has_tags",
+   "direction": "fwd",
+   "support": 431,
+   "purity": 1.0
+  },
+  {
+   "pattern": "which topics is movie [E] about",
+   "relation": "has_tags",
+   "direction": "fwd",
+   "support": 456,
+   "purity": 1.0
+  },
+  {
+   "pattern": "which words describe [E]",
+   "relation": "has_tags",
+   "direction": "fwd",
+   "support": 439,
+   "purity": 1.0
+  },
+  {
+   "pattern": "which words describe film [E]",
+   "relation": "has_tags",
+   "direction": "fwd",
+   "support": 404,
+   "purity": 1.0
+  },
+  {
+   "pattern": "which words describe movie [E]",
+   "relation": "has_tags",
+   "direction": "fwd",
+   "support": 399,
+   "purity": 1.0
+  },
+  {
+   "pattern": "who acted in [E]",
+   "relation": "starred_actors",
+   "direction": "fwd",
+   "support": 1288,
+   "purity": 0.9984
+  },
+  {
+   "pattern": "who acted in the movie [E]",
+   "relation": "starred_actors",
+   "direction": "fwd",
+   "support": 1261,
+   "purity": 0.9992
+  },
+  {
+   "pattern": "who are the actors in [E]",
+   "relation": "starred_actors",
+   "direction": "fwd",
+   "support": 1324,
+   "purity": 0.9992
+  },
+  {
+   "pattern": "who directed [E]",
+   "relation": "directed_by",
+   "direction": "fwd",
+   "support": 505,
+   "purity": 0.996
+  },
+  {
+   "pattern": "who directed the film [E]",
+   "relation": "directed_by",
+   "direction": "fwd",
+   "support": 528,
+   "purity": 0.9943
+  },
+  {
+   "pattern": "who directed the movie [E]",
+   "relation": "directed_by",
+   "direction": "fwd",
+   "support": 504,
+   "purity": 0.9921
+  },
+  {
+   "pattern": "who in the world wrote [E]",
+   "relation": "written_by",
+   "direction": "fwd",
+   "support": 303,
+   "purity": 0.9967
+  },
+  {
+   "pattern": "who is listed as director for [E]",
+   "relation": "directed_by",
+   "direction": "fwd",
+   "support": 444,
+   "purity": 0.9977
+  },
+  {
+   "pattern": "who is the author of [E]",
+   "relation": "written_by",
+   "direction": "fwd",
+   "support": 297,
+   "purity": 1.0
+  },
+  {
+   "pattern": "who is the creator of the film script for [E]",
+   "relation": "written_by",
+   "direction": "fwd",
+   "support": 326,
+   "purity": 1.0
+  },
+  {
+   "pattern": "who is the director for [E]",
+   "relation": "directed_by",
+   "direction": "fwd",
+   "support": 456,
+   "purity": 0.9934
+  },
+  {
+   "pattern": "who is the director of [E]",
+   "relation": "directed_by",
+   "direction": "fwd",
+   "support": 512,
+   "purity": 0.9922
+  },
+  {
+   "pattern": "who is the director that directed [E]",
+   "relation": "directed_by",
+   "direction": "fwd",
+   "support": 474,
+   "purity": 0.9979
+  },
+  {
+   "pattern": "who is the writer of [E]",
+   "relation": "written_by",
+   "direction": "fwd",
+   "support": 321,
+   "purity": 0.9938
+  },
+  {
+   "pattern": "who is the writer of the film [E]",
+   "relation": "written_by",
+   "direction": "fwd",
+   "support": 299,
+   "purity": 0.9967
+  },
+  {
+   "pattern": "who starred in [E]",
+   "relation": "starred_actors",
+   "direction": "fwd",
+   "support": 1306,
+   "purity": 1.0
+  },
+  {
+   "pattern": "who stars in [E]",
+   "relation": "starred_actors",
+   "direction": "fwd",
+   "support": 1300,
+   "purity": 0.9992
+  },
+  {
+   "pattern": "who was [E] directed by",
+   "relation": "directed_by",
+   "direction": "fwd",
+   "support": 530,
+   "purity": 0.9925
+  },
+  {
+   "pattern": "who was [E] written by",
+   "relation": "written_by",
+   "direction": "fwd",
+   "support": 319,
+   "purity": 1.0
+  },
+  {
+   "pattern": "who was the director of [E]",
+   "relation": "directed_by",
+   "direction": "fwd",
+   "support": 506,
+   "purity": 0.996
+  },
+  {
+   "pattern": "who was the writer of [E]",
+   "relation": "written_by",
+   "direction": "fwd",
+   "support": 305,
+   "purity": 0.9967
+  },
+  {
+   "pattern": "who was the writer of the film [E]",
+   "relation": "written_by",
+   "direction": "fwd",
+   "support": 319,
+   "purity": 1.0
+  },
+  {
+   "pattern": "who wrote [E]",
+   "relation": "written_by",
+   "direction": "fwd",
+   "support": 286,
+   "purity": 1.0
+  },
+  {
+   "pattern": "who wrote the film [E]",
+   "relation": "written_by",
+   "direction": "fwd",
+   "support": 314,
+   "purity": 0.9968
+  },
+  {
+   "pattern": "who wrote the movie [E]",
+   "relation": "written_by",
+   "direction": "fwd",
+   "support": 313,
+   "purity": 1.0
+  },
+  {
+   "pattern": "who wrote the screenplay for [E]",
+   "relation": "written_by",
+   "direction": "fwd",
+   "support": 298,
+   "purity": 1.0
+  },
+  {
+   "pattern": "who's the director of [E]",
+   "relation": "directed_by",
+   "direction": "fwd",
+   "support": 503,
+   "purity": 0.9901
+  },
+  {
+   "pattern": "who's the writer of [E]",
+   "relation": "written_by",
+   "direction": "fwd",
+   "support": 317,
+   "purity": 1.0
+  }
+ ]
+}
