@@ -22,8 +22,9 @@ numbers stay theirs. Log row: `experiments/log.md`, exp-046.
   normaliser) wrote all four analysis dumps byte-identical (sha256) to the stored ones: 16/16.
 - **Flag-off identity, contabo:** the first `run.sh all` at 5af6d7d exited 3 at the identity gate: the
   stored dumps were written on Windows (CRLF), contabo writes LF; `json.tool`-normalised diffs were
-  empty. The gate now compares CRLF->LF-normalised hashes and logs which kind of identity holds; at
-  26b90cb all 16 dumps were identical up to line endings. No arm had run before that.
+  empty. The gate now compares CRLF->LF-normalised hashes and logs which kind of identity holds; the 16
+  identity dumps were produced at 5af6d7d (the compiler is unchanged at 26b90cb, whose `ce` step reused them)
+  and are identical to the stored ones up to line endings. No arm had run before that.
 - **Cross-platform arm check:** the three T arms re-run on the laptop give dumps identical (LF-normalised)
   to contabo's.
 - **Encoder size:** intfloat/e5-small-v2 33,360,000 parameters, asserted under the 8e9 ceiling at
@@ -44,7 +45,7 @@ numbers stay theirs. Log row: `experiments/log.md`, exp-046.
 | R grouped 5-fold by wording pattern (build split) | 81,926 | 81,841 (0.9990) |
 
 MetaQA reuses a small set of wordings across its splits (161 patterns), so held-out train is an
-optimistic proxy for model-written steps; the 750-item arms are the real test.
+optimistic proxy for model-written steps. **Shared wordings (review of PR #87):** every eval 1-hop question is itself an instance of a T pattern (250/250, with the captured entity equal to the gold topic; 40 2-hop and 57 3-hop questions also match a pattern, all with the wrong entity). A 1-hop step that restates its question is therefore covered by construction, so the 1-hop gain measures that the compiler now parses MetaQA's own question wordings, not generalisation to new phrasing. exp-047's fresh sample shares the same 161 wordings and cannot test that either.
 
 ## Results: strict EM (counts of 250 / 750)
 

@@ -100,6 +100,7 @@
 
 ## Consequences and limits
 
+- **Shared wordings (review of PR #87):** every eval 1-hop question is itself an instance of a T pattern (250/250, with the captured entity equal to the gold topic; 40 2-hop and 57 3-hop questions also match a pattern, all with the wrong entity). A 1-hop step that restates its question is therefore covered by construction, so the 1-hop gain measures that the compiler now parses MetaQA's own question wordings, not generalisation to new phrasing. exp-047's fresh sample shares the same 161 wordings and cannot test that either.
 - Both fixes are post-hoc and owner-requested; exp-039 strict stays the headline.
 - A fix only reaches items whose decomposition failed to compile for an unparsed step; items lost to
   `type_mismatch`, execution failures or wrong answers are out of reach by design.
