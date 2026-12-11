@@ -28,7 +28,7 @@
      `datasets/MetaQA/{hop}-hop/ntm/qa_test.txt`, sha256 `c12821d7...` / `2dc3dfd4...` / `49ab9984...`
      (`configs/metaqa_eval_set_ntm250.json`, which records the full hashes).
    - Why it is accepted: (a) the same repository's three vanilla `qa_test.txt` are **byte-identical** to the pinned
-     mirror's (sha256 `c57e9c2c...` / `b1c4f1ad...` / `f4c2a801...`); (b) a second, independent public repository
+     mirror's (sha256 `c57e9c2c...` / `b1c4f1ad...` / `f4c2a801...`); (b) a second public repository
      (`daniel-x-guo/COMP9444-Group-Project`) holds byte-identical ntm files (same git blob sha); (c) the alignment the
      README states holds on every line (below).
    - **Alignment: yes, line for line.** The NTM files have the vanilla line counts (9,947 / 14,872 / 14,274), and on
