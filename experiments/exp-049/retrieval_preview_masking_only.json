@@ -1,0 +1,52 @@
+{
+ "k": 3,
+ "masking_only": true,
+ "sets": {
+  "ntm": {
+   "1": {
+    "n": 250,
+    "masked_query_equals_a_pool_masked": {
+     "vanilla": 0,
+     "prime": 1
+    }
+   },
+   "2": {
+    "n": 250,
+    "masked_query_equals_a_pool_masked": {
+     "vanilla": 0,
+     "prime": 0
+    }
+   },
+   "3": {
+    "n": 250,
+    "masked_query_equals_a_pool_masked": {
+     "vanilla": 1,
+     "prime": 1
+    }
+   }
+  },
+  "van": {
+   "1": {
+    "n": 250,
+    "masked_query_equals_a_pool_masked": {
+     "vanilla": 2,
+     "prime": 1
+    }
+   },
+   "2": {
+    "n": 250,
+    "masked_query_equals_a_pool_masked": {
+     "vanilla": 1,
+     "prime": 0
+    }
+   },
+   "3": {
+    "n": 250,
+    "masked_query_equals_a_pool_masked": {
+     "vanilla": 3,
+     "prime": 1
+    }
+   }
+  }
+ }
+}

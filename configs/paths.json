@@ -44,6 +44,7 @@
     "few_shot_router": "few_shot/few_shot_router.json",
     "few_shot_router_masked": "few_shot/few_shot_router_masked.json",
     "few_shot_decompositions": "few_shot/few_shot_decompositions.json",
+    "few_shot_decompositions_ntm_train": "../thesis-qav2-data/metaqa/pool_ntm_train/few_shot_decompositions_ntm_train.json",
     "router_models_dir": "components/router/models",
     "decomposer_models_dir": "components/decomposer/models"
   }

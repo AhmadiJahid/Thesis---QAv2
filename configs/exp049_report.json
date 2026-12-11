@@ -1,0 +1,117 @@
+{
+  "_note": "Config for scripts/exp049_report.py (exp-049, ADR 0055), fixed before any pool' decode. Scoring = metaqa_arm_report.score_arm (EM = exact answer set; a failed row scores 0); cells = exp043_report.cell (seeded percentile bootstrap, 10,000 resamples, seed 42). Stages: raw (strict compile-execute of the decode), repaired (+ exp-043's frozen repair), exp046_r (repaired + exp-046's frozen R), each produced by experiments/exp-049/run.sh exactly as exp-048's run.sh produced them. PRIMARY (ADR 0055 item 6): for each stage x hop, exact two-sided McNemar on EM, NTM+pool' (arm ntm_<stage>) vs exp-048's NTM arm of the same stage (baseline ntm_<stage>, the stored exp-048 per-item dumps), paired on the same 250 NTM items; Holm over the 9 tests at alpha. SECONDARY (descriptive, uncorrected): the vanilla check (van_<stage> = eval250 + pool' vs the stored exp-039 / exp-043 / exp-046 A+R arm of the same stage), the wording strata of exp-048, and the share of exp-048's paraphrase gap closed.",
+  "seed": 42,
+  "hops": [
+    1,
+    2,
+    3
+  ],
+  "answer_separator": "|",
+  "analysis_subdir": "analysis",
+  "bootstrap_iterations": 10000,
+  "alpha": 0.05,
+  "expected_items": 750,
+  "stages": [
+    "raw",
+    "repaired",
+    "exp046_r"
+  ],
+  "sets": {
+    "ntm": {
+      "questions_template_key": "metaqa_ntm250_questions_template",
+      "answers_template_key": "metaqa_ntm250_answers_template"
+    },
+    "van": {
+      "questions_template_key": "metaqa_eval250_questions_template",
+      "answers_template_key": "metaqa_eval250_answers_template"
+    }
+  },
+  "_baselines_note": "The stored per-item dumps each pool' arm is paired with, copied (never linked) into runs/exp-049/baseline/<name>/analysis by run.sh baseline_inputs. The report refuses unless each file's sha256 after CRLF->LF equals the pin AND the per-hop EM counts it scores equal the committed metrics at 'metrics'/'path'. ntm_*: exp-048's NTM arms (pins recorded 2026-12-11 from contabo ~/thesis-exp046/exp048/runs/exp-048/<stage>/ce/analysis, before any pool' decode). van_*: the eval250 arms exp-048 already pinned (configs/exp048_report.json vanilla_arms, tested equal).",
+  "baselines": {
+    "ntm_raw": {
+      "source": "exp-048 raw (contabo: ~/thesis-exp046/exp048/runs/exp-048/raw/ce/analysis)",
+      "metrics": "experiments/exp-048/metrics.json",
+      "path": [
+        "per_arm",
+        "raw"
+      ],
+      "analysis_sha256_lf": {
+        "success.json": "a001c69e308303a821de104a3856bed871d5bdf269b92520ee3ee35f8764c44b",
+        "compile_fail.json": "2848cecd2a4e85863085cabd1b5bac3d1cea2069c3a2f4fa81068b584f6a1ce9",
+        "exec_fail.json": "1a1f0aa89469ff44c4336ba8dad8fc291f47c7381ccc5dec0e653984f22eed8a"
+      }
+    },
+    "ntm_repaired": {
+      "source": "exp-048 repaired (contabo: ~/thesis-exp046/exp048/runs/exp-048/repaired/ce/analysis)",
+      "metrics": "experiments/exp-048/metrics.json",
+      "path": [
+        "per_arm",
+        "repaired"
+      ],
+      "analysis_sha256_lf": {
+        "success.json": "128dbec3b7459d912f984f2842fd9d126cc9cf0694c2cf97c4d466f2cade2ec3",
+        "compile_fail.json": "19cd9e8f8315af0bc2f507f6fbfd0ebecda10a964f9872ddad60caf9a5f91c37",
+        "exec_fail.json": "cfcb80e578d526bb926a16f539e9ca255db911da2319a493c00aa8d655f09ae5"
+      }
+    },
+    "ntm_exp046_r": {
+      "source": "exp-048 exp046_r (contabo: ~/thesis-exp046/exp048/runs/exp-048/exp046_r/ce/analysis)",
+      "metrics": "experiments/exp-048/metrics.json",
+      "path": [
+        "per_arm",
+        "exp046_r"
+      ],
+      "analysis_sha256_lf": {
+        "success.json": "5f01ab25151db1f86132e3214c7aac081b4357213604840fa1d7bc1c82a385b1",
+        "compile_fail.json": "5a44a0f69963e35c912eb47a97ee2aaedeaca3f9ceb8f59035f3031371e5ec7b",
+        "exec_fail.json": "d279d0960341711dcf0db01c0a36b4510d25725a4e3e37f8d67b9317fe34cd54"
+      }
+    },
+    "van_raw": {
+      "source": "exp-039 qwen_prompted strict compile-execute (stored; the exp-043 BEFORE input; on contabo: ~/thesis-exp046/Thesis---QAv2/runs/exp-046/inputs/stored/exp039_qwen_prompted_ce) (exp-048 copy: ~/thesis-exp046/exp048/runs/exp-048/vanilla/raw/analysis)",
+      "metrics": "experiments/exp-043/metrics.json",
+      "path": [
+        "per_arm",
+        "qwen_prompted",
+        "before",
+        "all"
+      ],
+      "analysis_sha256_lf": {
+        "success.json": "904bc43856690be517a794a73cdfa724fbd71623f40c3a5785dd477f684d8935",
+        "compile_fail.json": "b747b4cda9afa5760b8330858600d3f2d26fe0d309c929491570ccabbcdac9ab",
+        "exec_fail.json": "0fdc2dd04dc8e12549776a38a9d3e2ce06ec606ced481860fd5fe48d89cdddb9"
+      }
+    },
+    "van_repaired": {
+      "source": "exp-043 qwen_prompted AFTER = exp-046 input A (stored; contabo: .../runs/exp-046/inputs/stored/A_ce) (exp-048 copy: ~/thesis-exp046/exp048/runs/exp-048/vanilla/repaired/analysis)",
+      "metrics": "experiments/exp-043/metrics.json",
+      "path": [
+        "per_arm",
+        "qwen_prompted",
+        "after",
+        "all"
+      ],
+      "analysis_sha256_lf": {
+        "success.json": "3cd373b0989eac498d28f9cc54ed16c084a9503891ddfd09068a5fd239ff8a84",
+        "compile_fail.json": "f93500d0ebc98a716cb5ed56d5add6038421a773938ef8dda87e6f1c90c93951",
+        "exec_fail.json": "332b491f67c4d312366328b0a26c5236048b6ed0cdbb08523524513fff09b986"
+      }
+    },
+    "van_exp046_r": {
+      "source": "exp-046 arm A+R (contabo: .../runs/exp-046/arms/A+R) (exp-048 copy: ~/thesis-exp046/exp048/runs/exp-048/vanilla/exp046_r/analysis)",
+      "metrics": "experiments/exp-046/metrics.json",
+      "path": [
+        "per_arm",
+        "A+R",
+        "all"
+      ],
+      "analysis_sha256_lf": {
+        "success.json": "703e33cea2229359cf260482a82d9fb82b58fc667ec6dadbcc34cc527f601238",
+        "compile_fail.json": "5348ed3265a14dd339322324f042085265549c03011114c4a35d5ae288e0a160",
+        "exec_fail.json": "9d80840cdfe423d5c9b00a5872a0571209b23e9c59f482e42f01f3b58bcc457d"
+      }
+    }
+  },
+  "strata_file": "experiments/exp-048/wording_strata.json",
+  "paths_config": "paths.json"
+}
