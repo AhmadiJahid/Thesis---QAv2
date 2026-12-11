@@ -1,0 +1,24 @@
+{
+  "_note": "exp-050 (ADR 0056): how scripts/exp050_build_r2.py builds R2 = exp-046's relation classifier R rebuilt with ONE change: the training lines are doubled by their MetaQA NTM versions (the same 1-hop TRAIN line in its NTM wording, same KB-derived label by line alignment). Everything else is read from exp-046's own build config (base_config: encoder and revision, masking, logistic head C / max_iter, seed, held-out fraction, group folds, entity matcher) and exp-046's frozen R config (entity_choice, fixed here rather than re-chosen, so the head is the only thing that differs). Eval-set question files are read only to drop train lines whose text equals an eval question (vanilla eval250 as exp-046 did, plus the exp-048 NTM 750, each checked against both the vanilla and the NTM text of a line); no eval answer, decomposition or decode is read.",
+  "seed": 42,
+  "base_config": "exp046_step_models.json",
+  "r_classifier_config": "metaqa_relation_classifier_exp046.json",
+  "r_build_summary": "experiments/exp-046/train_build_summary.json",
+  "vanilla_train_sha256": "bd2ab48b2672232785f7ed2983c892f41f2afe4f5ff4cb0e5f80e29e99b46d44",
+  "ntm_train": {
+    "file": "metaqa/ntm_mirror/1-hop/ntm/qa_train.txt",
+    "sha256": "ae5afd9bf6b7907f51951fb88e079b9287839a76ea13fa0a34b056893f38525a",
+    "lines": 96106,
+    "_note": "Relative to data_root. The 1-hop NTM train split from the pinned third-party commit exp-048 / exp-049 used (000Justin000/agnav @ 193d31cc; configs/metaqa_pool_ntm_train.json ntm_train.1, tested equal). Line-aligned with the vanilla train file (verified on every line in exp-049 and re-checked by the builder)."
+  },
+  "recipe_reproduction_tolerance": 0.0001,
+  "_recipe_reproduction_note": "Before R2 is built, exp-046's R head is retrained from the reproduced vanilla rows (their jsonl must hash to exp-046's labels_sha256) and compared with the frozen head: classes must be equal and every coefficient / intercept within this absolute tolerance. Not bit-exact by design: exp-046 embedded the training texts in a different batch order (its grouped CV ran first), and the encoder's padded batches differ in the last float bits; the first contabo run measured max |diff| 6.1e-06 (coef) and 3.5e-06 (intercept).",
+  "exclude_eval_question_keys": ["metaqa_eval250_questions_template", "metaqa_ntm250_questions_template"],
+  "exclude_eval_hops": [1, 2, 3],
+  "ntm_eval_manifest": "experiments/exp-048/eval_set_manifest.json",
+  "version": "exp050-r2-v1",
+  "head_out": "experiments/exp-050/relation_head_r2.json",
+  "config_out": "configs/metaqa_relation_classifier_exp050.json",
+  "summary_out": "experiments/exp-050/train_build_summary.json",
+  "paths_config": "paths.json"
+}
