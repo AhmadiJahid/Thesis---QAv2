@@ -1,0 +1,40 @@
+{
+  "_note": "exp-046 (ADR 0052): how scripts/exp046_build_step_models.py derives T (step templates) and R (relation classifier) from MetaQA TRAIN 1-hop questions only. Labels are KB-derived with the gold-path logic of scripts/metaqa_gold_path_check.py (PathOracle, the bracketed topic entity, keep_topic convention, exactly 1 edge). The eval-set question files are read only to drop train lines whose text equals an eval question (the count is reported); no eval answer, decomposition or decode is read.",
+  "seed": 42,
+  "paths_config": "paths.json",
+  "kb_key": "metaqa_kb",
+  "train_file": "metaqa/vanilla_mirror/1-hop/vanilla/qa_train.txt",
+  "_train_file_note": "Relative to data_root. The vanilla 1-hop train split of the mirror revision exp-039 pinned (f8385409...; configs/metaqa_eval_set.json). Its sha256 is recorded in the build summary.",
+  "exclude_eval_question_keys": ["metaqa_eval250_questions_template"],
+  "exclude_eval_hops": [1, 2, 3],
+  "heldout_fraction": 0.1,
+  "_heldout_note": "random.Random(seed) draws this fraction of train line indices as the held-out slice; T and R are built on the rest and measured on it.",
+  "templates": {
+    "min_support": 5,
+    "min_purity": 0.8,
+    "_note": "A masked wording pattern becomes a template when at least min_support unambiguous build-split questions carry it and its majority label covers at least min_purity of them.",
+    "out": "configs/metaqa_step_templates_exp046.json"
+  },
+  "classifier": {
+    "encoder": {
+      "model_id": "intfloat/e5-small-v2",
+      "revision": "ffb93f3bd4047442299a41ebb6fa998a38507c52",
+      "prefix": "query: ",
+      "pooling": "mean",
+      "normalize": true,
+      "max_length": 64
+    },
+    "masking_config": "masking.json",
+    "_placeholders_note": "fwd (the step names a movie) masks with masking.json movie_placeholder; rev (the step names any other KB value) with person_placeholder - the repo masker has only these two.",
+    "logreg_C": 10.0,
+    "logreg_max_iter": 5000,
+    "group_folds": 5,
+    "min_entity_len": 2,
+    "max_candidates": 8,
+    "entity_choices": ["longest_admissible", "joint_max_prob"],
+    "_entity_choice_note": "Both are measured end to end on the held-out train slice; the one with the higher held-out accuracy (ties: longest_admissible) is written to the classifier config before the freeze.",
+    "head_out": "experiments/exp-046/relation_head.json",
+    "config_out": "configs/metaqa_relation_classifier_exp046.json"
+  },
+  "summary_out": "experiments/exp-046/train_build_summary.json"
+}

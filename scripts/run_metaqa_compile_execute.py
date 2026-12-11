@@ -100,6 +100,7 @@ from evaluate_decompositions import compile_strict, evaluate_decomposition_rate 
 from kg import build_metaqa_kg  # noqa: E402
 from run_artifacts import now_iso, write_run_artifacts  # noqa: E402
 from metaqa_entity_normaliser import load_normaliser  # noqa: E402
+from metaqa_step_fallback import load_step_fallback  # noqa: E402
 from run_config import load_config, load_paths, optional, require, resolve_path, runs_path  # noqa: E402
 from run_decomposer import sha256_file  # noqa: E402
 from seeding import set_global_seed  # noqa: E402
@@ -363,6 +364,13 @@ def _parse_args() -> argparse.Namespace:
     )
     p.add_argument("--seed", type=int, default=None)
     p.add_argument(
+        "--kg-eval-config",
+        default=None,
+        help="exp-046: use this kg-eval config instead of the one --config names (so one "
+        "eval-set config serves every compile variant, e.g. configs/metaqa_kg_eval_t.json). "
+        "Recorded in the snapshot as kg_eval_config_path.",
+    )
+    p.add_argument(
         "--allow-unpinned-eval-set",
         action="store_true",
         help="Permit a run in which some processed questions have no MetaQA gold answer. "
@@ -382,7 +390,7 @@ def main() -> None:
 
     # The two composed configs. Every methodology knob is read from them, so the wrapper
     # cannot disagree with the script it wraps about what a number means.
-    kg_cfg = load_config(require(cfg, "kg_eval_config"))
+    kg_cfg = load_config(args.kg_eval_config or require(cfg, "kg_eval_config"))
     acc_cfg = load_config(require(cfg, "answer_accuracy_config"))
 
     seed = args.seed if args.seed is not None else int(require(cfg, "seed"))
@@ -422,6 +430,26 @@ def main() -> None:
     if normaliser is not None:
         print(f"Entity normaliser ON: {ent_cfg.get('_config_path')} rules {normaliser.rule_ids}")
 
+    # exp-046 (ADR 0052): step fallbacks (T = train-derived templates, R = relation classifier)
+    # only when the kg-eval config names them; every earlier config lacks both keys.
+    t_cfg_name = optional(kg_cfg, "step_templates_config")
+    r_cfg_name = optional(kg_cfg, "relation_classifier_config")
+    t_cfg = load_config(t_cfg_name) if t_cfg_name else None
+    r_cfg = load_config(r_cfg_name) if r_cfg_name else None
+    step_fallback = load_step_fallback(t_cfg, r_cfg)
+    encoder_size = None
+    if step_fallback is not None:
+        print(f"Step fallback ON: templates={t_cfg_name} classifier={r_cfg_name}")
+        if step_fallback.classifier is not None:
+            # The encoder is loaded up front so its size is printed and asserted (8e9 default
+            # ceiling, configs/model_limits.json) before any item is compiled.
+            from model_size import assert_within_ceiling, load_limits
+
+            enc = step_fallback.classifier.encoder
+            encoder_size = assert_within_ceiling(
+                enc.model, component="retrieval", model_id=step_fallback.classifier.encoder_spec["model_id"],
+                limits=load_limits())
+
     # ---- half 1: compile + execute (the existing path, called, not reimplemented)
     print(f"Compiling and executing decompositions in {args.predictions} ...")
     rate = evaluate_decomposition_rate(
@@ -434,6 +462,7 @@ def main() -> None:
         exclude_topic=bool(require(kg_cfg, "exclude_topic_after_first_step")),
         strict=compile_strict(kg_cfg),
         entity_normaliser=normaliser,
+        step_fallback=step_fallback,
     )
     coverage = rate.as_dict()
 
@@ -696,6 +725,18 @@ def main() -> None:
             "path": ent_cfg.get("_config_path"),
             "sha256": sha256_file(Path(ent_cfg["_config_path"])),
             "rules": normaliser.rule_ids,
+        }
+    if step_fallback is not None:  # only when on, so earlier snapshots keep their schema
+        snapshot["step_fallback"] = {
+            "templates_config": None if t_cfg is None else {
+                "path": t_cfg.get("_config_path"), "sha256": sha256_file(Path(t_cfg["_config_path"])),
+                "version": t_cfg.get("version"), "n_templates": len(t_cfg["templates"])},
+            "classifier_config": None if r_cfg is None else {
+                "path": r_cfg.get("_config_path"), "sha256": sha256_file(Path(r_cfg["_config_path"])),
+                "head_path": str(step_fallback.classifier.head_path),
+                "head_sha256": step_fallback.classifier.head_sha256,
+                "encoder": step_fallback.classifier.encoder_spec,
+                "encoder_model_size": encoder_size},
         }
 
     write_run_artifacts(
