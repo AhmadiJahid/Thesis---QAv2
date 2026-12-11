@@ -1,0 +1,24 @@
+{
+  "_note": "exp-045 (ADR 0051): the entity-string normaliser of scripts/metaqa_entity_normaliser.py, read only when a kg-eval config names it (configs/metaqa_kg_eval_entnorm.json). FROZEN: written from exp-043 dev-split items only (experiments/exp-043/dev_split.json, 83/hop; the items each rule came from are listed per rule), at the commit ADR 0051 records; it is not edited after a held-out number has been seen. It reads no gold answer and no question: only the entity string a compiled step names, the step's relation, the KB side, and kb.txt's own spellings. A lookup that resolves exactly as before is never changed (tags_lowercase can only change a value that is not lowercase, and every has_tags object in kb.txt is lowercase).",
+  "version": "exp045-v1",
+  "rules": [
+    {
+      "id": "tags_lowercase",
+      "_what": "A value looked up for has_tags is lowercased before the exact lookup.",
+      "_dev_items": "1-hop dev lines 213, 218, 221, 223, 224 (qwen_prompted after exp-043 repair: 'What movies are about Laurence Olivier / Raquel Welch / Google / Giovanni Ribisi / Ulu Grosbard?' -> empty_result or entity_not_in_kb); 1-hop dev line 216 (mistral_prompted after: '... about Timothy Hutton?'); 1-hop dev line 224 (qwen_prompted before)."
+    },
+    {
+      "id": "strip_type_prefix",
+      "_what": "A leading type phrase is removed when the string as written is no KB entity.",
+      "prefixes": [
+        "the novel"
+      ],
+      "_dev_items": "3-hop dev line 5 (qwen_prompted before and after: 'Who wrote the novel Child of God?' -> entity_not_in_kb 'the novel Child of God'). No other type phrase (quotes, 'the video game', 'the documentary', 'the TV series') occurs in a dev item's failed lookup in any exp-043 arm, so none is listed (ADR 0051 freeze rule)."
+    },
+    {
+      "id": "casefold_unique",
+      "_what": "A string (or its prefix-stripped form) that matches no KB entity exactly is matched ignoring case when exactly one KB entity has that case-folded spelling.",
+      "_dev_items": "2-hop dev line 216 (mistral_ft after: entity_not_in_kb 'the night of the hunter'; KB 'The Night of the Hunter')."
+    }
+  ]
+}

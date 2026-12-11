@@ -1,0 +1,45 @@
+{
+ "pool": "few_shot/few_shot_decompositions.json",
+ "pool_sha256": "78441a667ac340ee4d11540913e3cad0f8b2ea4a6b65849b3acc9e251d6c737f",
+ "pool_questions": 89,
+ "pool_questions_in_metaqa_train": 89,
+ "overlap_with_eval250": 0,
+ "eval250_questions": 750,
+ "overlap_with_vanilla_test": 0,
+ "vanilla_test_questions": 39093,
+ "per_hop": {
+  "1hop": {
+   "exemplars": 27,
+   "in_metaqa_train": 27,
+   "single_step_decompositions": 27
+  },
+  "2hop": {
+   "exemplars": 31,
+   "in_metaqa_train": 31,
+   "single_step_decompositions": 0
+  },
+  "3hop": {
+   "exemplars": 31,
+   "in_metaqa_train": 31,
+   "single_step_decompositions": 0
+  }
+ },
+ "files": {
+  "1hop": {
+   "qa_train_sha256": "bd2ab48b2672232785f7ed2983c892f41f2afe4f5ff4cb0e5f80e29e99b46d44",
+   "qa_test_sha256": "c57e9c2c4c05e5eec4503460042c09bfa3e80ea1a5ecaf361c92dd81d6c7bece",
+   "eval250_sha256": "4941970e33f918db89c8a85e8aeb5b0db5722b01550bece2f3e1bbf352eb6193"
+  },
+  "2hop": {
+   "qa_train_sha256": "f141e24f4d04aac7b32a9c6820ca9806bb49cabb2ca213066b992ed4f1fafeae",
+   "qa_test_sha256": "b1c4f1ad77f34a27e0e5a13c08b436c6f4c9a49dccd8d43639a569ee5cd906a1",
+   "eval250_sha256": "e6903d3f7257be4a65222871d38dba340b06452dcbf9c4b9011343034fc475c6"
+  },
+  "3hop": {
+   "qa_train_sha256": "5760a90c36e242b5be1304dd80a46c4c3a84f3d35ffb083276096248af144f62",
+   "qa_test_sha256": "f4c2a801f864e80e809655a20b4b8c9904f4a2885a7f23850b2fabd8d38a6540",
+   "eval250_sha256": "1434a663729498b01c3fd51d7e50a0600f4ffba91f28099bc34b9347a2024eb4"
+  }
+ },
+ "mirror": "https://huggingface.co/datasets/camazlucas/MetaQA @ f83854092893610686ab19f2038c039afa9bc643"
+}

@@ -1,0 +1,55 @@
+{
+ "experiment": "exp-045",
+ "adr": "0051",
+ "seed": 42,
+ "frozen_commit": "the commit that adds ADR 0051 (recorded in experiments/log.md and notes after it exists)",
+ "evaluation_set": "exp-039 MetaQA eval250 (750 = 250/hop; experiments/exp-039/eval_set_manifest.json)",
+ "dev_split": "experiments/exp-043/dev_split.json (83/hop dev, 167/hop held-out)",
+ "arms": {
+  "A": {
+   "what": "exp-043 qwen_prompted AFTER repair, stored strict compile-execute (not recomputed)",
+   "predictions_sha256": "7b1eb053940f708089f8be6f61b5c2e3c5c505a06bd0ede32244415c6837f4bd",
+   "exp039_decode_sha256": "e822c8e8ea3c6f28fca35ffd2c30de7e1f535455e783692abe4bff7a4121016a",
+   "compile_execute_config": "configs/metaqa_compile_execute_eval250.json"
+  },
+  "B": {
+   "what": "A's repaired predictions + frozen entity normaliser",
+   "compile_execute_config": "configs/metaqa_compile_execute_eval250_entnorm.json"
+  },
+  "C": {
+   "what": "Qwen3.5-9B 4-bit re-decode with prompt variant single_lookup_v1, then exp-043's frozen repair, strict",
+   "decode": "components/decomposer/run_decomposer.py --model qwen3_5_9b --config decomposer_metaqa_eval250_single_lookup.json --seed 42 --quantization 4bit",
+   "repair": "scripts/exp043_repair_predictions.py (rules frozen at 0025a429d3fefd7fef6f6cc3ff7631f6c03f4549)",
+   "compile_execute_config": "configs/metaqa_compile_execute_eval250.json"
+  },
+  "D": {
+   "what": "C's repaired predictions + frozen entity normaliser",
+   "compile_execute_config": "configs/metaqa_compile_execute_eval250_entnorm.json"
+  }
+ },
+ "exp039_qwen_prompted_reference": {
+  "launch_commit": "e6fd804a60ba69887e8aee5435cdbff84985fcd0",
+  "guided": false,
+  "prompt_file": "prompt_unguided.md",
+  "prompt_sha256": "473221aaa3f24d2a63882a32445e6c3ebfcbd98eb40d7a6649490103172ff1fe",
+  "prompt_hop_count": null,
+  "few_shot": "similarity, k=3, e5-small-v2 over KB-masked few_shot/few_shot_decompositions.json",
+  "generation": {
+   "max_new_tokens": 256,
+   "do_sample": false
+  }
+ },
+ "files_sha256_lf": {
+  "configs/decomposer_metaqa_eval250_single_lookup.json": "9f35df155058981ddb4e3153c086ffae8bd986408526a30d76079adf30de6f63",
+  "components/decomposer/models/qwen3_5_9b/prompt_unguided_single_lookup.md": "6bf2b02630a73f9e927ad71b2b6742ca796e2e53a5b33cf067e85df90cb98165",
+  "configs/metaqa_entity_normaliser.json": "261c7aad638d250974cc8aa6278e55336ccc1188c8e3af9c5ef5564e952fd0a0",
+  "configs/metaqa_kg_eval_entnorm.json": "34c1598d26e729e05c254bc8fb57211a7b7cfc29314a51f24ea3a6bffcaf65a1",
+  "configs/metaqa_compile_execute_eval250_entnorm.json": "c685731c7d955655066b9f82d76b6dec8822952c4fc6e7016593641f9fee9957",
+  "few_shot/few_shot_decompositions.json": "ab5ab00a00f97e0dedd121b658ba7614f2991a1e57bc1a53b39ed7293da89baa"
+ },
+ "families": {
+  "primary": "exact McNemar on EM, B/C/D vs A x hops 1,2,3 = 9 tests, Holm (ADR 0036)",
+  "secondary": "same 3 comparisons pooled over 750 items, Holm m=3",
+  "bootstrap": "percentile, 10,000 resamples, seed 42 (configs/metaqa_arm_report.json)"
+ }
+}
