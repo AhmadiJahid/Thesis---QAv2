@@ -152,6 +152,14 @@ alpha stay as above. The decode is untouched (it runs from f25c693; no file it r
   head, after merging main: exp-046 refactored the compiler, with flag off byte-identical on four
   stored eval250 runs (ADR 0052 item 3), so the raw / repaired / repaired_norm arms are computed by
   the same compiler behaviour as on eval250.
+- **Disclosure (contabo plumbing check, 2026-12-11, at 7a1ec55).** `run.sh eval_set` was run on contabo
+  (the drawn set equals the committed manifest; overlap 0). `run.sh ce_exp046` was run once and refused
+  as designed (freeze check passed, then exit 2: no `repaired` arm yet). The T, R and TR compile-execute
+  was run on a 4-item fixture into the gitignored `runs/exp-047-scratch/fixture/`: the first four fresh
+  1-hop questions, with decompositions written for the check (two restating the question, two a wording
+  no compiler parses), `--allow-unpinned-eval-set`, not an arm. Only the run status and the step-fallback
+  counters were read (T: 2 template steps; R: 4 classifier steps, encoder 33,360,000 parameters asserted,
+  head sha256 b0c301d2...; TR: 2 + 2); no EM or answer was read. No decode, no oracle.
 
 ## Consequences
 
