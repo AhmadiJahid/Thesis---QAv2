@@ -1,0 +1,44 @@
+{
+  "_note": "Config for scripts/build_metaqa_ntm_pool.py (exp-049, ADR 0055): pool' = the decomposer's 89-item MetaQA few-shot pool (few_shot/few_shot_decompositions.json, MetaQA TRAIN questions: experiments/exp-045/exemplar_provenance.json) with each question replaced by the NTM wording of the SAME train line and the gold decomposition unchanged. Vanilla train = the pinned mirror revision exp-039 and exp-045 used (sha256 as in scripts/exp045_exemplar_check.py). NTM train = the same pinned third-party commit exp-048 took qa_test.txt from (configs/metaqa_eval_set_ntm250.json, paraphrase.source); that commit's vanilla qa_train.txt files are byte-identical to the mirror's (checked 2026-12-11). pool' is written to the data folder, never into git; output_sha256 pins it.",
+  "pool_key": "few_shot_decompositions",
+  "pool_sha256_lf": "ab5ab00a00f97e0dedd121b658ba7614f2991a1e57bc1a53b39ed7293da89baa",
+  "output_pool_key": "few_shot_decompositions_ntm_train",
+  "output_sha256": "d48b04bc10c31381e7a4dbef542cc8386837c5aaebbcedf0ca45215f354628b8",
+  "vanilla_dir_key": "metaqa_vanilla_dir",
+  "ntm_dir_key": "metaqa_ntm_dir",
+  "vanilla_train": {
+    "1": {
+      "sha256": "bd2ab48b2672232785f7ed2983c892f41f2afe4f5ff4cb0e5f80e29e99b46d44",
+      "lines": 96106
+    },
+    "2": {
+      "sha256": "f141e24f4d04aac7b32a9c6820ca9806bb49cabb2ca213066b992ed4f1fafeae",
+      "lines": 118980
+    },
+    "3": {
+      "sha256": "5760a90c36e242b5be1304dd80a46c4c3a84f3d35ffb083276096248af144f62",
+      "lines": 114196
+    }
+  },
+  "ntm_train": {
+    "1": {
+      "sha256": "ae5afd9bf6b7907f51951fb88e079b9287839a76ea13fa0a34b056893f38525a",
+      "lines": 96106
+    },
+    "2": {
+      "sha256": "0da96f088d9388763ccff85bd5cdfb1a5a640c12fa040d39d07c6c5ce6513031",
+      "lines": 118980
+    },
+    "3": {
+      "sha256": "15fe3a025cb8a45ba68aa2d1eb27375d1f132fa4c94d4f32494b1a264b9ec42d",
+      "lines": 114196
+    }
+  },
+  "ntm_source": {
+    "url": "https://github.com/000Justin000/agnav",
+    "revision": "193d31cc33a4e2b99d9980cd122fec52ffc27213",
+    "path": "datasets/MetaQA/{hop}-hop/ntm/qa_train.txt",
+    "raw_url_template": "https://raw.githubusercontent.com/000Justin000/agnav/193d31cc33a4e2b99d9980cd122fec52ffc27213/datasets/MetaQA/{hop}-hop/ntm/qa_train.txt"
+  },
+  "paths_config": "paths.json"
+}

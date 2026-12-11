@@ -1,0 +1,31 @@
+{
+ "pool_prime": {
+  "path_key": "few_shot_decompositions_ntm_train",
+  "sha256": "d48b04bc10c31381e7a4dbef542cc8386837c5aaebbcedf0ca45215f354628b8",
+  "questions": 89,
+  "same_items_and_decompositions_as_vanilla_pool": true,
+  "distinct_normalised_questions": 89,
+  "equal_to_vanilla_pool_question_normalised": 22
+ },
+ "vanilla_pool": {
+  "path_key": "few_shot_decompositions",
+  "sha256_lf": "ab5ab00a00f97e0dedd121b658ba7614f2991a1e57bc1a53b39ed7293da89baa",
+  "questions": 89
+ },
+ "eval_sets": {
+  "ntm_manifest": "experiments/exp-048/eval_set_manifest.json",
+  "eval250_manifest": "experiments/exp-039/eval_set_manifest.json",
+  "ntm_questions": 750,
+  "eval250_questions": 750
+ },
+ "overlap": {
+  "pool_prime_vs_ntm750": 0,
+  "pool_prime_vs_eval250": 0,
+  "vanilla_pool_vs_ntm750": 0,
+  "vanilla_pool_vs_eval250": 0
+ },
+ "reported_not_asserted": {
+  "pool_prime_vs_full_vanilla_test": 0,
+  "pool_prime_vs_full_ntm_test": 0
+ }
+}
