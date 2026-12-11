@@ -8,8 +8,8 @@ of `experiments/log.md`. In short: on the same 750 eval250 items reworded by Met
 a wording no train question uses), the raw pipeline loses 164 EM items net (0.643 -> 0.424; the oracle is unchanged).
 Under the pre-declared Holm family (12 tests) the repair replicates at all three hops and exp-046 R (= TR) replicates
 at all three hops with larger gains than on eval250 (+33/+32/+23 vs +14/+2/+1); the normaliser (+3 at 1 hop) and
-exp-046 T (+1 at 1 hop, eval250 +8) are same sign, not significant; the normaliser at 3 hops is zero. T's gain was
-template memorisation; R's classifier generalises and shrinks the paraphrase gap to 117 items (0.877 -> 0.721).
+exp-046 T (+1 at 1 hop, eval250 +8) are same sign, not significant; the normaliser at 3 hops is zero. This is consistent with T's
+eval250 gain being template memorisation; R's classifier generalises and shrinks the paraphrase gap to 117 items (0.877 -> 0.721).
 
 | arm | what (NTM set) | eval250 analogue |
 |---|---|---|

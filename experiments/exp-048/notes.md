@@ -80,7 +80,7 @@ against their sha256 pins and the committed eval250 counts):
 
 | arm | 1-hop NTM vs vanilla | 2-hop | 3-hop | all | NTM-only:vanilla-only (all) |
 |---|---|---|---|---|---|
-| raw (pre-declared) | 0.308 vs 0.488 (-45) | 0.372 vs 0.628 (-64) | 0.592 vs 0.812 (-55) | 0.424 vs 0.643 (-164) | 23:187, p 4.0e-33 |
+| raw (pre-declared) | 0.308 vs 0.488 (-45) | 0.372 vs 0.628 (-64) | 0.592 vs 0.812 (-55) | 0.424 vs 0.643 (-164) | 23:187, p 3.9e-33 |
 | repaired | 0.560 vs 0.784 (-56) | 0.584 vs 0.856 (-68) | 0.668 vs 0.924 (-64) | 0.604 vs 0.855 (-188) | 25:213 |
 | repaired_norm | 0.572 vs 0.812 | 0.584 vs 0.856 | 0.668 vs 0.928 | 0.608 vs 0.865 (-193) | 23:216 |
 | exp046_t | 0.564 vs 0.816 | 0.584 vs 0.856 | 0.668 vs 0.924 | 0.605 vs 0.865 (-195) | 22:217 |
@@ -119,12 +119,12 @@ Per-hop strata: `metrics.tables.md`.
   items on NTM than on vanilla.
 - **T's template gain essentially vanishes on new wording.** +8 -> +1 at 1 hop, and 0 in the new-wording stratum.
   T's fallback compiled 1 step in 1 item on NTM (`runs/exp-048/exp046_t/ce/metaqa_e2e_metrics.json`,
-  `step_fallback`), against 9 steps on eval250 (exp-046 row). ADR 0054 item 9b allowed that the decoder might rewrite a
+  `step_fallback`), against 9 steps on eval250 (`experiments/exp-046/metrics.json`, per_arm A+T, step_fallback). ADR 0054 item 9b allowed that the decoder might rewrite a
   paraphrased question back into a train step wording, which would keep T's coverage; it largely does not. This
-  confirms the exp-046 review's caveat: T's eval250 gain was template memorisation of MetaQA's own wordings.
+  is consistent with the exp-046 review's caveat that T's eval250 gain was template memorisation of MetaQA's own wordings.
 - **R's learned relation classifier generalises, and its gain grows on paraphrases**: +33 / +32 / +23 vs +14 / +2 / +1
   on eval250, 86 of its 88 pooled gains in the new-wording stratum. It compiled 152 more items than repaired
-  (709 vs 557) with 188 classifier steps, 88 of them becoming EM (`runs/exp-048/exp046_r/ce/metaqa_e2e_metrics.json`).
+  (709 vs 557) with 188 classifier steps in 152 items, 88 of those items becoming EM (`runs/exp-048/exp046_r/ce/metaqa_e2e_metrics.json`).
   The compile failure it removes is `cannot_infer_relation` (repaired 124 items -> R 3).
 - **R recovers part of the paraphrase gap.** The NTM-vs-vanilla gap at exp046_r is -117 items (0.877 -> 0.721, -0.156),
   against -164 (-0.219) for raw and -188 (-0.251) for repaired, R's input. So R's gap is 47 items (29%) smaller than
