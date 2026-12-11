@@ -82,6 +82,7 @@ When **not** to write one:
 | [0052](./0052-exp-046-metaqa-compiler-coverage-train-templates-and-relation-classifier.md) | exp-046: MetaQA Compiler Coverage — Train-Derived Step Templates (T) and a Learned Relation Classifier (R) | Accepted (both fixes approved by Jahid 2026-12-11; mechanics the ml-engineer's, his to reverse). Reserved on main 2026-12-11 (ADR 0040 item 2) — exp-046 |
 | [0053](./0053-exp-047-metaqa-fresh-sample-generalisation-check.md) | exp-047: MetaQA Generalisation Check — the Frozen Fixes on a Fresh 250/hop Sample Disjoint from eval250 | Accepted (check and one paid Colab L4 decode approved by Jahid 2026-12-11; sampling and tests the ml-engineer's, his to reverse) — exp-047 |
 | 0054 | exp-048: MetaQA paraphrase check — the pipeline and its frozen fixes on MetaQA's official NTM paraphrases of eval250 | Reserved (ml-engineer, 2026-12-11) — exp-048 (0053 is exp-047, PR #86) |
+| 0055 | exp-049: MetaQA paraphrase-aware few-shot pool — the same 89 pool items in their NTM train wording, decoded on the exp-048 NTM 750 | Reserved (ml-engineer, 2026-12-11) — exp-049 (0054 is exp-048, PR #88) |
 
 ---
 
