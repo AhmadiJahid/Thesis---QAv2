@@ -61,7 +61,7 @@
    coverage 9,611/9,611, correct (label in the label set and entity = topic) 9,061/9,067 labelled.
    MetaQA reuses a fixed set of wordings across its splits, so held-out coverage is near 1 by
    construction; it measures the builder, not generalisation to model wording.
-6. **R.** intfloat/e5-small-v2 at revision `ffb93f3b...` (33M parameters, asserted under the 8e9
+6. **R.** intfloat/e5-small-v2 at revision `ffb93f3b...` (33,360,000 parameters, asserted under the 8e9
    default ceiling as role `retrieval`), "query: " prefix, mean pooling, L2 norm, frozen; a
    multinomial logistic-regression head (C = 10, seed 42) over the 13 labels the train split has,
    trained on the unique masked build-split texts weighted by line count. Masking uses the repo's
@@ -71,10 +71,14 @@
    `metaqa_gold_path_check.py`), up to 8, longest first; a label is admissible for a candidate only
    if the arm's own executor lookup resolves it on that side with at least one edge of that relation
    (KB only, no gold); the choice between `longest_admissible` and `joint_max_prob` was made on the
-   held-out train slice. Measurements on held-out train (gold mask; end to end; grouped 5-fold by
-   wording pattern, i.e. on wordings never trained on) are in `train_build_summary.json` and the
-   exp-046 notes. Frozen by the head's sha256, pinned in `configs/metaqa_relation_classifier_exp046.json`
-   and checked by the loader.
+   held-out train slice (`joint_max_prob`: 8,936/9,067 labelled lines correct end to end, vs 8,785 for
+   `longest_admissible`). Trained on 188 unique masked texts (70,024 lines). Held-out train, gold mask:
+   9,057/9,067 labels correct (0.9989). Grouped 5-fold by wording pattern on the build split (each
+   fold's patterns never trained on): 81,841/81,926 (0.9990) - MetaQA's wordings are close paraphrases
+   of each other, so this too is an optimistic proxy for model-written steps. Head sha256
+   `b0c301d264c5e928b7e4ca87f5c3bf4c26d41a9991d5587849dbfd7bcb82a8c0`, pinned in
+   `configs/metaqa_relation_classifier_exp046.json` and checked by the loader (the file has no line
+   ending, so its hash is the same on any checkout).
 7. **Arms (declared here, before any run on the 750).** On exp-039's eval250 (750 = 250/hop), strict,
    seed 42, CPU: inputs **A** (exp-043 qwen_prompted after repair), **C** (exp-045 C), **D** (C's
    predictions + exp-045 normaliser), each as its stored run; and for each input **+T**, **+R**,

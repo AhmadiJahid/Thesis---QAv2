@@ -79,7 +79,7 @@ When **not** to write one:
 | [0049](./0049-exp-043-post-hoc-mechanical-compile-repair-of-exp-039.md) | exp-043: Post-Hoc Mechanical Compile Repair of exp-039's Stored MetaQA Decompositions | Accepted (repair asked by Jahid 2026-12-09; rules the lead's, his to reverse) — exp-043 |
 | [0050](./0050-exp-044-two-small-decomposers.md) | exp-044: Two Small Decomposers of Different Families on the Same Tasks (Qwen2.5-1.5B, SmolLM2-1.7B) | Accepted (lead, 2026-12-09, under Jahid's free hand on technical work; his to reverse). Reserved on main 2026-12-09 (ADR 0040 item 2) |
 | [0051](./0051-exp-045-metaqa-1hop-prompt-variant-and-entity-normaliser.md) | exp-045: MetaQA 1-Hop Fix — a Single-Lookup Prompt Variant and a Frozen Entity Normaliser | Accepted (fixes and one paid Colab L4 run approved by Jahid 2026-12-11; mechanics the ml-engineer's, his to reverse) — exp-045 |
-| 0052 | exp-046: MetaQA compiler coverage — train-derived templates and a learned relation classifier | Reserved (ml-engineer, 2026-12-11) — exp-046 |
+| [0052](./0052-exp-046-metaqa-compiler-coverage-train-templates-and-relation-classifier.md) | exp-046: MetaQA Compiler Coverage — Train-Derived Step Templates (T) and a Learned Relation Classifier (R) | Accepted (both fixes approved by Jahid 2026-12-11; mechanics the ml-engineer's, his to reverse). Reserved on main 2026-12-11 (ADR 0040 item 2) — exp-046 |
 
 ---
 

@@ -1,0 +1,9 @@
+{
+ "_note": "exp-046 (ADR 0052) R: the relation classifier fallback. Read only when a kg-eval config names it (relation_classifier_config). head_sha256 is the freeze: the loader refuses any other head file. entity_choice was picked on the held-out TRAIN slice (higher end-to-end accuracy), never on eval data.",
+ "version": "exp046-r-v1",
+ "head_path": "experiments/exp-046/relation_head.json",
+ "head_sha256": "b0c301d264c5e928b7e4ca87f5c3bf4c26d41a9991d5587849dbfd7bcb82a8c0",
+ "min_entity_len": 2,
+ "max_candidates": 8,
+ "entity_choice": "joint_max_prob"
+}

@@ -55,5 +55,144 @@
    "accuracy_on_all_labelled": 0.999338259622808,
    "_definition": "matched = the whole step fits a template; correct = template label is in the line's KB-derived label set AND the captured entity (movie prefix handled as the compiler does) is the bracketed topic"
   }
+ },
+ "classifier": {
+  "created_utc": "2026-12-11T01:45:01.831309+00:00",
+  "head_out": "experiments/exp-046/relation_head.json",
+  "head_sha256": "b0c301d264c5e928b7e4ca87f5c3bf4c26d41a9991d5587849dbfd7bcb82a8c0",
+  "config_out": "configs/metaqa_relation_classifier_exp046.json",
+  "model_size": {
+   "component": "retrieval",
+   "model_id": "intfloat/e5-small-v2",
+   "parameter_count": 33360000,
+   "parameter_ceiling": 8000000000,
+   "ceiling_asserted": true
+  },
+  "train_unique_texts": 188,
+  "train_lines": 70024,
+  "classes": [
+   "directed_by:fwd",
+   "directed_by:rev",
+   "has_genre:fwd",
+   "has_imdb_rating:fwd",
+   "has_imdb_votes:fwd",
+   "has_tags:fwd",
+   "has_tags:rev",
+   "in_language:fwd",
+   "release_year:fwd",
+   "starred_actors:fwd",
+   "starred_actors:rev",
+   "written_by:fwd",
+   "written_by:rev"
+  ],
+  "heldout_gold_mask": {
+   "n": 9067,
+   "correct": 9057,
+   "accuracy": 0.9988970993713466,
+   "n_unambiguous": 7735,
+   "accuracy_unambiguous": 0.9987071751777634
+  },
+  "group_cv_by_pattern_on_build": {
+   "folds": [
+    {
+     "fold": 0,
+     "patterns": 32,
+     "n": 15862,
+     "correct": 15859,
+     "accuracy": 0.9998108687429076,
+     "n_unambiguous": 14071,
+     "accuracy_unambiguous": 0.99978679553692
+    },
+    {
+     "fold": 1,
+     "patterns": 32,
+     "n": 16015,
+     "correct": 16008,
+     "accuracy": 0.9995629097720886,
+     "n_unambiguous": 13300,
+     "accuracy_unambiguous": 0.9994736842105263
+    },
+    {
+     "fold": 2,
+     "patterns": 32,
+     "n": 16185,
+     "correct": 16167,
+     "accuracy": 0.9988878591288229,
+     "n_unambiguous": 13418,
+     "accuracy_unambiguous": 0.9986585184081085
+    },
+    {
+     "fold": 3,
+     "patterns": 32,
+     "n": 17696,
+     "correct": 17676,
+     "accuracy": 0.9988698010849909,
+     "n_unambiguous": 15250,
+     "accuracy_unambiguous": 0.9987540983606558
+    },
+    {
+     "fold": 4,
+     "patterns": 32,
+     "n": 16168,
+     "correct": 16131,
+     "accuracy": 0.9977115289460663,
+     "n_unambiguous": 13985,
+     "accuracy_unambiguous": 0.9974258133714694
+    }
+   ],
+   "n": 81926,
+   "accuracy": 0.9989624783341063
+  },
+  "end_to_end_heldout": {
+   "longest_admissible": {
+    "R_alone": {
+     "heldout_lines": 9611,
+     "answered": 9604,
+     "answered_by_source": {
+      "classifier": 9604
+     },
+     "labelled_lines": 9067,
+     "correct": 8785,
+     "accuracy_on_all_labelled": 0.9688982022719753,
+     "templates_first": false
+    },
+    "T_then_R": {
+     "heldout_lines": 9611,
+     "answered": 9611,
+     "answered_by_source": {
+      "template": 9611
+     },
+     "labelled_lines": 9067,
+     "correct": 9061,
+     "accuracy_on_all_labelled": 0.999338259622808,
+     "templates_first": true
+    }
+   },
+   "joint_max_prob": {
+    "R_alone": {
+     "heldout_lines": 9611,
+     "answered": 9604,
+     "answered_by_source": {
+      "classifier": 9604
+     },
+     "labelled_lines": 9067,
+     "correct": 8936,
+     "accuracy_on_all_labelled": 0.985552001764641,
+     "templates_first": false
+    },
+    "T_then_R": {
+     "heldout_lines": 9611,
+     "answered": 9611,
+     "answered_by_source": {
+      "template": 9611
+     },
+     "labelled_lines": 9067,
+     "correct": 9061,
+     "accuracy_on_all_labelled": 0.999338259622808,
+     "templates_first": true
+    }
+   }
+  },
+  "entity_choice": "joint_max_prob"
  }
 }
