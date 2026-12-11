@@ -4,7 +4,7 @@ ADR [0056](../../docs/adr/0056-exp-050-metaqa-paraphrase-augmented-relation-clas
 not a new headline: exp-039 strict on eval250 stays the pre-registered headline.
 
 **Status: COMPLETE (2026-12-11). Null on the pre-declared family.** R2 vs R on exp-048's NTM 750: +4 / +2 / +4 items of
-250 per hop, none significant after Holm (p 0.219 / 0.5 / 0.125). Pooled +10/750 (11:1 discordant, exact p 0.0063,
+250 per hop, none significant after Holm (raw p 0.219 / 0.5 / 0.125; Holm p 0.438 / 0.5 / 0.375). Pooled +10/750 (11:1 discordant, exact p 0.0063,
 secondary and uncorrected): 10 of the 117-item gap at the R stage closed. Vanilla eval250 and exp-047 fresh are unchanged
 item for item (0 discordant). Every NTM 1-hop test wording occurs among the NTM train wordings, so any NTM gain is
 in-distribution for NTM-style paraphrase. Details: `notes.md`.
