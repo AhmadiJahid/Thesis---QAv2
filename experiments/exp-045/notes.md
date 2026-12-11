@@ -1,41 +1,97 @@
-# exp-045 run note (PARTIAL: arms A and B; C and D pending the Colab decode)
+# exp-045 run note
 
-ADR 0051. Rules and family frozen at e664d18e20bf4ceae43f870a284e698307fd2dd8 (the commit that adds
-the ADR); arm B and the partial report were run from that commit on a clean tree
-(`bash experiments/exp-045/run.sh cpu_now`, laptop, .venv-cpu, 2026-12-11, rc 0;
-log in the gitignored `runs/exp-045/cpu_now.log`).
+ADR 0051. Post-hoc and owner-requested; no direction asserted; exp-039 strict stays the headline and
+exp-043's numbers stay exp-043's. Log row: `experiments/log.md`, exp-045.
+
+## Commits
+
+- Rules and statistical family frozen at e664d18e20bf4ceae43f870a284e698307fd2dd8 (the ADR 0051 commit);
+  arm B run from it on a clean tree (`run.sh cpu_now`, laptop, .venv-cpu, rc 0).
+- Arm C decode (Colab L4): 256a3f83c3f6b619be4da6ca5cd953bc496e42db, clean tree, as recorded in
+  `runs/exp-045/C/decomposer/20261210_235841/config.json`.
+- `run.sh cpu_after_gpu` (repair_c, after_cd, report): 43eb7a9528f5b82535f87f8afdc1bf3eedf2c5c2, clean tree
+  (recorded in the C/before_ce and D/ce metrics). 43eb7a9 differs from 256a3f8 only in the notebook's
+  COMMIT pin line.
+
+## The Colab run (arm C decode)
+
+- Launch 1 (2026-12-10, ~23:51 UTC): the 6-row smoke decode finished, then `smoke_c` failed at the smoke
+  compile-execute. Colab's kernel exports `MPLBACKEND=module://matplotlib_inline.backend_inline` into
+  the venv subprocess, and matplotlib 3.10.8 rejects that backend. The notebook's `finally` released
+  the runtime (~4 min).
+- Operator fix, environment only (no code or config change): `os.environ["MPLBACKEND"] = "Agg"` in the
+  settings cell.
+- Launch 2 on a fresh L4: `smoke_c` passed 23:58 (6/6 similarity few-shot; guarantee already_present 4 /
+  swapped 2); `decode_c` 23:58:41 to 00:37:00 UTC (mean 3.018 s per query); gate ok; ~46 min. Paid L4
+  time across both launches: ~50 min.
+- Environment: Python 3.13.9 venv, torch 2.10.0+cu128, transformers 5.5.4, bitsandbytes 0.49.2;
+  Qwen/Qwen3.5-9B revision c202236235762e1c871ad0ccb60c8ee5ba337b9a (ungated), 4-bit NF4, greedy,
+  max_new_tokens 256, seed 42.
+- Where each fact comes from: the launch times, the MPLBACKEND failure, the environment versions and the
+  hub revision come from the notebook's Drive records and the operator session. The decode's
+  `created_utc`, commit, clean tree, gate and results sha256 were checked against the local files.
 
 ## Checks run
 
-- `run.sh check_inputs`: arm A's stored files (exp-043 repaired predictions sha256 7b1eb053..., the
-  four strict-run dumps), kb.txt (9b4d3b30...) and the eval250 files match their pins.
-- `run.sh exemplars`: the few-shot pool is 89/89 MetaQA train questions; 0 overlap with the 750 eval
-  questions and the 39,093 vanilla test questions (`exemplar_provenance.json`, reproduced byte-for-byte
-  from the clean commit).
-- Flag-off identity: the unchanged strict compile-execute re-run on A's predictions wrote
-  `success / compile_fail / exec_fail / answer_details.json` byte-identical to exp-043's stored run.
-- Pipeline check for C/D: exp-039's stored qwen_prompted decode pushed through `repair_c` + `after_cd`
-  reproduces A's `answer_details.json` byte-for-byte (so C - A isolates the new decode).
+- Decode gate (`runs/exp-045/C/decode_gate.json`): all 12 checks true (750 rows, commit, clean tree,
+  model id, 4-bit, unguided, variant prompt, pool disjoint, similarity few-shot, ceiling asserted, not a
+  dry run, not all empty); 0 empty rows; 0 rows at max_new_tokens. Single-step guarantee: already_present
+  348, swapped 402. Step lines per gold hop: 1: {1: 232, 2: 12, 3: 3, 5: 3}; 2: {2: 228, 3: 13, 1: 8,
+  4: 1}; 3: {3: 232, 4: 3, 2: 15}.
+- `results.json` sha256 b82a9496b52fbb9837de06f4e2fe427387e1b57e371bb127fdb047e0e758d9ed on Drive and in
+  `runs/exp-045/C/decomposer/20261210_235841/` after transfer (`sha256sum`).
+- exp-043's frozen repair on C: 247 items not executed before repair, 212 texts changed
+  (template 190, relation_synonym 49, implicit_ref 23, noop_step 9).
+- Earlier checks (arm A/B stage): arm A's stored inputs match their pins; the few-shot pool is 89/89
+  MetaQA train questions with 0 overlap with the 750 eval and the vanilla test split; flag-off strict
+  re-run of A is byte-identical to exp-043's; exp-039's stored decode through repair_c + after_cd
+  reproduces A byte-for-byte.
 
-## Arm B (A + frozen entity normaliser) — strict EM, counts of n
+## Results: strict EM, counts of n
 
-| split | 1-hop | 2-hop | 3-hop | all |
-|---|---|---|---|---|
-| all, A | 196/250 (0.784) | 214/250 (0.856) | 231/250 (0.924) | 641/750 (0.855) |
-| all, B | 203/250 (0.812) | 214/250 (0.856) | 232/250 (0.928) | 649/750 (0.865) |
-| dev, A -> B | 71 -> 76 /83 | 74 -> 74 /83 | 75 -> 76 /83 | 220 -> 226 /249 |
-| held-out, A -> B | 125 -> 127 /167 | 140 -> 140 /167 | 156 -> 156 /167 | 421 -> 423 /501 |
+| arm | 1-hop | 2-hop | 3-hop | all | dev (249) | held-out (501) |
+|---|---|---|---|---|---|---|
+| A | 196 (0.784) | 214 (0.856) | 231 (0.924) | 641 (0.855) | 220 | 421 |
+| B | 203 (0.812) | 214 (0.856) | 232 (0.928) | 649 (0.865) | 226 | 423 |
+| C | 197 (0.788) | 212 (0.848) | 224 (0.896) | 633 (0.844) | 217 | 416 |
+| D | 205 (0.820) | 212 (0.848) | 224 (0.896) | 641 (0.855) | 223 | 418 |
 
-CIs, any-hit and RHits@1: `metrics.json` / `metrics.tables.md`. Items gained 8, lost 0. Rules that
-resolved a lookup: tags_lowercase 7 items (1-hop), strip_type_prefix 1 (3-hop), casefold_unique 0.
-B vs A exact McNemar (uncorrected; Holm over the pre-declared 9 is computed once C/D exist): 1-hop
-7:0, p = 0.0156; 2-hop 0:0, p = 1; 3-hop 1:0, p = 1; pooled 8:0, p = 0.0078.
+1-hop dev (83) / held-out (167): A 71 / 125, B 76 / 127, C 67 / 130, D 73 / 132. CIs, any-hit,
+RHits@1, compiled and executed: `metrics.json` / `metrics.tables.md`.
 
-**Reading.** The gain sits mostly on the dev items the rules were written from (dev all-hops +6/249,
-+0.024; held-out +2/501, +0.004). By exp-043's pre-declared flag (held-out gain < half the dev gain)
-this is the overfitting pattern: expected, since the held-out-only failure kinds (quotes, "the video
-game", "the documentary", "described with") were deliberately left out of the frozen list. The two
-held-out gains are capitalised tag values (tags_lowercase).
+Primary family (exact McNemar on EM, x-only:A-only, Holm m = 9): **nothing survives.** Smallest: B vs A
+1-hop 7:0, p 0.0156, Holm 0.141; D vs A 1-hop 14:5, p 0.0636, Holm 0.509; C vs A and D vs A 3-hop 3:10,
+p 0.0923, Holm 0.646. C vs A 1-hop 6:5, p 1.
+
+Secondary (pooled, Holm m = 3): B vs A 8:0, p 0.0078, Holm 0.0234 (survives); C vs A 20:28, p 0.312,
+Holm 0.625; D vs A 28:28, p 1.
+
+## Verdict
+
+- **The prompt rule did not improve 1-hop EM** (C 0.788 vs A 0.784) **and cost 3-hop EM** (0.924 ->
+  0.896, -0.028; not significant after Holm).
+- **The normaliser gives a small gain** (B - A +0.028, D - C +0.032 at 1 hop). It survives only in the
+  pooled secondary test (B vs A) and comes mostly from the dev items its rules were written on: B - A
+  dev +6/249, held-out +2/501; D - C dev +6/249, held-out +2/501. That is exp-043's overfitting flag.
+- C - A also carries decode-environment drift (ADR 0051, Consequences), so it bounds the prompt effect
+  plus drift.
+
+## Residual 1-hop failures in C (`runs/exp-045/C/ce/analysis`)
+
+- 23 compile failures (cannot_infer_relation 14, unsupported_template 9):
+  - 12 are single-step decompositions the template compiler does not parse, e.g. "What film genre is
+    Disraeli?", "What are some words that describe movie The Vampire Bat?", "Who is the creator of the
+    film script for The Magician?", "What movies can be described with simon pegg?".
+  - 11 are multi-step: 4 have the form "1. Did X act in any films? 2. What movies did X star in?", and 7
+    expand the question into 2 to 5 steps.
+- 13 execution failures: 7 empty results and 6 entity strings not in kb ("spoken in <film>" x2, "the
+  game Tropico", a quoted "\"Wer\"", "the documentary He Said, She Said", "Google").
+- D leaves the 23 compile failures as they are and cuts execution failures to 5 (the extra-word strings).
+
+**Reading (a hypothesis from this listing, not tested).** The rule made 232/250 1-hop decompositions
+single-step, but 1-hop compiled items barely moved (A 226, C 227 of 250). At 1 hop the binding limit is
+now the compiler's template coverage and the residual "Did X ...?" multi-step pattern, not
+decomposition length.
 
 ## Disclosure: a full arm-B trial run before the freeze (PR #85 review, I-4)
 

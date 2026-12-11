@@ -3,6 +3,11 @@
 ADR [0051](../../docs/adr/0051-exp-045-metaqa-1hop-prompt-variant-and-entity-normaliser.md). Post-hoc,
 owner-requested (Jahid, 2026-12-11); exp-039 strict stays the headline, exp-043's numbers stay exp-043's.
 
+**Status: COMPLETE (2026-12-11).** All four arms run; results, verdict and the Colab run record are in
+`notes.md` and the exp-045 row of `experiments/log.md`. In short: the prompt rule (C) did not raise
+1-hop EM and cost 3-hop EM (not significant after Holm); the normaliser's small gain survives only the
+pooled secondary test and sits mostly on the dev items it was written on.
+
 | arm | what | where it runs |
 |---|---|---|
 | A | exp-043 qwen_prompted after mechanical repair, stored strict run (reference) | stored files |
@@ -18,7 +23,7 @@ All arms: exp-039's 750-question eval250 set, seed 42, strict compile-execute. P
 - `run.sh` — every step (see its header). `config_snapshot.json` — arms, commands, input hashes.
 - `exemplar_provenance.json` — the few-shot pool is 89/89 MetaQA train questions, 0 overlap with the
   750 eval questions and with the vanilla test split.
-- `metrics.json` / `metrics.tables.md` — `scripts/exp045_report.py` output. **PARTIAL until C/D exist.**
+- `metrics.json` / `metrics.tables.md` — `scripts/exp045_report.py` output, all four arms (COMPLETE).
 - `notes.md` — run note.
 
 ## Laptop (CPU) — arm B and, later, C/D
