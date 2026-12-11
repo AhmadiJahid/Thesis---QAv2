@@ -1,0 +1,22 @@
+{
+  "_note": "Config for scripts/metaqa_gold_path_check.py on the exp-039 eval set (250/hop from the vanilla test split, ADR 0045). The bracketed topic entity of each question is known (topics_{hop}hop.txt), so only that entity is tried.",
+  "_exp048_note": "exp-048 (ADR 0054): metaqa_gold_path_check_eval250.json pointed at the NTM set. The oracle builds its decompositions from the bracketed topic entity and the gold answers, which are eval250's on every item, so it is expected to equal exp-039's oracle item for item (descriptive). Every other key unchanged.",
+  "seed": 42,
+  "hops": [
+    1,
+    2,
+    3
+  ],
+  "questions_template_key": "metaqa_ntm250_questions_template",
+  "answers_template_key": "metaqa_ntm250_answers_template",
+  "topics_template_key": "metaqa_ntm250_topics_template",
+  "answer_separator": "|",
+  "min_entity_len": 2,
+  "phrasings": [
+    "compiler",
+    "natural",
+    "question_wording"
+  ],
+  "run_subdir": "metaqa_gold_path_check_ntm250",
+  "paths_config": "paths.json"
+}

@@ -1,0 +1,40 @@
+{
+ "ntm_manifest": "experiments/exp-048/eval_set_manifest.json",
+ "ntm_manifest_sha256_lf": "b36fd541ca2cda8115ed3018e8e3a64bbd53232d8ed44a4547c5fd7eeb881c70",
+ "eval250_manifest": "experiments/exp-039/eval_set_manifest.json",
+ "eval250_manifest_sha256_lf": "112bb4e0fe706779c8c43e8b22fd65063d2de56d979536e4d2e190e411dee318",
+ "pairing_with_eval250": {
+  "1": {
+   "same_line_indices_in_order": true,
+   "same_vanilla_question_sha256": true,
+   "items": 250
+  },
+  "2": {
+   "same_line_indices_in_order": true,
+   "same_vanilla_question_sha256": true,
+   "items": 250
+  },
+  "3": {
+   "same_line_indices_in_order": true,
+   "same_vanilla_question_sha256": true,
+   "items": 250
+  }
+ },
+ "ntm_text_equal_vanilla_normalised": {
+  "1": 41,
+  "2": 59,
+  "3": 42
+ },
+ "ntm_files": {
+  "ntm_1hop_sha256_lf": "e032a35e33d97618bae0b5c7495988891e88e5c28240c346d21414fa37c9f6cf",
+  "ntm_2hop_sha256_lf": "b34749547dbc76eaf2481a3e3505fef4c905597b9efd624cddff118a28909f67",
+  "ntm_3hop_sha256_lf": "b0ec8a33ba40eda4e717c925576f983706fe47660a1f53651e820a590f7c5087"
+ },
+ "distinct_normalised_questions": 750,
+ "few_shot_pool": {
+  "path": "few_shot/few_shot_decompositions.json",
+  "sha256_lf": "ab5ab00a00f97e0dedd121b658ba7614f2991a1e57bc1a53b39ed7293da89baa",
+  "pool_questions": 89,
+  "overlap_with_ntm": 0
+ }
+}
