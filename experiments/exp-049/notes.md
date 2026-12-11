@@ -138,7 +138,7 @@ retrieval preview): NTM 0 / 6 / 10 items, discordant 0:0; eval250 0 / 13 / 13 it
   not flip any of those items (a small sample: it bounds drift, it does not prove it is zero). Exemplar changes,
   though, flip many items both ways: 22:10, 28:26, 22:23 at raw. The unchanged stratum shows it too: on the 142 items
   whose question text did not change, raw is 65 vs 72. These items are not prompt-identical (their exemplars changed,
-  and only 16 of them are prompt-identical), so the -7 is the effect of the exemplar change on unchanged questions,
+  and only 10 of them are prompt-identical), so the -7 is the effect of the exemplar change on unchanged questions,
   not drift. This puts differences of a few items per hop inside the noise a prompt change produces; the two cells
   near p 0.05 sit at that level and point in opposite directions.
 - **On vanilla wording pool' hurts** (raw -52 of 750, 2-hop -42; -24 / -26 after the fixes). The ADR declared this
