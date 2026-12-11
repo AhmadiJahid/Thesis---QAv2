@@ -109,7 +109,7 @@
 Before this ADR was committed, the oracle (gold-like decompositions, item 5) was run once on the fresh
 set from the uncommitted working tree, to check that the fresh-set configs resolve end to end. It
 involves no decode and none of the fixes. Its numbers are not reported here; `run.sh oracle` reruns it
-from the committed code.
+from the committed code. The same scratch run also exercised `scripts/exp047_report.py` once as a plumbing check, feeding the oracle's compile-execute output in as the raw, repaired and repaired_norm arms (outputs in the gitignored `runs/exp-047-scratch/report/`, written 04:01 +03:00, before the code commit f25c693 at 04:07); those numbers are the fresh-set oracle ceiling, not any arm, and no family rule depends on them (review finding on PR #86).
 
 ## Consequences
 
