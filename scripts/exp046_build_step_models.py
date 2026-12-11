@@ -387,7 +387,7 @@ def main() -> None:
                     **head}
         head_out = _REPO_ROOT / require(rc, "head_out")
         head_out.parent.mkdir(parents=True, exist_ok=True)
-        head_out.write_text(json.dumps(head_doc) + "\n", encoding="utf-8", newline="\n")
+        head_out.write_text(json.dumps(head_doc), encoding="utf-8")  # one line, no newline: the sha256 is the same on any checkout
         head_sha = sha256_file(head_out)
         gold_mask = eval_classifier_gold_mask(head_doc, enc, rows, placeholders)
 
