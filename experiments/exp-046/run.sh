@@ -31,6 +31,9 @@ declare -A SHA=(
 )
 log() { echo "[exp-046 $(date -Iseconds)] $*"; }
 sha() { $PY -c "import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest())" "$1"; }
+# sha256 with CRLF -> LF: the stored dumps were written on Windows (text mode, CRLF); a Linux run writes LF.
+# The laptop re-run is byte-identical (raw sha); on Linux the gate compares this line-ending-blind hash.
+sha_lf() { $PY -c "import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],'rb').read().replace(b'\r\n',b'\n')).hexdigest())" "$1"; }
 preflight() {
   local dirty; dirty=$(git status --porcelain --untracked-files=no)
   if [ -n "$dirty" ]; then echo "refusing: tracked files differ from the commit (Gate 2):" >&2; echo "$dirty" >&2; exit 2; fi
@@ -54,9 +57,10 @@ check_inputs() {
 same_dumps() {  # $1 new ce dir, $2 stored ce dir
   local f
   for f in success compile_fail exec_fail answer_details; do
-    [ "$(sha "$1/analysis/$f.json")" = "$(sha "$2/analysis/$f.json")" ] || { echo "IDENTITY FAILED: $1 $f.json" >&2; return 1; }
+    [ "$(sha_lf "$1/analysis/$f.json")" = "$(sha_lf "$2/analysis/$f.json")" ] || { echo "IDENTITY FAILED: $1 $f.json" >&2; return 1; }
+    [ "$(sha "$1/analysis/$f.json")" = "$(sha "$2/analysis/$f.json")" ] && b=bytes || b=line-endings-only
+    log "identical ($b): $1/analysis/$f.json"
   done
-  log "identical: $1 == $2 (4 dumps)"
 }
 # input name -> predictions, base kg-eval config, stored run
 pred() { case $1 in A) echo "$I/A/results.json" ;; C|D) echo "$I/C/results.json" ;; esac; }
